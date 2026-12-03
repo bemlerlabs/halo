@@ -1,9 +1,12 @@
-"""Text row processors: the per-row chat render and tokenization a coordinated map runs over a text corpus."""
+"""Text row processors: the per-row chat render and tokenization a coordinated map runs over a text corpus, and the
+batched raw-text encoder that tokenizes a whole Arrow batch and drops its rejected rows in the same pass."""
 
 import functools
 from collections.abc import Callable
 from typing import Any
 
+import numpy as np
+import pyarrow as pa
 from transformers import PreTrainedTokenizer
 
 from halo.data.chat_render import (
@@ -180,3 +183,73 @@ def build_text_row_processor(
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
+
+
+# The Arrow storage width of a text bake's ``input_ids``. The reference digest reads every id as little-endian int64
+# whatever the stored width (scripts/benchmarks/reference/preparation.py ``_integer_lists``), so int32 halves the
+# bytes the pack and the artifact write move without touching a single digested value.
+TEXT_IDS_DTYPE = "int32"
+
+# The largest flat value count one batch's list offsets can hold at int32; a 1000-row batch of documents cannot
+# approach it, and the batch processor raises rather than overflow one silently.
+_MAX_BATCH_VALUES_INT32 = 2**31 - 1
+
+
+def build_text_batch_processor(
+    tokenizer: PreTrainedTokenizer,
+    max_length: int,
+    text_field: str = "text",
+    append_eos: bool = True,
+    truncate: bool = True,
+    ids_dtype: str = TEXT_IDS_DTYPE,
+) -> Callable[[pa.Table], pa.Table]:
+    """Batched row map for raw-text (pretraining) documents: one Rust encode call per Arrow batch, a trailing EOS per
+    document, and the rejected rows dropped in the same pass, so the separate rejected-row filter pass disappears.
+
+    Emits only ``input_ids``: the packed artifact never stores an attention mask (the pack drops it before packing,
+    :func:`~halo.data.pipeline.coordinated_map`), and the filter's only real predicate was that mask's ``any()`` — an
+    all-ones mask says "kept", the
+    rejection row's ``[0]`` mask says "dropped". Dropping the row here is therefore exactly the map-plus-filter pair's
+    result: a row survives iff its text is a non-empty string and its ids are non-empty, the same predicate
+    :func:`~halo.data.pipeline.rejected_rows.is_valid_example` applies to this processor's per-row output
+    (:func:`build_text_row_processor`), where ``attention_mask`` is ``[1] * len(ids)`` for a computed row and ``[0]``
+    for the rejection row. Rows keep their input order; encoding is per text, so batch boundaries cannot move an id.
+
+    ``truncate`` mirrors the per-row processor: ``False`` when packing leaves the overflow to the strategy.
+    """
+    eos_id = tokenizer.eos_token_id
+    add_eos = append_eos and eos_id is not None
+    cap = max_length - 1 if (truncate and add_eos) else max_length
+    arrow_type = pa.list_(pa.type_for_alias(ids_dtype))
+
+    def empty_output() -> pa.Table:
+        return pa.table({"input_ids": pa.array([], type=arrow_type)})
+
+    def process_batch(batch: pa.Table) -> pa.Table:
+        texts = batch.column(text_field).to_pylist()
+        kept = [text for text in texts if isinstance(text, str) and text]
+        if not kept:
+            return empty_output()
+        ids_per_row = tokenizer(kept, add_special_tokens=False, truncation=False)["input_ids"]
+        lists = []
+        for ids in ids_per_row:
+            if truncate and len(ids) > cap:
+                ids = ids[:cap]
+            if add_eos:
+                ids = ids + [eos_id]
+            # An empty ids list is the row the filter would drop (its all-ones mask would be empty); emit nothing.
+            if ids:
+                lists.append(ids)
+        if not lists:
+            return empty_output()
+        lengths = np.fromiter((len(ids) for ids in lists), dtype=np.int64, count=len(lists))
+        total = int(lengths.sum())
+        if total > _MAX_BATCH_VALUES_INT32:
+            raise ValueError(f"a batch's {total} token ids exceed the int32 list-offset capacity")
+        offsets = np.zeros(len(lists) + 1, dtype=np.int32)
+        np.cumsum(lengths, dtype=np.int32, out=offsets[1:])
+        values = np.concatenate([np.asarray(ids, dtype=ids_dtype) for ids in lists])
+        input_ids = pa.ListArray.from_arrays(pa.array(offsets), pa.array(values, type=arrow_type.value_type))
+        return pa.table({"input_ids": input_ids})
+
+    return process_batch
