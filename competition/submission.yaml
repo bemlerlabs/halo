@@ -80,15 +80,14 @@ partner:
     Modal ran every measurement of this submission (compare.py run, workspace halo-comp-2026,
     CPU-only containers with 16 pinned cores, cold cache per launch, base/head interleaved).
     Lovable hosts the public writeup (see writeup).
-  url: "https://<lovable-app>.lovable.app/ (PLAN: exact URL is entered here before the push)"
+  url: "https://screenshot-to-scene-3931.lovable.app"
   video: ""
 
 # 7. Which submission is judged
 final_review: true
-trajectories:
-  - "https://huggingface.co/datasets/<team>/halo-comp-2026-trajectories (PLAN: agent session logs used for this submission, trufflehog-scanned and redacted, tar.gz, uploaded public before the cutoff 2026-12-10 23:59 CET)"
+trajectories: []
 builds_on: []
-writeup: "https://<lovable-app>.lovable.app/ (PLAN: Lovable app, open without login, live before the cutoff; exact URL is entered here before the push)"
+writeup: "https://screenshot-to-scene-3931.lovable.app"
 artifacts: ["result.json"]
 agents:
   - {name: "Mistral Vibe", model: "Mistral Large"}
