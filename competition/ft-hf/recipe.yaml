@@ -1,0 +1,82 @@
+# =============================================================================
+# ft-hf submission (White Circle Halo Competition, cutoff 10.12.2026 23:59 CET)
+# Halo 1.3.0 recipe: Qwen3-4B post-training on GSM8K via OFFLINE GRPO (Mini-GRPO)
+# on 1x H100 (Modal, image public.ecr.aws/whitecircle/halo:hopper-1.3.0).
+#
+# Method: offline GRPO (halo launch grpo/offline). Completions for every prompt
+# are sampled ONCE from the base model (k=8, temperature 1.0, vLLM 0.32.0 on the
+# same H100, stage "data" of modal_ft_train.py) and scored with Halo's strict
+# accuracy reward (last \boxed{} == answer after the GSM8K #### split, `,`/`$`
+# stripped). Training consumes the pre-scored jsonl, so no rollout server and no
+# second GPU is needed -> fits 1x H100 (80 GB).
+#
+# CONTAMINATION (Fakt 100): the dataset is built from openai/gsm8k:main@train
+# ONLY. The test split is never loaded for training or data generation; it is
+# additionally used as a dedup filter (train rows whose question text appears in
+# test are dropped). Nebius-Token-Factory synthetic problems (daten-engineer-ft,
+# repo bemlerlabs/halo-ft-hf-synth-data) are merged in only after dedup against
+# GSM8K test AND train. Eval (eval_gsm8k.py) runs on GSM8K test, held out.
+#
+# Smoke first (Fakt 104): whitehalo launch grpo/offline /ft/recipe.yaml -n 1 -- \
+#   --max_steps 5 --save_strategy no --output_dir /mnt/halo/ft/checkpoints/smoke
+# Full run: whitehalo launch grpo/offline /ft/recipe.yaml -n 1
+# =============================================================================
+
+# --- Model (ft-hf = any Hub model; Qwen3-4B is the smallest fast candidate) ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2   # Hopper image: FA4 is Blackwell-only
+
+# --- Dataset: offline-GRPO jsonl written by the "data" stage ------------------
+# Row shape (halo OfflineGRPOConfig contract):
+#   {"prompt": [messages], "completions": [[messages], ...], "rewards": [float, ...],
+#    "answer": "...#### 42", "id": ...}
+# GSM8K train split only + deduped Nebius synth; never the test split.
+dataset:
+  - /mnt/halo/ft/data/ft_hf_offline_grpo.jsonl
+
+# --- Offline GRPO objective ---------------------------------------------------
+loss_type: dapo                  # step-wide weighted token mean (SOTA default, Fakt 95)
+advantage_method: quantile_norm  # rank-based, outlier-tolerant for 0/1 rewards
+kl_beta: 0.0                     # no reference model, no KL anchor
+policy_gradient_formulation: prob_weighted   # conservative off-policy form (default)
+drop_degenerate_groups: true     # all-equal-reward groups carry no gradient (Fakt 102)
+use_chunked_grpo_logprobs: true  # [B,T,151k] logits would peak otherwise (Fakt 77)
+
+# --- Training (conservative, small budget) ------------------------------------
+# v1 (200 steps @ 1e-6) REGRESSED on GSM8K test (0.8529 vs base 0.8956, EVAL-REPORT
+# 03.12.) -> v2 conservative: fewer steps, half LR, intermediate saves for eval.
+per_device_train_batch_size: 2   # rows (groups) per micro-batch
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8   # 16 groups per optimizer step
+max_steps: 50                    # small: ~3000 prompts x 8 completions ~ 0.4 epoch
+learning_rate: 5.0e-07           # half of v1 (conservative full-FT, Fakt 104 band)
+lr_scheduler_type: cosine
+warmup_steps: 0.03               # <1 = fraction of max_steps (Fakt 104)
+weight_decay: 0.0
+seed: 42                         # fixed seed -> result.seed in submission.yaml
+data_seed: 42
+
+# --- Sequence budgets ----------------------------------------------------------
+max_prompt_length: 512           # GSM8K questions are short; longer rows dropped
+max_completion_length: 2048      # generation cap used by the data stage too
+
+# --- Memory (1x H100 80 GB) -----------------------------------------------------
+gradient_checkpointing: true
+
+# --- Output ---------------------------------------------------------------------
+output_dir: /mnt/halo/ft/checkpoints/ft-hf-qwen3-4b
+save_strategy: steps
+save_steps: 25                   # intermediate checkpoints for eval (25, 50)
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging (key-less, no wandb; judge rerun uses --report_to=none) -------------
+logging_steps: 1
+logging_first_step: true
+report_to: []
+
+# --- Data -----------------------------------------------------------------------
+dataloader_num_workers: 2
+dataloader_drop_last: true
+remove_unused_columns: false
+use_peft: false
