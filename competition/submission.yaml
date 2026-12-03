@@ -83,12 +83,14 @@ partner:
 
 # 7. Which submission is judged
 final_review: true
-trajectories: []
+trajectories:
+  - "https://huggingface.co/datasets/bemlerlabs/halo-comp-2026-trajectories"
 builds_on: []
 writeup: "https://screenshot-to-scene-3931.lovable.app"
 artifacts: ["result.json"]
 agents:
-  - {name: "Mistral Vibe", model: "Mistral Large"}
+  - {name: "Mistral Vibe", model: "Mistral Large (mistral-large-4-0)"}
+  - {name: "Qoder", model: "qwen3.8-flash-next"}
 notes: >-
   Measured on Modal run ap-Nwwl8wwsKfF2zfEln7Wo2s
   (https://modal.com/apps/bemlerlabs/halo-comp-2026/ap-Nwwl8wwsKfF2zfEln7Wo2s), 2026-12-02/03, all
