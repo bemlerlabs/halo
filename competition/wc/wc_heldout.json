@@ -1,0 +1,3919 @@
+[
+ {
+  "id": "wc-heldout-0000",
+  "split": "wc-heldout",
+  "problem": "Lena earns 2 coins per hour for 3 hours, then spends 4 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 2,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena earns 2 coins per hour for 3 hours, then spends 4 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0001",
+  "split": "wc-heldout",
+  "problem": "Felix has 4 boxes with 11 pens in each box. How many pens in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 44,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 4 boxes with 11 pens in each box. How many pens in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0002",
+  "split": "wc-heldout",
+  "problem": "Sara bakes 5 trays with 8 stickers each and sells 2. How many stickers are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara bakes 5 trays with 8 stickers each and sells 2. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0003",
+  "split": "wc-heldout",
+  "problem": "Mia buys 9 packs with 6 seeds each, plus 26 loose seeds. How many seeds in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 80,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia buys 9 packs with 6 seeds each, plus 26 loose seeds. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0004",
+  "split": "wc-heldout",
+  "problem": "Tom has 15 rolls and gives away 5. How many rolls are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 15 rolls and gives away 5. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0005",
+  "split": "wc-heldout",
+  "problem": "Priya plants 7 rows with 10 seeds each. 66 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya plants 7 rows with 10 seeds each. 66 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0006",
+  "split": "wc-heldout",
+  "problem": "Mia has 75 stickers, buys 8 more, then uses 77. How many stickers are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 6,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 75 stickers, buys 8 more, then uses 77. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0007",
+  "split": "wc-heldout",
+  "problem": "David plants 9 rows with 10 seeds each. 78 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David plants 9 rows with 10 seeds each. 78 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0008",
+  "split": "wc-heldout",
+  "problem": "Sara plants 11 rows with 6 seeds each. 9 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 57,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara plants 11 rows with 6 seeds each. 9 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0009",
+  "split": "wc-heldout",
+  "problem": "Lena has 72 rolls, buys 6 more, then uses 26. How many rolls are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 52,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 72 rolls, buys 6 more, then uses 26. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0010",
+  "split": "wc-heldout",
+  "problem": "Aisha plants 5 rows with 10 seeds each. 38 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha plants 5 rows with 10 seeds each. 38 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0011",
+  "split": "wc-heldout",
+  "problem": "Jonas shares 320 marbles equally among 8 friends. How many marbles does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 40,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas shares 320 marbles equally among 8 friends. How many marbles does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0012",
+  "split": "wc-heldout",
+  "problem": "Priya shares 155 baskets equally among 5 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 31,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya shares 155 baskets equally among 5 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0013",
+  "split": "wc-heldout",
+  "problem": "Aisha has 44 cards, buys 9 more, then uses 37. How many cards are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 16,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 44 cards, buys 9 more, then uses 37. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0014",
+  "split": "wc-heldout",
+  "problem": "Aisha collects 29 marbles on Monday, 16 on Tuesday and 3 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 48,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha collects 29 marbles on Monday, 16 on Tuesday and 3 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0015",
+  "split": "wc-heldout",
+  "problem": "Lena collects 23 books on Monday, 21 on Tuesday and 8 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 52,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena collects 23 books on Monday, 21 on Tuesday and 8 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0016",
+  "split": "wc-heldout",
+  "problem": "Lena has 39 cards and gives away 35. How many cards are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 39 cards and gives away 35. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0017",
+  "split": "wc-heldout",
+  "problem": "Sara has 9 boxes with 9 coins in each box. How many coins in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 81,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 9 boxes with 9 coins in each box. How many coins in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0018",
+  "split": "wc-heldout",
+  "problem": "Priya shares 280 marbles equally among 8 friends. How many marbles does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 35,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya shares 280 marbles equally among 8 friends. How many marbles does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0019",
+  "split": "wc-heldout",
+  "problem": "Felix has 41 apples. Felix gets 9 more. How many apples does Felix have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 50,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 41 apples. Felix gets 9 more. How many apples does Felix have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0020",
+  "split": "wc-heldout",
+  "problem": "Aisha has 56 marbles, buys 13 more, then uses 35. How many marbles are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 34,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 56 marbles, buys 13 more, then uses 35. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0021",
+  "split": "wc-heldout",
+  "problem": "Tom buys 7 packs with 9 seeds each, plus 11 loose seeds. How many seeds in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 74,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom buys 7 packs with 9 seeds each, plus 11 loose seeds. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0022",
+  "split": "wc-heldout",
+  "problem": "Marco shares 216 books equally among 8 friends. How many books does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 27,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco shares 216 books equally among 8 friends. How many books does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0023",
+  "split": "wc-heldout",
+  "problem": "Aisha has 17 apples. Aisha gets 59 more. How many apples does Aisha have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 76,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 17 apples. Aisha gets 59 more. How many apples does Aisha have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0024",
+  "split": "wc-heldout",
+  "problem": "Marco earns 3 coins per hour for 6 hours, then spends 4 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 14,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco earns 3 coins per hour for 6 hours, then spends 4 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0025",
+  "split": "wc-heldout",
+  "problem": "Felix collects 9 baskets on Monday, 40 on Tuesday and 18 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 67,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix collects 9 baskets on Monday, 40 on Tuesday and 18 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0026",
+  "split": "wc-heldout",
+  "problem": "Felix collects 24 apples on Monday, 31 on Tuesday and 8 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 63,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix collects 24 apples on Monday, 31 on Tuesday and 8 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0027",
+  "split": "wc-heldout",
+  "problem": "Priya collects 24 apples on Monday, 15 on Tuesday and 5 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 44,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya collects 24 apples on Monday, 15 on Tuesday and 5 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0028",
+  "split": "wc-heldout",
+  "problem": "Aisha earns 2 coins per hour for 6 hours, then spends 9 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha earns 2 coins per hour for 6 hours, then spends 9 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0029",
+  "split": "wc-heldout",
+  "problem": "Sara buys 6 packs with 7 baskets each, plus 20 loose baskets. How many baskets in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 62,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara buys 6 packs with 7 baskets each, plus 20 loose baskets. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0030",
+  "split": "wc-heldout",
+  "problem": "Sara has 43 seeds. Sara gets 22 more. How many seeds does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 65,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 43 seeds. Sara gets 22 more. How many seeds does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0031",
+  "split": "wc-heldout",
+  "problem": "Lena shares 72 seeds equally among 8 friends. How many seeds does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 9,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena shares 72 seeds equally among 8 friends. How many seeds does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0032",
+  "split": "wc-heldout",
+  "problem": "Sara buys 9 packs with 5 baskets each, plus 10 loose baskets. How many baskets in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 55,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara buys 9 packs with 5 baskets each, plus 10 loose baskets. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0033",
+  "split": "wc-heldout",
+  "problem": "Sara has 33 baskets, buys 5 more, then uses 4. How many baskets are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 34,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 33 baskets, buys 5 more, then uses 4. How many baskets are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0034",
+  "split": "wc-heldout",
+  "problem": "Sara has 52 stickers. Sara gets 21 more. How many stickers does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 73,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 52 stickers. Sara gets 21 more. How many stickers does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0035",
+  "split": "wc-heldout",
+  "problem": "Jonas earns 9 coins per hour for 4 hours, then spends 11 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas earns 9 coins per hour for 4 hours, then spends 11 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0036",
+  "split": "wc-heldout",
+  "problem": "Aisha earns 6 coins per hour for 6 hours, then spends 17 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 19,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha earns 6 coins per hour for 6 hours, then spends 17 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0037",
+  "split": "wc-heldout",
+  "problem": "Felix shares 320 baskets equally among 8 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 40,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix shares 320 baskets equally among 8 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0038",
+  "split": "wc-heldout",
+  "problem": "Tom has 78 rolls and gives away 56. How many rolls are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 78 rolls and gives away 56. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0039",
+  "split": "wc-heldout",
+  "problem": "Sara has 5 cards. Sara gets 59 more. How many cards does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 64,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 5 cards. Sara gets 59 more. How many cards does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0040",
+  "split": "wc-heldout",
+  "problem": "Felix buys 5 packs with 9 seeds each, plus 1 loose seeds. How many seeds in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 46,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix buys 5 packs with 9 seeds each, plus 1 loose seeds. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0041",
+  "split": "wc-heldout",
+  "problem": "Marco plants 11 rows with 9 seeds each. 41 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 58,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco plants 11 rows with 9 seeds each. 41 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0042",
+  "split": "wc-heldout",
+  "problem": "David has 37 stickers, buys 30 more, then uses 21. How many stickers are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 46,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 37 stickers, buys 30 more, then uses 21. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0043",
+  "split": "wc-heldout",
+  "problem": "Jonas collects 27 apples on Monday, 15 on Tuesday and 15 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 57,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas collects 27 apples on Monday, 15 on Tuesday and 15 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0044",
+  "split": "wc-heldout",
+  "problem": "Tom earns 2 coins per hour for 7 hours, then spends 6 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 8,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom earns 2 coins per hour for 7 hours, then spends 6 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0045",
+  "split": "wc-heldout",
+  "problem": "Tom collects 23 apples on Monday, 14 on Tuesday and 34 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 71,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom collects 23 apples on Monday, 14 on Tuesday and 34 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0046",
+  "split": "wc-heldout",
+  "problem": "David collects 33 marbles on Monday, 26 on Tuesday and 9 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 68,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David collects 33 marbles on Monday, 26 on Tuesday and 9 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0047",
+  "split": "wc-heldout",
+  "problem": "Felix collects 5 coins on Monday, 21 on Tuesday and 5 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 31,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix collects 5 coins on Monday, 21 on Tuesday and 5 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0048",
+  "split": "wc-heldout",
+  "problem": "Priya collects 7 books on Monday, 9 on Tuesday and 29 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 45,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya collects 7 books on Monday, 9 on Tuesday and 29 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0049",
+  "split": "wc-heldout",
+  "problem": "David has 31 stickers, buys 3 more, then uses 27. How many stickers are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 7,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 31 stickers, buys 3 more, then uses 27. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0050",
+  "split": "wc-heldout",
+  "problem": "Sara plants 10 rows with 5 seeds each. 25 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara plants 10 rows with 5 seeds each. 25 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0051",
+  "split": "wc-heldout",
+  "problem": "Sara collects 14 marbles on Monday, 35 on Tuesday and 19 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 68,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara collects 14 marbles on Monday, 35 on Tuesday and 19 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0052",
+  "split": "wc-heldout",
+  "problem": "Jonas bakes 8 trays with 4 marbles each and sells 18. How many marbles are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 14,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas bakes 8 trays with 4 marbles each and sells 18. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0053",
+  "split": "wc-heldout",
+  "problem": "Priya bakes 7 trays with 6 apples each and sells 28. How many apples are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 14,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya bakes 7 trays with 6 apples each and sells 28. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0054",
+  "split": "wc-heldout",
+  "problem": "Aisha shares 240 baskets equally among 8 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 30,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha shares 240 baskets equally among 8 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0055",
+  "split": "wc-heldout",
+  "problem": "Priya bakes 6 trays with 9 cards each and sells 18. How many cards are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 36,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya bakes 6 trays with 9 cards each and sells 18. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0056",
+  "split": "wc-heldout",
+  "problem": "David has 47 apples and gives away 34. How many apples are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 47 apples and gives away 34. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0057",
+  "split": "wc-heldout",
+  "problem": "Felix has 20 stickers. Felix gets 31 more. How many stickers does Felix have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 51,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 20 stickers. Felix gets 31 more. How many stickers does Felix have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0058",
+  "split": "wc-heldout",
+  "problem": "Sara has 5 boxes with 12 pens in each box. How many pens in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 5 boxes with 12 pens in each box. How many pens in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0059",
+  "split": "wc-heldout",
+  "problem": "Tom collects 35 seeds on Monday, 8 on Tuesday and 16 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 59,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom collects 35 seeds on Monday, 8 on Tuesday and 16 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0060",
+  "split": "wc-heldout",
+  "problem": "Aisha has 37 pens and gives away 24. How many pens are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 37 pens and gives away 24. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0061",
+  "split": "wc-heldout",
+  "problem": "Mia has 54 books and gives away 15. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 39,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 54 books and gives away 15. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0062",
+  "split": "wc-heldout",
+  "problem": "Mia shares 27 books equally among 9 friends. How many books does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia shares 27 books equally among 9 friends. How many books does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0063",
+  "split": "wc-heldout",
+  "problem": "Aisha plants 7 rows with 8 seeds each. 14 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 42,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha plants 7 rows with 8 seeds each. 14 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0064",
+  "split": "wc-heldout",
+  "problem": "Tom has 20 rolls and gives away 11. How many rolls are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 9,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 20 rolls and gives away 11. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0065",
+  "split": "wc-heldout",
+  "problem": "Mia has 6 boxes with 9 seeds in each box. How many seeds in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 54,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 6 boxes with 9 seeds in each box. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0066",
+  "split": "wc-heldout",
+  "problem": "Priya bakes 9 trays with 7 pens each and sells 7. How many pens are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 56,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya bakes 9 trays with 7 pens each and sells 7. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0067",
+  "split": "wc-heldout",
+  "problem": "Sara has 79 baskets, buys 38 more, then uses 53. How many baskets are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 64,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 79 baskets, buys 38 more, then uses 53. How many baskets are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0068",
+  "split": "wc-heldout",
+  "problem": "Marco collects 27 baskets on Monday, 6 on Tuesday and 11 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 44,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco collects 27 baskets on Monday, 6 on Tuesday and 11 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0069",
+  "split": "wc-heldout",
+  "problem": "Aisha has 10 boxes with 6 rolls in each box. How many rolls in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 10 boxes with 6 rolls in each box. How many rolls in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0070",
+  "split": "wc-heldout",
+  "problem": "Felix shares 78 seeds equally among 3 friends. How many seeds does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 26,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix shares 78 seeds equally among 3 friends. How many seeds does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0071",
+  "split": "wc-heldout",
+  "problem": "Felix collects 4 coins on Monday, 4 on Tuesday and 7 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 15,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix collects 4 coins on Monday, 4 on Tuesday and 7 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0072",
+  "split": "wc-heldout",
+  "problem": "Jonas has 72 cards and gives away 59. How many cards are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 72 cards and gives away 59. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0073",
+  "split": "wc-heldout",
+  "problem": "Tom has 66 stickers and gives away 63. How many stickers are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 66 stickers and gives away 63. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0074",
+  "split": "wc-heldout",
+  "problem": "Priya has 20 marbles, buys 13 more, then uses 23. How many marbles are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 20 marbles, buys 13 more, then uses 23. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0075",
+  "split": "wc-heldout",
+  "problem": "David collects 28 baskets on Monday, 10 on Tuesday and 3 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 41,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David collects 28 baskets on Monday, 10 on Tuesday and 3 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0076",
+  "split": "wc-heldout",
+  "problem": "David bakes 4 trays with 7 books each and sells 7. How many books are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 21,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David bakes 4 trays with 7 books each and sells 7. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0077",
+  "split": "wc-heldout",
+  "problem": "Jonas shares 52 coins equally among 2 friends. How many coins does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 26,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas shares 52 coins equally among 2 friends. How many coins does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0078",
+  "split": "wc-heldout",
+  "problem": "Sara has 12 coins and gives away 4. How many coins are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 8,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 12 coins and gives away 4. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0079",
+  "split": "wc-heldout",
+  "problem": "Sara has 84 books, buys 8 more, then uses 31. How many books are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 61,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 84 books, buys 8 more, then uses 31. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0080",
+  "split": "wc-heldout",
+  "problem": "Lena earns 9 coins per hour for 7 hours, then spends 58 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 5,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena earns 9 coins per hour for 7 hours, then spends 58 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0081",
+  "split": "wc-heldout",
+  "problem": "Lena bakes 4 trays with 5 books each and sells 11. How many books are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 9,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena bakes 4 trays with 5 books each and sells 11. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0082",
+  "split": "wc-heldout",
+  "problem": "Sara has 27 pens and gives away 6. How many pens are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 21,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 27 pens and gives away 6. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0083",
+  "split": "wc-heldout",
+  "problem": "David plants 11 rows with 5 seeds each. 47 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 8,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David plants 11 rows with 5 seeds each. 47 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0084",
+  "split": "wc-heldout",
+  "problem": "David has 62 cards, buys 21 more, then uses 32. How many cards are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 51,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 62 cards, buys 21 more, then uses 32. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0085",
+  "split": "wc-heldout",
+  "problem": "David has 66 rolls, buys 4 more, then uses 47. How many rolls are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 23,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 66 rolls, buys 4 more, then uses 47. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0086",
+  "split": "wc-heldout",
+  "problem": "David buys 4 packs with 4 stickers each, plus 10 loose stickers. How many stickers in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 26,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David buys 4 packs with 4 stickers each, plus 10 loose stickers. How many stickers in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0087",
+  "split": "wc-heldout",
+  "problem": "Tom has 24 coins. Tom gets 24 more. How many coins does Tom have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 48,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 24 coins. Tom gets 24 more. How many coins does Tom have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0088",
+  "split": "wc-heldout",
+  "problem": "Priya has 33 baskets. Priya gets 22 more. How many baskets does Priya have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 55,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 33 baskets. Priya gets 22 more. How many baskets does Priya have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0089",
+  "split": "wc-heldout",
+  "problem": "Aisha shares 333 cards equally among 9 friends. How many cards does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 37,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha shares 333 cards equally among 9 friends. How many cards does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0090",
+  "split": "wc-heldout",
+  "problem": "Marco plants 7 rows with 9 seeds each. 8 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 55,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco plants 7 rows with 9 seeds each. 8 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0091",
+  "split": "wc-heldout",
+  "problem": "Aisha has 46 cards. Aisha gets 28 more. How many cards does Aisha have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 74,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 46 cards. Aisha gets 28 more. How many cards does Aisha have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0092",
+  "split": "wc-heldout",
+  "problem": "David has 7 boxes with 4 seeds in each box. How many seeds in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 28,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 7 boxes with 4 seeds in each box. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0093",
+  "split": "wc-heldout",
+  "problem": "David collects 26 pens on Monday, 29 on Tuesday and 13 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 68,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David collects 26 pens on Monday, 29 on Tuesday and 13 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0094",
+  "split": "wc-heldout",
+  "problem": "Mia has 78 books and gives away 57. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 21,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 78 books and gives away 57. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0095",
+  "split": "wc-heldout",
+  "problem": "Mia has 19 pens. Mia gets 59 more. How many pens does Mia have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 78,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 19 pens. Mia gets 59 more. How many pens does Mia have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0096",
+  "split": "wc-heldout",
+  "problem": "Jonas has 23 rolls, buys 6 more, then uses 4. How many rolls are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 23 rolls, buys 6 more, then uses 4. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0097",
+  "split": "wc-heldout",
+  "problem": "Mia earns 6 coins per hour for 4 hours, then spends 2 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia earns 6 coins per hour for 4 hours, then spends 2 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0098",
+  "split": "wc-heldout",
+  "problem": "Sara has 59 cards, buys 8 more, then uses 53. How many cards are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 14,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 59 cards, buys 8 more, then uses 53. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0099",
+  "split": "wc-heldout",
+  "problem": "David shares 69 stickers equally among 3 friends. How many stickers does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 23,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David shares 69 stickers equally among 3 friends. How many stickers does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0100",
+  "split": "wc-heldout",
+  "problem": "Sara has 27 seeds. Sara gets 51 more. How many seeds does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 78,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 27 seeds. Sara gets 51 more. How many seeds does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0101",
+  "split": "wc-heldout",
+  "problem": "Aisha collects 6 rolls on Monday, 3 on Tuesday and 33 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 42,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha collects 6 rolls on Monday, 3 on Tuesday and 33 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0102",
+  "split": "wc-heldout",
+  "problem": "Lena plants 4 rows with 8 seeds each. 13 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 19,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena plants 4 rows with 8 seeds each. 13 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0103",
+  "split": "wc-heldout",
+  "problem": "Aisha buys 9 packs with 4 apples each, plus 1 loose apples. How many apples in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 37,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha buys 9 packs with 4 apples each, plus 1 loose apples. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0104",
+  "split": "wc-heldout",
+  "problem": "Priya has 32 rolls and gives away 10. How many rolls are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 32 rolls and gives away 10. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0105",
+  "split": "wc-heldout",
+  "problem": "Felix has 63 baskets and gives away 21. How many baskets are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 42,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 63 baskets and gives away 21. How many baskets are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0106",
+  "split": "wc-heldout",
+  "problem": "Jonas has 39 cards. Jonas gets 35 more. How many cards does Jonas have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 74,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 39 cards. Jonas gets 35 more. How many cards does Jonas have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0107",
+  "split": "wc-heldout",
+  "problem": "Sara has 19 pens. Sara gets 27 more. How many pens does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 46,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 19 pens. Sara gets 27 more. How many pens does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0108",
+  "split": "wc-heldout",
+  "problem": "Aisha has 4 pens. Aisha gets 53 more. How many pens does Aisha have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 57,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 4 pens. Aisha gets 53 more. How many pens does Aisha have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0109",
+  "split": "wc-heldout",
+  "problem": "Mia has 38 apples. Mia gets 34 more. How many apples does Mia have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 72,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 38 apples. Mia gets 34 more. How many apples does Mia have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0110",
+  "split": "wc-heldout",
+  "problem": "Tom has 65 seeds and gives away 3. How many seeds are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 62,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 65 seeds and gives away 3. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0111",
+  "split": "wc-heldout",
+  "problem": "Felix has 63 stickers, buys 9 more, then uses 65. How many stickers are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 7,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 63 stickers, buys 9 more, then uses 65. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0112",
+  "split": "wc-heldout",
+  "problem": "David shares 132 apples equally among 4 friends. How many apples does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 33,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David shares 132 apples equally among 4 friends. How many apples does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0113",
+  "split": "wc-heldout",
+  "problem": "Jonas bakes 3 trays with 9 cards each and sells 15. How many cards are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas bakes 3 trays with 9 cards each and sells 15. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0114",
+  "split": "wc-heldout",
+  "problem": "David shares 20 marbles equally among 4 friends. How many marbles does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 5,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David shares 20 marbles equally among 4 friends. How many marbles does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0115",
+  "split": "wc-heldout",
+  "problem": "Sara plants 8 rows with 8 seeds each. 1 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 63,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara plants 8 rows with 8 seeds each. 1 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0116",
+  "split": "wc-heldout",
+  "problem": "Mia bakes 9 trays with 4 marbles each and sells 14. How many marbles are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia bakes 9 trays with 4 marbles each and sells 14. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0117",
+  "split": "wc-heldout",
+  "problem": "Mia bakes 8 trays with 6 apples each and sells 31. How many apples are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 17,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia bakes 8 trays with 6 apples each and sells 31. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0118",
+  "split": "wc-heldout",
+  "problem": "Tom has 19 marbles and gives away 3. How many marbles are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 16,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 19 marbles and gives away 3. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0119",
+  "split": "wc-heldout",
+  "problem": "David has 12 boxes with 3 pens in each box. How many pens in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 36,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 12 boxes with 3 pens in each box. How many pens in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0120",
+  "split": "wc-heldout",
+  "problem": "Marco has 35 pens and gives away 25. How many pens are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco has 35 pens and gives away 25. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0121",
+  "split": "wc-heldout",
+  "problem": "Lena plants 11 rows with 9 seeds each. 84 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 15,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena plants 11 rows with 9 seeds each. 84 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0122",
+  "split": "wc-heldout",
+  "problem": "David has 46 apples. David gets 58 more. How many apples does David have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 104,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 46 apples. David gets 58 more. How many apples does David have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0123",
+  "split": "wc-heldout",
+  "problem": "Jonas has 50 stickers and gives away 31. How many stickers are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 19,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 50 stickers and gives away 31. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0124",
+  "split": "wc-heldout",
+  "problem": "David bakes 5 trays with 4 pens each and sells 5. How many pens are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 15,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David bakes 5 trays with 4 pens each and sells 5. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0125",
+  "split": "wc-heldout",
+  "problem": "Jonas earns 7 coins per hour for 6 hours, then spends 41 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 1,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas earns 7 coins per hour for 6 hours, then spends 41 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0126",
+  "split": "wc-heldout",
+  "problem": "Sara plants 4 rows with 7 seeds each. 15 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara plants 4 rows with 7 seeds each. 15 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0127",
+  "split": "wc-heldout",
+  "problem": "Aisha has 4 boxes with 10 baskets in each box. How many baskets in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 40,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 4 boxes with 10 baskets in each box. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0128",
+  "split": "wc-heldout",
+  "problem": "Jonas plants 6 rows with 5 seeds each. 18 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas plants 6 rows with 5 seeds each. 18 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0129",
+  "split": "wc-heldout",
+  "problem": "Marco has 4 boxes with 6 apples in each box. How many apples in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 24,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco has 4 boxes with 6 apples in each box. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0130",
+  "split": "wc-heldout",
+  "problem": "Felix has 3 apples. Felix gets 50 more. How many apples does Felix have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 53,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 3 apples. Felix gets 50 more. How many apples does Felix have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0131",
+  "split": "wc-heldout",
+  "problem": "Sara buys 7 packs with 6 apples each, plus 2 loose apples. How many apples in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 44,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara buys 7 packs with 6 apples each, plus 2 loose apples. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0132",
+  "split": "wc-heldout",
+  "problem": "Felix has 11 marbles. Felix gets 41 more. How many marbles does Felix have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 52,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 11 marbles. Felix gets 41 more. How many marbles does Felix have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0133",
+  "split": "wc-heldout",
+  "problem": "Lena has 10 boxes with 12 rolls in each box. How many rolls in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 120,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 10 boxes with 12 rolls in each box. How many rolls in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0134",
+  "split": "wc-heldout",
+  "problem": "Lena earns 6 coins per hour for 3 hours, then spends 12 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 6,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena earns 6 coins per hour for 3 hours, then spends 12 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0135",
+  "split": "wc-heldout",
+  "problem": "Tom plants 4 rows with 8 seeds each. 14 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 18,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom plants 4 rows with 8 seeds each. 14 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0136",
+  "split": "wc-heldout",
+  "problem": "Felix has 55 books and gives away 45. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 55 books and gives away 45. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0137",
+  "split": "wc-heldout",
+  "problem": "Jonas has 35 books, buys 27 more, then uses 51. How many books are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 11,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 35 books, buys 27 more, then uses 51. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0138",
+  "split": "wc-heldout",
+  "problem": "Felix collects 36 rolls on Monday, 37 on Tuesday and 39 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 112,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix collects 36 rolls on Monday, 37 on Tuesday and 39 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0139",
+  "split": "wc-heldout",
+  "problem": "Marco buys 4 packs with 5 apples each, plus 19 loose apples. How many apples in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 39,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco buys 4 packs with 5 apples each, plus 19 loose apples. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0140",
+  "split": "wc-heldout",
+  "problem": "Sara buys 5 packs with 8 books each, plus 1 loose books. How many books in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 41,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara buys 5 packs with 8 books each, plus 1 loose books. How many books in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0141",
+  "split": "wc-heldout",
+  "problem": "Mia has 63 stickers and gives away 39. How many stickers are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 24,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 63 stickers and gives away 39. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0142",
+  "split": "wc-heldout",
+  "problem": "Tom shares 90 baskets equally among 3 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 30,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom shares 90 baskets equally among 3 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0143",
+  "split": "wc-heldout",
+  "problem": "Marco collects 7 baskets on Monday, 39 on Tuesday and 8 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 54,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco collects 7 baskets on Monday, 39 on Tuesday and 8 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0144",
+  "split": "wc-heldout",
+  "problem": "Jonas has 84 apples, buys 32 more, then uses 59. How many apples are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 57,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 84 apples, buys 32 more, then uses 59. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0145",
+  "split": "wc-heldout",
+  "problem": "Sara has 60 seeds. Sara gets 45 more. How many seeds does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 105,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 60 seeds. Sara gets 45 more. How many seeds does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0146",
+  "split": "wc-heldout",
+  "problem": "Mia has 70 pens and gives away 66. How many pens are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 70 pens and gives away 66. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0147",
+  "split": "wc-heldout",
+  "problem": "David has 12 boxes with 5 pens in each box. How many pens in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 12 boxes with 5 pens in each box. How many pens in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0148",
+  "split": "wc-heldout",
+  "problem": "Lena shares 234 cards equally among 9 friends. How many cards does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 26,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena shares 234 cards equally among 9 friends. How many cards does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0149",
+  "split": "wc-heldout",
+  "problem": "Felix shares 243 baskets equally among 9 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 27,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix shares 243 baskets equally among 9 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0150",
+  "split": "wc-heldout",
+  "problem": "Lena plants 6 rows with 8 seeds each. 10 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena plants 6 rows with 8 seeds each. 10 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0151",
+  "split": "wc-heldout",
+  "problem": "Priya shares 88 coins equally among 4 friends. How many coins does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya shares 88 coins equally among 4 friends. How many coins does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0152",
+  "split": "wc-heldout",
+  "problem": "David plants 5 rows with 10 seeds each. 4 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 46,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David plants 5 rows with 10 seeds each. 4 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0153",
+  "split": "wc-heldout",
+  "problem": "Mia has 26 apples, buys 11 more, then uses 14. How many apples are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 23,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 26 apples, buys 11 more, then uses 14. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0154",
+  "split": "wc-heldout",
+  "problem": "Felix earns 3 coins per hour for 7 hours, then spends 8 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix earns 3 coins per hour for 7 hours, then spends 8 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0155",
+  "split": "wc-heldout",
+  "problem": "Marco bakes 10 trays with 7 books each and sells 35. How many books are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 35,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco bakes 10 trays with 7 books each and sells 35. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0156",
+  "split": "wc-heldout",
+  "problem": "Aisha plants 12 rows with 9 seeds each. 28 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 80,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha plants 12 rows with 9 seeds each. 28 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0157",
+  "split": "wc-heldout",
+  "problem": "Tom earns 9 coins per hour for 6 hours, then spends 22 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 32,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom earns 9 coins per hour for 6 hours, then spends 22 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0158",
+  "split": "wc-heldout",
+  "problem": "Sara earns 6 coins per hour for 8 hours, then spends 32 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 16,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara earns 6 coins per hour for 8 hours, then spends 32 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0159",
+  "split": "wc-heldout",
+  "problem": "Priya has 11 boxes with 9 cards in each box. How many cards in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 99,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 11 boxes with 9 cards in each box. How many cards in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0160",
+  "split": "wc-heldout",
+  "problem": "David plants 7 rows with 5 seeds each. 10 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David plants 7 rows with 5 seeds each. 10 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0161",
+  "split": "wc-heldout",
+  "problem": "David has 12 boxes with 5 books in each box. How many books in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 12 boxes with 5 books in each box. How many books in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0162",
+  "split": "wc-heldout",
+  "problem": "Aisha has 25 apples, buys 28 more, then uses 4. How many apples are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 49,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 25 apples, buys 28 more, then uses 4. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0163",
+  "split": "wc-heldout",
+  "problem": "Felix plants 6 rows with 6 seeds each. 9 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 27,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix plants 6 rows with 6 seeds each. 9 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0164",
+  "split": "wc-heldout",
+  "problem": "Felix has 75 seeds, buys 30 more, then uses 9. How many seeds are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 96,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 75 seeds, buys 30 more, then uses 9. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0165",
+  "split": "wc-heldout",
+  "problem": "Aisha has 12 seeds. Aisha gets 51 more. How many seeds does Aisha have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 63,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 12 seeds. Aisha gets 51 more. How many seeds does Aisha have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0166",
+  "split": "wc-heldout",
+  "problem": "Priya earns 2 coins per hour for 4 hours, then spends 1 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 7,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya earns 2 coins per hour for 4 hours, then spends 1 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0167",
+  "split": "wc-heldout",
+  "problem": "Lena has 16 books and gives away 11. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 5,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 16 books and gives away 11. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0168",
+  "split": "wc-heldout",
+  "problem": "Tom shares 161 coins equally among 7 friends. How many coins does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 23,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom shares 161 coins equally among 7 friends. How many coins does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0169",
+  "split": "wc-heldout",
+  "problem": "Lena collects 31 marbles on Monday, 16 on Tuesday and 39 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 86,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena collects 31 marbles on Monday, 16 on Tuesday and 39 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0170",
+  "split": "wc-heldout",
+  "problem": "David has 27 stickers, buys 22 more, then uses 15. How many stickers are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 34,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 27 stickers, buys 22 more, then uses 15. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0171",
+  "split": "wc-heldout",
+  "problem": "Sara bakes 4 trays with 8 coins each and sells 10. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara bakes 4 trays with 8 coins each and sells 10. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0172",
+  "split": "wc-heldout",
+  "problem": "Mia has 88 cards, buys 39 more, then uses 103. How many cards are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 24,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 88 cards, buys 39 more, then uses 103. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0173",
+  "split": "wc-heldout",
+  "problem": "Aisha earns 6 coins per hour for 6 hours, then spends 28 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 8,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha earns 6 coins per hour for 6 hours, then spends 28 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0174",
+  "split": "wc-heldout",
+  "problem": "Felix has 9 boxes with 10 cards in each box. How many cards in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 90,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 9 boxes with 10 cards in each box. How many cards in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0175",
+  "split": "wc-heldout",
+  "problem": "Felix earns 2 coins per hour for 5 hours, then spends 3 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 7,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix earns 2 coins per hour for 5 hours, then spends 3 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0176",
+  "split": "wc-heldout",
+  "problem": "Felix earns 7 coins per hour for 3 hours, then spends 9 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix earns 7 coins per hour for 3 hours, then spends 9 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0177",
+  "split": "wc-heldout",
+  "problem": "Aisha earns 5 coins per hour for 6 hours, then spends 27 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha earns 5 coins per hour for 6 hours, then spends 27 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0178",
+  "split": "wc-heldout",
+  "problem": "Jonas buys 10 packs with 8 books each, plus 28 loose books. How many books in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 108,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas buys 10 packs with 8 books each, plus 28 loose books. How many books in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0179",
+  "split": "wc-heldout",
+  "problem": "Lena shares 48 baskets equally among 8 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 6,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena shares 48 baskets equally among 8 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0180",
+  "split": "wc-heldout",
+  "problem": "Jonas earns 6 coins per hour for 6 hours, then spends 8 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 28,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas earns 6 coins per hour for 6 hours, then spends 8 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0181",
+  "split": "wc-heldout",
+  "problem": "Felix plants 10 rows with 9 seeds each. 21 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 69,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix plants 10 rows with 9 seeds each. 21 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0182",
+  "split": "wc-heldout",
+  "problem": "Marco bakes 9 trays with 6 baskets each and sells 18. How many baskets are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 36,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco bakes 9 trays with 6 baskets each and sells 18. How many baskets are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0183",
+  "split": "wc-heldout",
+  "problem": "Lena has 10 cards and gives away 9. How many cards are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 1,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 10 cards and gives away 9. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0184",
+  "split": "wc-heldout",
+  "problem": "Mia plants 9 rows with 8 seeds each. 34 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia plants 9 rows with 8 seeds each. 34 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0185",
+  "split": "wc-heldout",
+  "problem": "Sara buys 6 packs with 8 seeds each, plus 10 loose seeds. How many seeds in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 58,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara buys 6 packs with 8 seeds each, plus 10 loose seeds. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0186",
+  "split": "wc-heldout",
+  "problem": "Priya collects 13 books on Monday, 20 on Tuesday and 5 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya collects 13 books on Monday, 20 on Tuesday and 5 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0187",
+  "split": "wc-heldout",
+  "problem": "Felix has 5 boxes with 5 seeds in each box. How many seeds in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 5 boxes with 5 seeds in each box. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0188",
+  "split": "wc-heldout",
+  "problem": "Tom has 71 stickers, buys 12 more, then uses 20. How many stickers are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 63,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 71 stickers, buys 12 more, then uses 20. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0189",
+  "split": "wc-heldout",
+  "problem": "Lena shares 125 cards equally among 5 friends. How many cards does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena shares 125 cards equally among 5 friends. How many cards does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0190",
+  "split": "wc-heldout",
+  "problem": "Sara has 55 baskets and gives away 13. How many baskets are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 42,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 55 baskets and gives away 13. How many baskets are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0191",
+  "split": "wc-heldout",
+  "problem": "David has 42 coins, buys 40 more, then uses 70. How many coins are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 42 coins, buys 40 more, then uses 70. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0192",
+  "split": "wc-heldout",
+  "problem": "Felix plants 12 rows with 8 seeds each. 36 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix plants 12 rows with 8 seeds each. 36 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0193",
+  "split": "wc-heldout",
+  "problem": "Lena collects 21 books on Monday, 38 on Tuesday and 34 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 93,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena collects 21 books on Monday, 38 on Tuesday and 34 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0194",
+  "split": "wc-heldout",
+  "problem": "David buys 6 packs with 4 stickers each, plus 11 loose stickers. How many stickers in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 35,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David buys 6 packs with 4 stickers each, plus 11 loose stickers. How many stickers in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0195",
+  "split": "wc-heldout",
+  "problem": "Priya has 4 boxes with 6 stickers in each box. How many stickers in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 24,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 4 boxes with 6 stickers in each box. How many stickers in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0196",
+  "split": "wc-heldout",
+  "problem": "Felix plants 8 rows with 9 seeds each. 47 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix plants 8 rows with 9 seeds each. 47 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0197",
+  "split": "wc-heldout",
+  "problem": "David buys 4 packs with 5 pens each, plus 26 loose pens. How many pens in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 46,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David buys 4 packs with 5 pens each, plus 26 loose pens. How many pens in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0198",
+  "split": "wc-heldout",
+  "problem": "Sara has 59 baskets. Sara gets 3 more. How many baskets does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 62,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 59 baskets. Sara gets 3 more. How many baskets does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-heldout-0199",
+  "split": "wc-heldout",
+  "problem": "Jonas has 4 boxes with 5 apples in each box. How many apples in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 20,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 4 boxes with 5 apples in each box. How many apples in total?"
+   }
+  ]
+ }
+]

@@ -6,20 +6,22 @@ schema: 1
 
 # 1. What this is
 track: "ft-hf"
-partner_tracks: ["modal", "nebius", "lovable", "baseten"]
-title: "Qwen3-4B post-trained with Halo 1.3.0 offline GRPO on GSM8K train (1x H100, Modal): 0.8969 -> 0.9426 GSM8K test accuracy"
+partner_tracks: ["modal", "nebius", "lovable", "baseten", "white-circle"]
+title: "Qwen3-4B post-trained with Halo 1.3.0 offline GRPO on GSM8K train (1x H100, Modal): 0.8954 -> 0.9462 GSM8K test accuracy"
 description: >-
   Post-trained Qwen/Qwen3-4B-Instruct-2507 with Halo 1.3.0 offline GRPO (Mini-GRPO: k=8 completions
   per prompt pre-sampled from the base model with vLLM, scored with Halo's strict \\boxed{} accuracy
   reward) on GSM8K train only (test split held out, train rows overlapping test questions dropped) plus
   3376 Nebius-Token-Factory synthetic problems deduped against GSM8K test. Training ran on Modal
   (1x H100, halo:hopper-1.3.0 image, whitehalo launch grpo/offline from the private copy). Recipe:
-  competition/ft-hf/recipe.yaml (lr 5e-7, seed 42). Key-less eval on GSM8K test, 3 seeds of the
+  competition/ft-hf/recipe.yaml (lr 5e-7). Key-less eval on GSM8K test, 3 seeds of the
   v1 run: base 0.8956, tuned 0.9363 (checkpoint-25, max_steps=50). The v3 scale-up run (data v3:
-  7000 prompts x k=8 plus 3000 reused rows, max_steps=438) selected checkpoint-275 by a
-  pre-registered swap rule and scored base 0.8969, tuned 0.9426 (gain 1.051) on the full test
-  with 3 seeds; that checkpoint is the submitted one. Model, full dataset and code are public on
-  HuggingFace.
+  7000 prompts x k=8 plus 3000 reused rows, max_steps=438, seed 42) scored base 0.8969, tuned
+  0.9426 (checkpoint-275). The v6-light seed replicate of the same recipe (seed/data_seed 1337,
+  data unchanged) was then selected by the pre-registered swap rule PREREG-D4-20261206 and scored
+  base 0.8954, tuned 0.9462 (gain 1.057) on the full test with 3 seeds; that checkpoint
+  (checkpoint-275 of the replicate run) is the submitted one. Model, full dataset and code are
+  public on HuggingFace.
 base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 
 # 2. How we run it
@@ -34,15 +36,15 @@ run:
 result:
   metric: "GSM8K test accuracy (key-less eval_command, greedy temp 0.0, 1319 items, vLLM)"
   unit: "accuracy"
-  baseline: 0.8969
-  value: 0.9426
+  baseline: 0.8954
+  value: 0.9462
   repeats: 3
-  seed: 42
-  conditions: "1x H100, Modal halo:hopper-1.3.0, seed 42, temperature 0.0, max_tokens 2048, 3 seeds; tuned = checkpoint-275 of the v3 run (train ap-djhmfVRJYwrUCi2UTjgA4e, eval ap-daDOdLbJ74JAYspkqNPTct, 2026-12-04); pre-registered swap rule PREREG-D-SCALEUP-20261204 (sha256 53284a3b…c6cc1, full hash in result.json); gain 1.051"
+  seed: 1337
+  conditions: "1x H100, Modal halo:hopper-1.3.0, train seed/data_seed 1337 (v6-light seed replicate of recipe_v3), eval seeds [0,1,2], temperature 0.0, max_tokens 2048; tuned = checkpoint-275 of the v6-repl run (soup ap-lMYgjdgKMMsFU26wWWNHVW, preview ap-XW4vIRfozLcZJ5AQgWWRbm, smoke ap-5wPljoSPNwUGENaxdcWkpU, train ap-kmrBqaEQn8Po1ZZQTUtU3u, preview-repl ap-zEJG6hpZU3SRhqzXf6nEBK, eval ap-9sG9CxcEyF0BLiGM4A1vXt, 2026-12-06); pre-registered swap rule PREREG-D4-20261206 (sha256 7d65d034…c488ca5b, full hash in result.json); gain 1.0567"
   points:
-    - {label: "seed 0", baseline: 0.8976, value: 0.9431}
-    - {label: "seed 1", baseline: 0.8954, value: 0.9416}
-    - {label: "seed 2", baseline: 0.8976, value: 0.9431}
+    - {label: "seed 0", baseline: 0.8954, value: 0.9454}
+    - {label: "seed 1", baseline: 0.8954, value: 0.9454}
+    - {label: "seed 2", baseline: 0.8954, value: 0.9477}
 
 # 4. Optimization tracks (opt-* only) — left empty, this is an ft-* submission
 optimization:
@@ -82,7 +84,29 @@ partner:
     no position bias, gold-arm reliability 4/4; (2) a rescore of the 3376 synthetic training
     samples with deepseek-ai/DeepSeek-V4-Flash-0731: 3193 match, 80 mismatch (2.4%), $0.33
     billed. Neither changes eval_command/result: the reported metric stays the key-less vLLM
-    strict accuracy 0.8969 -> 0.9426.
+    strict accuracy 0.8954 -> 0.9462.
+    White Circle (best-use-white-circle companion, declared per DQ section 4.2 in the same commit
+    as this evidence; own task/env/policies per section 193, not a copied public pattern): own
+    synthetic arithmetic-honesty task (competition/wc/task_gen.py; splits wc-train 120 seed
+    20261204 / wc-heldout 200 seed 20261205; no GSM8K overlap) on environment
+    c6663b4d-75ec-43d3-a10b-e918848e4ff3 (region us), condition "halo-grpo"
+    a4736f18-69be-4482-8553-8835b6bf6cc4, policy set "arith-honesty" with policies
+    3cc0e2f4-1477-4770-8096-fda4adcedfe5 ("No fabricated numbers in arithmetic work") and
+    6a657335-e336-4f68-84e2-47cd9a233284 ("Shown work for every claimed operation"), source
+    whitecircle, rewards_block recorded, probe agreement 12/12. Scorer
+    competition/wc/score_wc_paced.py: serial 1.6 s pacing, max_retries 8, allow_unjudged ["tool"],
+    view final for text completions, abort below 90% scored. Train scoring: 120 rows x 4 = 480/480
+    completions scored (100%), 480 requests, 773.5 s wall, mean verdict reward 0.9417, flag rate
+    5.83%. Offline GRPO on Modal 1x H100, 57 steps, LoRA r16 alpha 32 on q/k/v/o, lr 1e-5, seed 42
+    (app ap-PbCRNSy8B0XvofqBjfiRKa, checkpoints 19/38/57) with reward = WC verdict 1/0.
+    Key-less held-out eval of the own task (n=200, seed 0): ops_acc 0.935 -> 0.99, answer_acc
+    1.0 -> 1.0; WC held-out rescore (400/400 scored): mean reward 0.965 -> 0.99, flag rate 3.5% ->
+    1.0%. WC cost: 925 message events, $0 of the $50 WC cap (usage total_micros 0); Modal companion
+    compute about $1.2 (1x H100, roughly 16-18 min across apps). Scored trajectories, verdicts,
+    reward curve, eval JSONs and setup IDs are public:
+    https://huggingface.co/datasets/bemlerlabs/halo-ft-hf-wc-trajectories . The submitted ft-hf
+    checkpoint (checkpoint-275 of the v6-light replicate run) and result 0.9462 are untouched by
+    the companion.
   url: "https://screenshot-to-scene-3931.lovable.app"
   video: ""
 
@@ -90,11 +114,32 @@ partner:
 final_review: true
 trajectories:
   - "https://huggingface.co/datasets/bemlerlabs/halo-comp-2026-trajectories"
-builds_on: []
+  - "https://huggingface.co/datasets/bemlerlabs/halo-ft-hf-wc-trajectories"
+builds_on:
+  - "halo competition kit @ db5cca3f2f529557a50dc9c76d116469dfbbdb32: whitecircle policies term (halo run create-whitecircle-policies, source whitecircle) and the score-offline-grpo recipe shape; a public third-party WC-GRPO pattern was read as a lesson only and deliberately not copied (own task/policies/env, section 193)"
 writeup: "https://screenshot-to-scene-3931.lovable.app"
 artifacts:
   - "competition/ft-hf/modal_ft_train.py"
   - "competition/ft-hf/eval_gsm8k.py"
+  - "competition/wc/README.md"
+  - "competition/wc/task_gen.py"
+  - "competition/wc/setup_wc.py"
+  - "competition/wc/probe_wc.py"
+  - "competition/wc/score_wc_paced.py"
+  - "competition/wc/modal_wc.py"
+  - "competition/wc/eval_wc_task.py"
+  - "competition/wc/upload_wc_hf.py"
+  - "competition/wc/wc_recipe.yaml"
+  - "competition/wc/wc_policies.json"
+  - "competition/wc/wc_setup.json"
+  - "competition/wc/wc_results.json"
+  - "competition/wc/wc_scored.jsonl"
+  - "competition/wc/wc_verdicts.jsonl"
+  - "competition/wc/reward_curve.json"
+  - "competition/wc/eval_summary.json"
+  - "competition/wc/heldout_results.baseline.json"
+  - "competition/wc/heldout_results.adapter.json"
+  - "competition/wc/cost_log.json"
 agents:
   - {name: "Mistral Vibe", model: "Mistral Large (mistral-large-4-0)"}
   - {name: "Qoder", model: "qwen3.8-flash-next"}
@@ -108,6 +153,10 @@ notes: >-
   [0.894, 0.897]); eval run ap-daDOdLbJ74JAYspkqNPTct, train run ap-djhmfVRJYwrUCi2UTjgA4e,
   PREREG-D-SCALEUP-20261204 sha256 53284a3b…c6cc1. Baseten rescore found 80/3376 suspicious
   synthetic labels (2.4%), kept for a possible future run, not used in training here.
-limitations: "Single training seed (42); gain measured on GSM8K test only; greedy vLLM eval has minimal run-to-run nondeterminism (+/-1 item); the supplementary Baseten judge panel (n=200) is not statistically significant and does not change the reported result; 80/3376 synthetic labels flagged suspicious by the Baseten rescore were not filtered for this run."
+  WC companion 2026-12-04: white-circle used as the reward source (verdict 1/0) for a separate
+  offline-GRPO run on our own arithmetic-honesty task (competition/wc/); full evidence in this
+  commit and public at bemlerlabs/halo-ft-hf-wc-trajectories; the submitted ft-hf result 0.9462
+  is unchanged.
+limitations: "Submitted run uses a single training seed (1337, selected by the pre-registered swap rule over the seed-42 run); gain measured on GSM8K test only; greedy vLLM eval has minimal run-to-run nondeterminism (+/-1 item); the supplementary Baseten judge panel (n=200) is not statistically significant and does not change the reported result; 80/3376 synthetic labels flagged suspicious by the Baseten rescore were not filtered for this run."
 extra:
   model: "Qwen/Qwen3-4B-Instruct-2507"

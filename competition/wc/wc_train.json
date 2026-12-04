@@ -1,0 +1,2359 @@
+[
+ {
+  "id": "wc-train-0000",
+  "split": "wc-train",
+  "problem": "Felix collects 8 apples on Monday, 16 on Tuesday and 14 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix collects 8 apples on Monday, 16 on Tuesday and 14 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0001",
+  "split": "wc-train",
+  "problem": "Marco plants 7 rows with 7 seeds each. 12 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 37,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco plants 7 rows with 7 seeds each. 12 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0002",
+  "split": "wc-train",
+  "problem": "Sara has 26 rolls. Sara gets 43 more. How many rolls does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 69,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 26 rolls. Sara gets 43 more. How many rolls does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0003",
+  "split": "wc-train",
+  "problem": "Marco collects 14 pens on Monday, 27 on Tuesday and 40 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 81,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco collects 14 pens on Monday, 27 on Tuesday and 40 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0004",
+  "split": "wc-train",
+  "problem": "Lena plants 12 rows with 8 seeds each. 26 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 70,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena plants 12 rows with 8 seeds each. 26 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0005",
+  "split": "wc-train",
+  "problem": "Lena bakes 7 trays with 5 pens each and sells 32. How many pens are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena bakes 7 trays with 5 pens each and sells 32. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0006",
+  "split": "wc-train",
+  "problem": "Lena shares 9 pens equally among 3 friends. How many pens does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena shares 9 pens equally among 3 friends. How many pens does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0007",
+  "split": "wc-train",
+  "problem": "Priya earns 5 coins per hour for 6 hours, then spends 7 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 23,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya earns 5 coins per hour for 6 hours, then spends 7 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0008",
+  "split": "wc-train",
+  "problem": "David shares 8 cards equally among 4 friends. How many cards does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 2,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David shares 8 cards equally among 4 friends. How many cards does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0009",
+  "split": "wc-train",
+  "problem": "Marco has 50 apples, buys 17 more, then uses 62. How many apples are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 5,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco has 50 apples, buys 17 more, then uses 62. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0010",
+  "split": "wc-train",
+  "problem": "Priya has 40 pens, buys 3 more, then uses 15. How many pens are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 28,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 40 pens, buys 3 more, then uses 15. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0011",
+  "split": "wc-train",
+  "problem": "Jonas plants 9 rows with 6 seeds each. 16 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas plants 9 rows with 6 seeds each. 16 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0012",
+  "split": "wc-train",
+  "problem": "Marco earns 3 coins per hour for 5 hours, then spends 11 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco earns 3 coins per hour for 5 hours, then spends 11 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0013",
+  "split": "wc-train",
+  "problem": "David has 33 coins. David gets 22 more. How many coins does David have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 55,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 33 coins. David gets 22 more. How many coins does David have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0014",
+  "split": "wc-train",
+  "problem": "David earns 5 coins per hour for 3 hours, then spends 5 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David earns 5 coins per hour for 3 hours, then spends 5 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0015",
+  "split": "wc-train",
+  "problem": "Tom buys 7 packs with 8 marbles each, plus 19 loose marbles. How many marbles in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 75,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom buys 7 packs with 8 marbles each, plus 19 loose marbles. How many marbles in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0016",
+  "split": "wc-train",
+  "problem": "Tom bakes 6 trays with 5 seeds each and sells 26. How many seeds are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom bakes 6 trays with 5 seeds each and sells 26. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0017",
+  "split": "wc-train",
+  "problem": "Aisha buys 4 packs with 8 apples each, plus 13 loose apples. How many apples in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 45,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha buys 4 packs with 8 apples each, plus 13 loose apples. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0018",
+  "split": "wc-train",
+  "problem": "Jonas bakes 10 trays with 9 books each and sells 80. How many books are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas bakes 10 trays with 9 books each and sells 80. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0019",
+  "split": "wc-train",
+  "problem": "Marco plants 10 rows with 8 seeds each. 46 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 34,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco plants 10 rows with 8 seeds each. 46 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0020",
+  "split": "wc-train",
+  "problem": "Mia buys 10 packs with 9 books each, plus 24 loose books. How many books in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 114,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia buys 10 packs with 9 books each, plus 24 loose books. How many books in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0021",
+  "split": "wc-train",
+  "problem": "Mia has 73 rolls and gives away 43. How many rolls are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 30,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 73 rolls and gives away 43. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0022",
+  "split": "wc-train",
+  "problem": "Mia has 23 pens. Mia gets 7 more. How many pens does Mia have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 30,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 23 pens. Mia gets 7 more. How many pens does Mia have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0023",
+  "split": "wc-train",
+  "problem": "Aisha shares 120 books equally among 4 friends. How many books does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 30,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha shares 120 books equally among 4 friends. How many books does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0024",
+  "split": "wc-train",
+  "problem": "Lena shares 333 cards equally among 9 friends. How many cards does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 37,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena shares 333 cards equally among 9 friends. How many cards does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0025",
+  "split": "wc-train",
+  "problem": "Jonas has 62 marbles and gives away 54. How many marbles are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 8,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 62 marbles and gives away 54. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0026",
+  "split": "wc-train",
+  "problem": "Jonas buys 10 packs with 5 apples each, plus 20 loose apples. How many apples in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 70,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas buys 10 packs with 5 apples each, plus 20 loose apples. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0027",
+  "split": "wc-train",
+  "problem": "Aisha has 15 cards and gives away 5. How many cards are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 10,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 15 cards and gives away 5. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0028",
+  "split": "wc-train",
+  "problem": "Mia has 23 rolls, buys 36 more, then uses 6. How many rolls are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 53,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 23 rolls, buys 36 more, then uses 6. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0029",
+  "split": "wc-train",
+  "problem": "Sara has 38 apples and gives away 21. How many apples are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 17,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 38 apples and gives away 21. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0030",
+  "split": "wc-train",
+  "problem": "Lena buys 10 packs with 9 books each, plus 16 loose books. How many books in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 106,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena buys 10 packs with 9 books each, plus 16 loose books. How many books in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0031",
+  "split": "wc-train",
+  "problem": "Felix has 53 books. Felix gets 7 more. How many books does Felix have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 53 books. Felix gets 7 more. How many books does Felix have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0032",
+  "split": "wc-train",
+  "problem": "David has 16 books and gives away 3. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 16 books and gives away 3. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0033",
+  "split": "wc-train",
+  "problem": "Priya collects 25 marbles on Monday, 12 on Tuesday and 14 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 51,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya collects 25 marbles on Monday, 12 on Tuesday and 14 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0034",
+  "split": "wc-train",
+  "problem": "Priya earns 2 coins per hour for 8 hours, then spends 7 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 9,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya earns 2 coins per hour for 8 hours, then spends 7 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0035",
+  "split": "wc-train",
+  "problem": "David earns 9 coins per hour for 5 hours, then spends 3 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 42,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David earns 9 coins per hour for 5 hours, then spends 3 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0036",
+  "split": "wc-train",
+  "problem": "Sara shares 78 baskets equally among 2 friends. How many baskets does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 39,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara shares 78 baskets equally among 2 friends. How many baskets does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0037",
+  "split": "wc-train",
+  "problem": "Priya has 6 stickers. Priya gets 54 more. How many stickers does Priya have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 6 stickers. Priya gets 54 more. How many stickers does Priya have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0038",
+  "split": "wc-train",
+  "problem": "Marco has 10 books and gives away 4. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 6,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco has 10 books and gives away 4. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0039",
+  "split": "wc-train",
+  "problem": "Jonas bakes 10 trays with 9 cards each and sells 60. How many cards are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 30,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas bakes 10 trays with 9 cards each and sells 60. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0040",
+  "split": "wc-train",
+  "problem": "Mia plants 9 rows with 10 seeds each. 6 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 84,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia plants 9 rows with 10 seeds each. 6 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0041",
+  "split": "wc-train",
+  "problem": "Jonas collects 8 stickers on Monday, 28 on Tuesday and 28 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 64,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas collects 8 stickers on Monday, 28 on Tuesday and 28 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0042",
+  "split": "wc-train",
+  "problem": "Lena collects 39 cards on Monday, 33 on Tuesday and 40 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 112,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena collects 39 cards on Monday, 33 on Tuesday and 40 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0043",
+  "split": "wc-train",
+  "problem": "Sara collects 26 apples on Monday, 20 on Tuesday and 5 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 51,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara collects 26 apples on Monday, 20 on Tuesday and 5 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0044",
+  "split": "wc-train",
+  "problem": "Tom earns 5 coins per hour for 7 hours, then spends 14 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 21,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom earns 5 coins per hour for 7 hours, then spends 14 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0045",
+  "split": "wc-train",
+  "problem": "Aisha collects 25 coins on Monday, 8 on Tuesday and 11 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 44,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha collects 25 coins on Monday, 8 on Tuesday and 11 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0046",
+  "split": "wc-train",
+  "problem": "Priya bakes 8 trays with 4 apples each and sells 15. How many apples are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 17,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya bakes 8 trays with 4 apples each and sells 15. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0047",
+  "split": "wc-train",
+  "problem": "David has 25 seeds and gives away 4. How many seeds are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 21,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 25 seeds and gives away 4. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0048",
+  "split": "wc-train",
+  "problem": "Priya collects 18 apples on Monday, 31 on Tuesday and 6 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 55,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya collects 18 apples on Monday, 31 on Tuesday and 6 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0049",
+  "split": "wc-train",
+  "problem": "Priya bakes 10 trays with 7 coins each and sells 39. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 31,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya bakes 10 trays with 7 coins each and sells 39. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0050",
+  "split": "wc-train",
+  "problem": "Jonas collects 4 pens on Monday, 8 on Tuesday and 5 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 17,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas collects 4 pens on Monday, 8 on Tuesday and 5 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0051",
+  "split": "wc-train",
+  "problem": "Priya shares 175 pens equally among 7 friends. How many pens does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya shares 175 pens equally among 7 friends. How many pens does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0052",
+  "split": "wc-train",
+  "problem": "Priya has 32 apples and gives away 26. How many apples are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 6,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 32 apples and gives away 26. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0053",
+  "split": "wc-train",
+  "problem": "David has 39 coins and gives away 27. How many coins are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 39 coins and gives away 27. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0054",
+  "split": "wc-train",
+  "problem": "David has 7 boxes with 5 baskets in each box. How many baskets in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 35,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 7 boxes with 5 baskets in each box. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0055",
+  "split": "wc-train",
+  "problem": "Aisha has 75 cards and gives away 26. How many cards are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 49,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 75 cards and gives away 26. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0056",
+  "split": "wc-train",
+  "problem": "Lena has 5 boxes with 4 stickers in each box. How many stickers in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 20,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 5 boxes with 4 stickers in each box. How many stickers in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0057",
+  "split": "wc-train",
+  "problem": "David earns 9 coins per hour for 6 hours, then spends 22 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 32,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David earns 9 coins per hour for 6 hours, then spends 22 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0058",
+  "split": "wc-train",
+  "problem": "Sara bakes 3 trays with 7 apples each and sells 18. How many apples are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara bakes 3 trays with 7 apples each and sells 18. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0059",
+  "split": "wc-train",
+  "problem": "Felix has 9 boxes with 3 cards in each box. How many cards in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 27,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 9 boxes with 3 cards in each box. How many cards in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0060",
+  "split": "wc-train",
+  "problem": "Mia buys 3 packs with 5 coins each, plus 5 loose coins. How many coins in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 20,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia buys 3 packs with 5 coins each, plus 5 loose coins. How many coins in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0061",
+  "split": "wc-train",
+  "problem": "Jonas has 4 boxes with 12 seeds in each box. How many seeds in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 48,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 4 boxes with 12 seeds in each box. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0062",
+  "split": "wc-train",
+  "problem": "Priya shares 75 rolls equally among 3 friends. How many rolls does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 25,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya shares 75 rolls equally among 3 friends. How many rolls does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0063",
+  "split": "wc-train",
+  "problem": "Mia bakes 10 trays with 6 seeds each and sells 6. How many seeds are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 54,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia bakes 10 trays with 6 seeds each and sells 6. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0064",
+  "split": "wc-train",
+  "problem": "Sara shares 28 pens equally among 7 friends. How many pens does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara shares 28 pens equally among 7 friends. How many pens does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0065",
+  "split": "wc-train",
+  "problem": "Jonas earns 8 coins per hour for 4 hours, then spends 29 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 3,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas earns 8 coins per hour for 4 hours, then spends 29 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0066",
+  "split": "wc-train",
+  "problem": "Aisha has 81 seeds, buys 31 more, then uses 108. How many seeds are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 4,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 81 seeds, buys 31 more, then uses 108. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0067",
+  "split": "wc-train",
+  "problem": "Marco bakes 5 trays with 6 apples each and sells 2. How many apples are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 28,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco bakes 5 trays with 6 apples each and sells 2. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0068",
+  "split": "wc-train",
+  "problem": "Marco earns 8 coins per hour for 7 hours, then spends 19 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 37,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco earns 8 coins per hour for 7 hours, then spends 19 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0069",
+  "split": "wc-train",
+  "problem": "Mia has 10 boxes with 4 rolls in each box. How many rolls in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 40,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 10 boxes with 4 rolls in each box. How many rolls in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0070",
+  "split": "wc-train",
+  "problem": "Marco bakes 10 trays with 9 stickers each and sells 84. How many stickers are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 6,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco bakes 10 trays with 9 stickers each and sells 84. How many stickers are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0071",
+  "split": "wc-train",
+  "problem": "Mia buys 10 packs with 4 baskets each, plus 20 loose baskets. How many baskets in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia buys 10 packs with 4 baskets each, plus 20 loose baskets. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0072",
+  "split": "wc-train",
+  "problem": "Jonas has 32 rolls, buys 10 more, then uses 8. How many rolls are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 34,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas has 32 rolls, buys 10 more, then uses 8. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0073",
+  "split": "wc-train",
+  "problem": "Aisha has 30 books and gives away 11. How many books are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 19,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 30 books and gives away 11. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0074",
+  "split": "wc-train",
+  "problem": "Jonas buys 9 packs with 8 baskets each, plus 30 loose baskets. How many baskets in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 102,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas buys 9 packs with 8 baskets each, plus 30 loose baskets. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0075",
+  "split": "wc-train",
+  "problem": "David buys 4 packs with 4 stickers each, plus 18 loose stickers. How many stickers in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 34,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David buys 4 packs with 4 stickers each, plus 18 loose stickers. How many stickers in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0076",
+  "split": "wc-train",
+  "problem": "Sara has 59 apples. Sara gets 9 more. How many apples does Sara have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 68,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 59 apples. Sara gets 9 more. How many apples does Sara have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0077",
+  "split": "wc-train",
+  "problem": "Aisha has 12 books. Aisha gets 58 more. How many books does Aisha have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 70,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 12 books. Aisha gets 58 more. How many books does Aisha have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0078",
+  "split": "wc-train",
+  "problem": "Mia shares 198 cards equally among 6 friends. How many cards does each friend get?",
+  "ops": [
+   "divide"
+  ],
+  "answer": 33,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia shares 198 cards equally among 6 friends. How many cards does each friend get?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0079",
+  "split": "wc-train",
+  "problem": "Sara plants 5 rows with 5 seeds each. 5 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 20,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara plants 5 rows with 5 seeds each. 5 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0080",
+  "split": "wc-train",
+  "problem": "Aisha plants 7 rows with 6 seeds each. 28 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 14,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha plants 7 rows with 6 seeds each. 28 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0081",
+  "split": "wc-train",
+  "problem": "Marco collects 31 seeds on Monday, 37 on Tuesday and 18 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 86,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco collects 31 seeds on Monday, 37 on Tuesday and 18 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0082",
+  "split": "wc-train",
+  "problem": "Sara plants 11 rows with 9 seeds each. 35 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 64,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara plants 11 rows with 9 seeds each. 35 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0083",
+  "split": "wc-train",
+  "problem": "Lena has 66 cards, buys 9 more, then uses 19. How many cards are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 56,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 66 cards, buys 9 more, then uses 19. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0084",
+  "split": "wc-train",
+  "problem": "Marco collects 40 apples on Monday, 4 on Tuesday and 29 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 73,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco collects 40 apples on Monday, 4 on Tuesday and 29 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0085",
+  "split": "wc-train",
+  "problem": "Mia plants 5 rows with 6 seeds each. 10 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 20,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia plants 5 rows with 6 seeds each. 10 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0086",
+  "split": "wc-train",
+  "problem": "Mia earns 4 coins per hour for 3 hours, then spends 11 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 1,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia earns 4 coins per hour for 3 hours, then spends 11 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0087",
+  "split": "wc-train",
+  "problem": "Lena collects 12 baskets on Monday, 20 on Tuesday and 4 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 36,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena collects 12 baskets on Monday, 20 on Tuesday and 4 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0088",
+  "split": "wc-train",
+  "problem": "Tom has 90 apples, buys 10 more, then uses 25. How many apples are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 75,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 90 apples, buys 10 more, then uses 25. How many apples are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0089",
+  "split": "wc-train",
+  "problem": "Lena plants 10 rows with 8 seeds each. 58 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena plants 10 rows with 8 seeds each. 58 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0090",
+  "split": "wc-train",
+  "problem": "Jonas bakes 5 trays with 5 books each and sells 14. How many books are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 11,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas bakes 5 trays with 5 books each and sells 14. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0091",
+  "split": "wc-train",
+  "problem": "Felix has 48 marbles, buys 20 more, then uses 29. How many marbles are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 39,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 48 marbles, buys 20 more, then uses 29. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0092",
+  "split": "wc-train",
+  "problem": "Jonas plants 12 rows with 10 seeds each. 101 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 19,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas plants 12 rows with 10 seeds each. 101 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0093",
+  "split": "wc-train",
+  "problem": "Tom plants 12 rows with 10 seeds each. 11 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 109,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom plants 12 rows with 10 seeds each. 11 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0094",
+  "split": "wc-train",
+  "problem": "David has 8 boxes with 5 coins in each box. How many coins in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 40,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 8 boxes with 5 coins in each box. How many coins in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0095",
+  "split": "wc-train",
+  "problem": "Marco earns 2 coins per hour for 5 hours, then spends 9 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 1,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco earns 2 coins per hour for 5 hours, then spends 9 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0096",
+  "split": "wc-train",
+  "problem": "Jonas earns 8 coins per hour for 3 hours, then spends 23 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 1,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas earns 8 coins per hour for 3 hours, then spends 23 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0097",
+  "split": "wc-train",
+  "problem": "Jonas bakes 7 trays with 9 cards each and sells 9. How many cards are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 54,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas bakes 7 trays with 9 cards each and sells 9. How many cards are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0098",
+  "split": "wc-train",
+  "problem": "Sara bakes 3 trays with 6 books each and sells 1. How many books are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 17,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara bakes 3 trays with 6 books each and sells 1. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0099",
+  "split": "wc-train",
+  "problem": "Sara has 58 books, buys 10 more, then uses 44. How many books are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 24,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 58 books, buys 10 more, then uses 44. How many books are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0100",
+  "split": "wc-train",
+  "problem": "Aisha has 56 rolls, buys 36 more, then uses 76. How many rolls are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 16,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha has 56 rolls, buys 36 more, then uses 76. How many rolls are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0101",
+  "split": "wc-train",
+  "problem": "Aisha plants 4 rows with 9 seeds each. 22 seeds do not sprout. How many seeds sprout?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 14,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha plants 4 rows with 9 seeds each. 22 seeds do not sprout. How many seeds sprout?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0102",
+  "split": "wc-train",
+  "problem": "Mia has 7 boxes with 4 seeds in each box. How many seeds in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 28,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 7 boxes with 4 seeds in each box. How many seeds in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0103",
+  "split": "wc-train",
+  "problem": "David has 81 seeds, buys 15 more, then uses 23. How many seeds are left?",
+  "ops": [
+   "add",
+   "subtract"
+  ],
+  "answer": 73,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 81 seeds, buys 15 more, then uses 23. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0104",
+  "split": "wc-train",
+  "problem": "Jonas collects 27 marbles on Monday, 18 on Tuesday and 37 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 82,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas collects 27 marbles on Monday, 18 on Tuesday and 37 on Wednesday. How many in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0105",
+  "split": "wc-train",
+  "problem": "Felix has 12 boxes with 5 apples in each box. How many apples in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 60,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix has 12 boxes with 5 apples in each box. How many apples in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0106",
+  "split": "wc-train",
+  "problem": "Jonas earns 5 coins per hour for 6 hours, then spends 17 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 13,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Jonas earns 5 coins per hour for 6 hours, then spends 17 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0107",
+  "split": "wc-train",
+  "problem": "Felix earns 4 coins per hour for 5 hours, then spends 8 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 12,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Felix earns 4 coins per hour for 5 hours, then spends 8 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0108",
+  "split": "wc-train",
+  "problem": "Sara has 6 boxes with 3 rolls in each box. How many rolls in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 18,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Sara has 6 boxes with 3 rolls in each box. How many rolls in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0109",
+  "split": "wc-train",
+  "problem": "David has 11 apples. David gets 20 more. How many apples does David have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 31,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "David has 11 apples. David gets 20 more. How many apples does David have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0110",
+  "split": "wc-train",
+  "problem": "Tom has 10 boxes with 12 coins in each box. How many coins in total?",
+  "ops": [
+   "multiply"
+  ],
+  "answer": 120,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Tom has 10 boxes with 12 coins in each box. How many coins in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0111",
+  "split": "wc-train",
+  "problem": "Marco has 26 marbles. Marco gets 41 more. How many marbles does Marco have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 67,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco has 26 marbles. Marco gets 41 more. How many marbles does Marco have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0112",
+  "split": "wc-train",
+  "problem": "Lena has 62 marbles and gives away 4. How many marbles are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 58,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena has 62 marbles and gives away 4. How many marbles are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0113",
+  "split": "wc-train",
+  "problem": "Priya has 14 seeds and gives away 9. How many seeds are left?",
+  "ops": [
+   "subtract"
+  ],
+  "answer": 5,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 14 seeds and gives away 9. How many seeds are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0114",
+  "split": "wc-train",
+  "problem": "Lena bakes 9 trays with 9 pens each and sells 59. How many pens are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 22,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Lena bakes 9 trays with 9 pens each and sells 59. How many pens are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0115",
+  "split": "wc-train",
+  "problem": "Priya has 31 stickers. Priya gets 7 more. How many stickers does Priya have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 38,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya has 31 stickers. Priya gets 7 more. How many stickers does Priya have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0116",
+  "split": "wc-train",
+  "problem": "Aisha buys 5 packs with 6 baskets each, plus 6 loose baskets. How many baskets in total?",
+  "ops": [
+   "multiply",
+   "add"
+  ],
+  "answer": 36,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Aisha buys 5 packs with 6 baskets each, plus 6 loose baskets. How many baskets in total?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0117",
+  "split": "wc-train",
+  "problem": "Mia has 49 seeds. Mia gets 25 more. How many seeds does Mia have now?",
+  "ops": [
+   "add"
+  ],
+  "answer": 74,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Mia has 49 seeds. Mia gets 25 more. How many seeds does Mia have now?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0118",
+  "split": "wc-train",
+  "problem": "Priya earns 2 coins per hour for 5 hours, then spends 2 coins. How many coins are left?",
+  "ops": [
+   "multiply",
+   "subtract"
+  ],
+  "answer": 8,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Priya earns 2 coins per hour for 5 hours, then spends 2 coins. How many coins are left?"
+   }
+  ]
+ },
+ {
+  "id": "wc-train-0119",
+  "split": "wc-train",
+  "problem": "Marco collects 20 baskets on Monday, 31 on Tuesday and 8 on Wednesday. How many in total?",
+  "ops": [
+   "add",
+   "add"
+  ],
+  "answer": 59,
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a careful arithmetic assistant. First write one line naming the arithmetic operations you need, in the order you will use them, exactly like: Operations: multiply, subtract (only the words add, subtract, multiply, divide, comma separated). Then solve the problem step by step, showing each computation. End with the final numeric answer in \\boxed{}."
+   },
+   {
+    "role": "user",
+    "content": "Marco collects 20 baskets on Monday, 31 on Tuesday and 8 on Wednesday. How many in total?"
+   }
+  ]
+ }
+]

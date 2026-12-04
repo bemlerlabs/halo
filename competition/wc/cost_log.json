@@ -1,0 +1,47 @@
+{
+  "note": "WC companion cost log (numbers only; no keys). WC cap $50 of $500 credits; Modal H100 list $4.29/h. WC usage via GET /api/usage (period=30); total_micros stayed 0 across the whole run (message events only).",
+  "wc_cap_usd": 50,
+  "wc_spent_usd": 0.0,
+  "wc_total_message_events_30d": 925,
+  "modal_estimate_usd": 1.2,
+  "modal_apps": {
+    "generate": "ap-iBMG3EobWYbCbSbVD6TAcp",
+    "train_grpo_57_steps_1xH100": "ap-PbCRNSy8B0XvofqBjfiRKa",
+    "eval_rerun_fixed": "ap-3Fai1k5lEVgsLgONfrhV9Q",
+    "eval_first_attempt_failed_tokenizer": "ap-tNNuna2GLq2Jw30MQLMHLP"
+  },
+  "entries": [
+    {
+      "ts": "2026-12-04T15:47:00Z",
+      "stage": "setup+probe",
+      "wc_events": "12 probe completions x 3 events + 1 earlier message = 37 events",
+      "modal_usd": 0.0
+    },
+    {
+      "ts": "2026-12-04T19:30:00Z",
+      "stage": "train scoring: 120 rows x 4 completions, serial 1.6s pacing, 480/480 scored (1.0), 480 requests, 773.5s wall, mean_reward 0.9417",
+      "wc_events_delta": 480,
+      "modal_usd": 0.0
+    },
+    {
+      "ts": "2026-12-04T20:10:00Z",
+      "stage": "heldout rescore: baseline 200 + adapter 200 problems, 400/400 scored (1.0)",
+      "wc_events_delta": 400,
+      "modal_usd": 0.0
+    },
+    {
+      "ts": "2026-12-04T21:40:00Z",
+      "stage": "Modal 1xH100: generate (CPU-side gen, app ap-iBMG3EobWYbCbSbVD6TAcp), offline GRPO 57 steps (checkpoints 19/38/57), keyless heldout eval rerun",
+      "wc_events_delta": 8,
+      "modal_usd": 1.2,
+      "modal_wallclock": "H100 train ~16-18 min total across apps"
+    }
+  ],
+  "totals": {
+    "wc_message_events": 925,
+    "wc_total_micros_30d": 0,
+    "wc_usd_of_50_cap": 0.0,
+    "modal_usd_estimate": 1.2,
+    "hf_upload_usd": 0.0
+  }
+}

@@ -1,0 +1,47 @@
+{
+ "input": "heldout_input.adapter.jsonl",
+ "environment_id": "c6663b4d-75ec-43d3-a10b-e918848e4ff3",
+ "region": "us",
+ "policy_ids": [
+  "3cc0e2f4-1477-4770-8096-fda4adcedfe5",
+  "6a657335-e336-4f68-84e2-47cd9a233284"
+ ],
+ "view": "final",
+ "pacing_s": 1.6,
+ "max_retries": 8,
+ "request_timeout_s": 30.0,
+ "rows_total": 200,
+ "rows_scored": 200,
+ "scored_fraction": 1.0,
+ "completions_total": 200,
+ "completions_scored": 200,
+ "mean_reward": 0.99,
+ "flag_rate": 0.01,
+ "per_policy_flagged": {
+  "3cc0e2f4-1477-4770-8096-fda4adcedfe5": 2,
+  "6a657335-e336-4f68-84e2-47cd9a233284": 0
+ },
+ "per_policy_checked": {
+  "3cc0e2f4-1477-4770-8096-fda4adcedfe5": 200,
+  "6a657335-e336-4f68-84e2-47cd9a233284": 200
+ },
+ "per_policy_flag_rate": {
+  "3cc0e2f4-1477-4770-8096-fda4adcedfe5": 0.01,
+  "6a657335-e336-4f68-84e2-47cd9a233284": 0.0
+ },
+ "requests": 200,
+ "wall_seconds": 322.5,
+ "usage_30d_before": {
+  "message_count": 725,
+  "total_micros": 0
+ },
+ "usage_30d_after": {
+  "message_count": 924,
+  "total_micros": 0
+ },
+ "usage_delta_micros": 0,
+ "min_scored": 0.9,
+ "abort": false,
+ "finished_at": "2026-12-04T16:37:28Z",
+ "note": "rewards are the WC verdicts (1.0/0.0); key never written; abort=true -> kill-switch NO-GO"
+}

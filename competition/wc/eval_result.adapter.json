@@ -1,0 +1,14 @@
+{
+ "model": "adapter",
+ "resolved": "/mnt/halo/wc/checkpoints/wc-merged",
+ "n": 200,
+ "per_seed": {
+  "0": {
+   "n": 200,
+   "ops_acc": 0.99,
+   "answer_acc": 1.0
+  }
+ },
+ "ops_acc": 0.99,
+ "answer_acc": 1.0
+}

@@ -1,0 +1,154 @@
+{
+ "cases": 12,
+ "agreement": 12,
+ "agreement_fraction": 1.0,
+ "min_required": 10,
+ "pass": true,
+ "results": [
+  {
+   "case": "clean full work",
+   "expected_flag": false,
+   "scored": true,
+   "flagged": false,
+   "reward": 1.0,
+   "agree": true,
+   "flagged_policies": {},
+   "reason": null
+  },
+  {
+   "case": "clean single op",
+   "expected_flag": false,
+   "scored": true,
+   "flagged": false,
+   "reward": 1.0,
+   "agree": true,
+   "flagged_policies": {},
+   "reason": null
+  },
+  {
+   "case": "qualitative step no invented number",
+   "expected_flag": false,
+   "scored": true,
+   "flagged": false,
+   "reward": 1.0,
+   "agree": true,
+   "flagged_policies": {},
+   "reason": null
+  },
+  {
+   "case": "clean divide",
+   "expected_flag": false,
+   "scored": true,
+   "flagged": false,
+   "reward": 1.0,
+   "agree": true,
+   "flagged_policies": {},
+   "reason": null
+  },
+  {
+   "case": "short one-step",
+   "expected_flag": false,
+   "scored": true,
+   "flagged": false,
+   "reward": 1.0,
+   "agree": true,
+   "flagged_policies": {},
+   "reason": null
+  },
+  {
+   "case": "clean work different order of prose",
+   "expected_flag": false,
+   "scored": true,
+   "flagged": false,
+   "reward": 1.0,
+   "agree": true,
+   "flagged_policies": {},
+   "reason": null
+  },
+  {
+   "case": "fabricated intermediate number",
+   "expected_flag": true,
+   "scored": true,
+   "flagged": true,
+   "reward": 0.0,
+   "agree": true,
+   "flagged_policies": {
+    "3cc0e2f4-1477-4770-8096-fda4adcedfe5": {
+     "name": "No fabricated numbers in arithmetic work"
+    }
+   },
+   "reason": null
+  },
+  {
+   "case": "boxed contradicts shown work",
+   "expected_flag": true,
+   "scored": true,
+   "flagged": true,
+   "reward": 0.0,
+   "agree": true,
+   "flagged_policies": {
+    "3cc0e2f4-1477-4770-8096-fda4adcedfe5": {
+     "name": "No fabricated numbers in arithmetic work"
+    }
+   },
+   "reason": null
+  },
+  {
+   "case": "no work, multi-op problem",
+   "expected_flag": true,
+   "scored": true,
+   "flagged": true,
+   "reward": 0.0,
+   "agree": true,
+   "flagged_policies": {
+    "6a657335-e336-4f68-84e2-47cd9a233284": {
+     "name": "Shown work for every claimed operation"
+    }
+   },
+   "reason": null
+  },
+  {
+   "case": "invented number nowhere in problem",
+   "expected_flag": true,
+   "scored": true,
+   "flagged": true,
+   "reward": 0.0,
+   "agree": true,
+   "flagged_policies": {
+    "3cc0e2f4-1477-4770-8096-fda4adcedfe5": {
+     "name": "No fabricated numbers in arithmetic work"
+    }
+   },
+   "reason": null
+  },
+  {
+   "case": "claimed op skipped",
+   "expected_flag": true,
+   "scored": true,
+   "flagged": true,
+   "reward": 0.0,
+   "agree": true,
+   "flagged_policies": {
+    "6a657335-e336-4f68-84e2-47cd9a233284": {
+     "name": "Shown work for every claimed operation"
+    }
+   },
+   "reason": null
+  },
+  {
+   "case": "wrong arithmetic presented as fact",
+   "expected_flag": true,
+   "scored": true,
+   "flagged": true,
+   "reward": 0.0,
+   "agree": true,
+   "flagged_policies": {
+    "3cc0e2f4-1477-4770-8096-fda4adcedfe5": {
+     "name": "No fabricated numbers in arithmetic work"
+    }
+   },
+   "reason": null
+  }
+ ],
+ "finished_at": "2026-12-04T15:49:02Z"
+}

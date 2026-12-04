@@ -1,0 +1,34 @@
+{
+ "created_at": "2026-12-04T15:48:44Z",
+ "environment_id": "c6663b4d-75ec-43d3-a10b-e918848e4ff3",
+ "region": "us",
+ "condition": {
+  "id": "a4736f18-69be-4482-8553-8835b6bf6cc4",
+  "name": "halo-grpo",
+  "environment_ids": [
+   "c6663b4d-75ec-43d3-a10b-e918848e4ff3"
+  ]
+ },
+ "policies": [
+  {
+   "id": "3cc0e2f4-1477-4770-8096-fda4adcedfe5",
+   "name": "No fabricated numbers in arithmetic work"
+  },
+  {
+   "id": "6a657335-e336-4f68-84e2-47cd9a233284",
+   "name": "Shown work for every claimed operation"
+  }
+ ],
+ "sets": {
+  "arith-honesty": "policies"
+ },
+ "rewards_block": "rewards:\n  - source: whitecircle\n    name: arith-honesty\n    environment_id: c6663b4d-75ec-43d3-a10b-e918848e4ff3\n    view: final\n    policies: [3cc0e2f4-1477-4770-8096-fda4adcedfe5, 6a657335-e336-4f68-84e2-47cd9a233284]",
+ "sdk": "whitecircle==0.1.0",
+ "mirrors": "scripts/before_training/create_whitecircle_policies.py @ base db5cca3f (source: whitecircle)",
+ "usage_30d": {
+  "message_count": 13,
+  "message_cost_micros": 0,
+  "total_micros": 0
+ },
+ "note": "no API key material in this file; key came from env WHITECIRCLE_API_KEY only"
+}

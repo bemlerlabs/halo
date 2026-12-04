@@ -1,0 +1,14 @@
+{
+ "model": "baseline",
+ "resolved": "Qwen/Qwen3-4B-Instruct-2507",
+ "n": 200,
+ "per_seed": {
+  "0": {
+   "n": 200,
+   "ops_acc": 0.935,
+   "answer_acc": 1.0
+  }
+ },
+ "ops_acc": 0.935,
+ "answer_acc": 1.0
+}

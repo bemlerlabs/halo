@@ -1,0 +1,80 @@
+# =============================================================================
+# WC companion recipe (White Circle Halo Competition, cutoff 10.12.2026 23:59 CET)
+# Halo 1.3.0 OFFLINE GRPO on OUR OWN task (competition/wc/task_gen.py synthetic
+# arithmetic word problems) with rewards = White Circle verdicts (1.0/0.0) that
+# were scored OFFLINE by competition/wc/score_wc_paced.py against OUR OWN
+# policies (wc_policies.json) in OUR OWN environment (wc_setup.json).
+#
+# This is the billy-style pattern (verdicts ARE the reward term of the RL run),
+# but on our own task/policies/environment (§193: not billy's secret kind-naming).
+# The rewards: block the run was scored with (source: whitecircle, printed by
+# setup_wc.py / halo run create-whitecircle-policies equivalent) is recorded in
+# wc_setup.json. Training itself is KEY-LESS: the judge rerun needs no tokens —
+# it consumes the committed wc_scored.jsonl (HF-public dataset
+# bemlerlabs/halo-ft-hf-wc-trajectories).
+#
+# Run on Modal 1x H100 (halo:hopper-1.3.0, private copy at /workspace):
+#   whitehalo launch grpo/offline /wc/wc_recipe.yaml -n 1 -- --output_dir=/mnt/halo/wc/checkpoints/wc-adapter
+# =============================================================================
+
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+# --- Dataset: WC-scored offline-GRPO jsonl (volume path on Modal) --------------
+# Row shape (halo OfflineGRPOConfig contract):
+#   {"id", "prompt": [messages], "completions": [[messages], ...],
+#    "rewards": [1.0/0.0 WC verdicts], "answer", "ops", "source": "wc-arith"}
+# wc-train split of OUR OWN synthetic task only; wc-heldout is never trained on
+# and no GSM8K split (train or test) is used anywhere -> no test contamination.
+dataset:
+  - /mnt/halo/wc/data/wc_scored.jsonl
+
+# --- Offline GRPO objective (same as the submitted ft-hf recipe) ---------------
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+policy_gradient_formulation: prob_weighted
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+# --- LoRA adapter (own adapter; the submitted ft-hf checkpoint is NOT touched) --
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+# --- Training ------------------------------------------------------------------
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8   # 16 groups per optimizer step; 120 rows -> ~7.5 steps/epoch
+max_steps: 57                    # ~7.6 epochs of the 120-row WC set (billy: 57 steps)
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+weight_decay: 0.0
+seed: 42
+data_seed: 42
+
+# --- Sequence budgets ----------------------------------------------------------
+max_prompt_length: 512
+max_completion_length: 1024
+
+# --- Memory (1x H100 80 GB) ----------------------------------------------------
+gradient_checkpointing: true
+
+# --- Output --------------------------------------------------------------------
+output_dir: /mnt/halo/wc/checkpoints/wc-adapter
+save_strategy: steps
+save_steps: 19
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging (key-less) --------------------------------------------------------
+logging_steps: 1
+logging_first_step: true
+report_to: []
+
+dataloader_num_workers: 2
+dataloader_drop_last: true
+remove_unused_columns: false

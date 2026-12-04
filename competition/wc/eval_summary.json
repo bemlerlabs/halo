@@ -1,0 +1,17 @@
+{
+ "heldout": "wc_heldout.json",
+ "n": 200,
+ "seeds": [
+  0
+ ],
+ "baseline": {
+  "ops_acc": 0.935,
+  "answer_acc": 1.0
+ },
+ "adapter": {
+  "ops_acc": 0.99,
+  "answer_acc": 1.0
+ },
+ "delta_ops_acc": 0.055,
+ "delta_answer_acc": 0.0
+}
