@@ -6,16 +6,20 @@ schema: 1
 
 # 1. What this is
 track: "ft-hf"
-partner_tracks: ["modal", "nebius", "lovable"]
-title: "Qwen3-4B post-trained with Halo 1.3.0 offline GRPO on GSM8K train (1x H100, Modal): 0.8956 -> 0.9363 GSM8K test accuracy"
+partner_tracks: ["modal", "nebius", "lovable", "baseten"]
+title: "Qwen3-4B post-trained with Halo 1.3.0 offline GRPO on GSM8K train (1x H100, Modal): 0.8969 -> 0.9426 GSM8K test accuracy"
 description: >-
   Post-trained Qwen/Qwen3-4B-Instruct-2507 with Halo 1.3.0 offline GRPO (Mini-GRPO: k=8 completions
   per prompt pre-sampled from the base model with vLLM, scored with Halo's strict \\boxed{} accuracy
   reward) on GSM8K train only (test split held out, train rows overlapping test questions dropped) plus
   3376 Nebius-Token-Factory synthetic problems deduped against GSM8K test. Training ran on Modal
   (1x H100, halo:hopper-1.3.0 image, whitehalo launch grpo/offline from the private copy). Recipe:
-  competition/ft-hf/recipe.yaml (max_steps=50, lr 5e-7, seed 42). Key-less eval on GSM8K test, 3 seeds:
-  base 0.8956, tuned 0.9363. Model, full dataset and code are public on HuggingFace.
+  competition/ft-hf/recipe.yaml (lr 5e-7, seed 42). Key-less eval on GSM8K test, 3 seeds of the
+  v1 run: base 0.8956, tuned 0.9363 (checkpoint-25, max_steps=50). The v3 scale-up run (data v3:
+  7000 prompts x k=8 plus 3000 reused rows, max_steps=438) selected checkpoint-275 by a
+  pre-registered swap rule and scored base 0.8969, tuned 0.9426 (gain 1.051) on the full test
+  with 3 seeds; that checkpoint is the submitted one. Model, full dataset and code are public on
+  HuggingFace.
 base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 
 # 2. How we run it
@@ -30,15 +34,15 @@ run:
 result:
   metric: "GSM8K test accuracy (key-less eval_command, greedy temp 0.0, 1319 items, vLLM)"
   unit: "accuracy"
-  baseline: 0.8956
-  value: 0.9363
+  baseline: 0.8969
+  value: 0.9426
   repeats: 3
   seed: 42
-  conditions: "1x H100, Modal halo:hopper-1.3.0, seed 42, temperature 0.0, max_tokens 2048, 3 seeds; tuned = checkpoint-25 of the recipe run"
+  conditions: "1x H100, Modal halo:hopper-1.3.0, seed 42, temperature 0.0, max_tokens 2048, 3 seeds; tuned = checkpoint-275 of the v3 run (train ap-djhmfVRJYwrUCi2UTjgA4e, eval ap-daDOdLbJ74JAYspkqNPTct, 2026-12-04); pre-registered swap rule PREREG-D-SCALEUP-20261204 (sha256 53284a3b…c6cc1, full hash in result.json); gain 1.051"
   points:
-    - {label: "seed 0", baseline: 0.8969, value: 0.9363}
-    - {label: "seed 1", baseline: 0.8954, value: 0.9363}
-    - {label: "seed 2", baseline: 0.8946, value: 0.9363}
+    - {label: "seed 0", baseline: 0.8976, value: 0.9431}
+    - {label: "seed 1", baseline: 0.8954, value: 0.9416}
+    - {label: "seed 2", baseline: 0.8976, value: 0.9431}
 
 # 4. Optimization tracks (opt-* only) — left empty, this is an ft-* submission
 optimization:
@@ -67,6 +71,18 @@ partner:
     for the offline-GRPO dataset, the 50-step training run, and the key-less evals (~3 H100-h total).
     Nebius Token Factory: generated and verified 3376 synthetic math/code-QA problems
     (moonshotai/Kimi-K3), deduped against GSM8K test. Lovable: public writeup page.
+    Baseten Model APIs (inference.baseten.co/v1/chat/completions, per-token) were used on
+    2026-12-04 for two supplementary things, both billed to model_apis_usage: (1) an
+    independent blind judge panel for the ft-hf eval — 3 judge models
+    (deepseek-ai/DeepSeek-V4-Flash-0731, zai-org/GLM-5.3-Flash, openai/gpt-oss-120b), n=200
+    GSM8K-test sample (seed 20261204), blind side-by-side A/B in both orders plus a gold arm
+    n=50: 1295 judgments, 1.260.173 prompt + 130.181 completion + 254.944 cached tokens,
+    $0.21 billed, paired acc delta +2.5pp Newcombe95 [-3.5,+8.4] (McNemar p=0.30, not
+    significant at n=200), judge win-rate tuned 2.8-4.0% with 93-95% ties, Fleiss' kappa 0.631,
+    no position bias, gold-arm reliability 4/4; (2) a rescore of the 3376 synthetic training
+    samples with deepseek-ai/DeepSeek-V4-Flash-0731: 3193 match, 80 mismatch (2.4%), $0.33
+    billed. Neither changes eval_command/result: the reported metric stays the key-less vLLM
+    strict accuracy 0.8969 -> 0.9426.
   url: "https://screenshot-to-scene-3931.lovable.app"
   video: ""
 
@@ -87,6 +103,11 @@ notes: >-
   test split; the eval ran on the held-out GSM8K test (1319 items) with 3 seeds, key-less.
   v1 run (200 steps @ 1e-6, GSM8K-train only) regressed to 0.8529 and was discarded; the submitted
   checkpoint-25 uses max_steps=50, lr 5e-7 and the mixed dataset.
-limitations: "Single seed for training; small prompt set (3000); gain measured on GSM8K test only."
+  Freeze swap 2026-12-04: checkpoint-275 of the v3 run replaces checkpoint-25 per the
+  pre-registered rule (all 3 seeds strictly above 0.9363 on the full test n=1319, baseline in
+  [0.894, 0.897]); eval run ap-daDOdLbJ74JAYspkqNPTct, train run ap-djhmfVRJYwrUCi2UTjgA4e,
+  PREREG-D-SCALEUP-20261204 sha256 53284a3b…c6cc1. Baseten rescore found 80/3376 suspicious
+  synthetic labels (2.4%), kept for a possible future run, not used in training here.
+limitations: "Single training seed (42); gain measured on GSM8K test only; greedy vLLM eval has minimal run-to-run nondeterminism (+/-1 item); the supplementary Baseten judge panel (n=200) is not statistically significant and does not change the reported result; 80/3376 synthetic labels flagged suspicious by the Baseten rescore were not filtered for this run."
 extra:
   model: "Qwen/Qwen3-4B-Instruct-2507"

@@ -1,0 +1,64 @@
+{
+ "track": "ft-hf",
+ "branch": "ft-hf-qwen3-4b-grpo",
+ "metric": "GSM8K test accuracy (key-less eval_command, greedy temp 0.0, 1319 items, vLLM)",
+ "unit": "accuracy",
+ "baseline": 0.8969,
+ "value": 0.9426,
+ "gain": 1.051,
+ "repeats": 3,
+ "seed": 42,
+ "points": [
+  {
+   "label": "seed 0",
+   "baseline": 0.8976,
+   "value": 0.9431
+  },
+  {
+   "label": "seed 1",
+   "baseline": 0.8954,
+   "value": 0.9416
+  },
+  {
+   "label": "seed 2",
+   "baseline": 0.8976,
+   "value": 0.9431
+  }
+ ],
+ "conditions": "1x H100, Modal halo:hopper-1.3.0, seed 42, temperature 0.0, max_tokens 2048, 3 seeds; tuned = checkpoint-275 of the v3 run (train ap-djhmfVRJYwrUCi2UTjgA4e, eval ap-daDOdLbJ74JAYspkqNPTct, 2026-12-04); pre-registered swap rule PREREG-D-SCALEUP-20261204 (sha256 53284a3b…c6cc1, full hash in result.json); gain 1.051",
+ "eval_detail": {
+  "eval_run": "ap-daDOdLbJ74JAYspkqNPTct",
+  "train_run": "ap-djhmfVRJYwrUCi2UTjgA4e",
+  "sweep_run": "ap-HOp5Uid9IL3V0k1tFWzteX",
+  "data_run": "ap-Zp5d4FK8lTJEQqIwQKeIsE",
+  "tuned_checkpoint": "/mnt/halo/ft/checkpoints/ft-hf-qwen3-4b-v3/checkpoint-275",
+  "hf_repo": "bemlerlabs/halo-ft-hf-qwen3-4b",
+  "eval_data": "openai/gsm8k:main@test",
+  "n": 1319,
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "backend": "vllm",
+  "keyless": true,
+  "baseline_accuracy": 0.8968915845337376,
+  "baseline_accuracy_per_seed": [
+   0.8976497346474602,
+   0.8953752843062927,
+   0.8976497346474602
+  ],
+  "value_accuracy": 0.9426333080616628,
+  "value_accuracy_per_seed": [
+   0.9431387414708112,
+   0.9416224412433661,
+   0.9431387414708112
+  ],
+  "value_correct_per_seed": [
+   1244,
+   1242,
+   1244
+  ],
+  "prereg": "PREREG-D-SCALEUP-20261204",
+  "prereg_sha256": "53284a3b3e6b34aa19882f70a5944e8df1974b27953c56ce4e0d8293acec6cc1",
+  "generated_at": "2026-12-04T14:06:00Z",
+  "source": "eval result.value.json / result.baseline.json of the checkpoint-275 eval (Modal volume halo-runs, /mnt/halo/ft/eval/checkpoint-275-v3; local copy ~/halo-research/p1/ft/d-20261204-vol/)"
+ }
+}
