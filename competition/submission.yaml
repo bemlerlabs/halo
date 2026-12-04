@@ -58,7 +58,7 @@ optimization:
     The pinned sample of the reference row: the first 100,000 rows of sample/10BT/000_00000.parquet
     (revision 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9, text_sha256 pinned in rows.yaml), shared by
     every preparation row.
-  post: ""
+  post: "https://x.com/MimiT3chAi/status/2128828375699775494"
 
 # 5. Post-training track (unused for opt-*)
 finetune:
