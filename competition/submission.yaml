@@ -58,7 +58,7 @@ optimization:
     The pinned sample of the reference row: the first 100,000 rows of sample/10BT/000_00000.parquet
     (revision 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9, text_sha256 pinned in rows.yaml), shared by
     every preparation row.
-  post: ""
+  post: "https://x.com/MimiT3chAi/status/2128828375699775494"
 
 # 5. Post-training track (unused for opt-*)
 finetune:
@@ -93,7 +93,7 @@ agents:
   - {name: "Qoder", model: "qwen3.8-flash-next"}
 notes: >-
   Measured on Modal run
-  https://modal.com/apps/bemlerlabs/halo-comp-2026/ap-xLbh4nNCXmk3WMXfHtKIiF, 2026-12-03, all
+  https://modal.com/apps/bemlerlabs/halo-comp-2026/ap-dVck7LTU7C83raA0TsoWLo, 2026-12-04, all
   checks green. run.hardware intentionally empty: the row is CPU-only and the measurement machine
   had no GPU, so no enum value applies (see comment at run.hardware; open point W8 / Fakt 131(4)).
 limitations: >-
