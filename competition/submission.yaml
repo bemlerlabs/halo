@@ -58,7 +58,7 @@ finetune:
   generated_with: ["Nebius Token Factory: moonshotai/Kimi-K3"]
   eval_command: "python competition/ft-hf/eval_gsm8k.py --base Qwen/Qwen3-4B-Instruct-2507 --tuned bemlerlabs/halo-ft-hf-qwen3-4b --seeds 3 --out-dir eval-results"
   eval_data: "openai/gsm8k:main@test"
-  post: ""   # X-Post-Adresse nach dem Posten eintragen (Pflicht fuer die finale Submission)
+  post: "https://x.com/MimiT3chAi/status/2128640159239262546"   # X-Post (Pflicht fuer finale Submission)
 
 # 6. Best-use tracks
 partner:
@@ -71,15 +71,17 @@ partner:
   video: ""
 
 # 7. Which submission is judged
-final_review: false
-trajectories: []
+final_review: true
+trajectories:
+  - "https://huggingface.co/datasets/bemlerlabs/halo-comp-2026-trajectories"
 builds_on: []
 writeup: "https://screenshot-to-scene-3931.lovable.app"
 artifacts:
   - "competition/ft-hf/modal_ft_train.py"
   - "competition/ft-hf/eval_gsm8k.py"
 agents:
-  - {name: "Mistral Vibe", model: "Mistral Large"}
+  - {name: "Mistral Vibe", model: "Mistral Large (mistral-large-4-0)"}
+  - {name: "Qoder", model: "qwen3.8-flash-next"}
 notes: >-
   Contamination guard: training data is GSM8K train split only plus Nebius synth deduped against the
   test split; the eval ran on the held-out GSM8K test (1319 items) with 3 seeds, key-less.

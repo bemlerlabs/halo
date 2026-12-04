@@ -4,7 +4,7 @@ White Circle Halo Competition (cutoff 10.12.2026 23:59 CET).
 Stages (local entrypoint `--stage`):
   smoke  = gen_data(n_prompts=192, full=False) + train(max_steps=5)   <- run FIRST
   data   = gen_data(n_prompts=3000, full=True)  (GSM8K train + deduped Nebius synth)
-  train  = whitehalo launch grpo/offline /ft/recipe.yaml -n 1  (full max_steps=200)
+  train  = whitehalo launch grpo/offline /ft/recipe.yaml -n 1  (submitted run: max_steps=50 @ lr 5e-7, checkpoint-25)
   eval   = python /ft/eval_gsm8k.py --base <base> --tuned <ckpt|repo> --seeds 3
   all    = data -> train -> eval   (only after a green smoke)
 
@@ -49,7 +49,7 @@ SYNTH_REPO = "bemlerlabs/halo-ft-hf-synth-data"  # daten-engineer-ft (synth.json
 VOLUME_NAME = "halo-runs"
 DATA_PATH = "/mnt/halo/ft/data/ft_hf_offline_grpo.jsonl"
 MARKER_PATH = "/mnt/halo/ft/data/.stage.json"
-CKPT_DIR = "/mnt/halo/ft/checkpoints/ft-hf-qwen3-4b/checkpoint-200"  # final saved step
+CKPT_DIR = "/mnt/halo/ft/checkpoints/ft-hf-qwen3-4b-v2/checkpoint-25"  # submitted checkpoint (v2 run: 50 steps @ lr 5e-7)
 SMOKE_CKPT = "/mnt/halo/ft/checkpoints/smoke"
 
 SYSTEM_PROMPT = "Solve the problem step by step and put your final numeric answer in \\boxed{}."
