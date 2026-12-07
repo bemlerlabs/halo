@@ -1,0 +1,91 @@
+# =============================================================================
+# ft-mistral track on RTX 6000 PRO (branch ft-mistral-rtx6000pro, HF Jobs
+# flavor rtx-pro-6000, image public.ecr.aws/whitecircle/halo:blackwell-1.3.0):
+# Halo 1.3.0 OFFLINE GRPO (Mini-GRPO) on mistralai/Ministral-3-8B-Instruct-2512-BF16
+# with LoRA r64/a128 on the language model's self_attn q/k/v/o — per
+# PREREG-FT-MISTRAL-RTX-20261207 §4 (sha256 sidecar PREREG-FT-MISTRAL-RTX-20261207.sha256,
+# geschrieben VOR dem ersten Lauf dieses Tracks).
+#
+# Kit references (read-only): agent-docs/models/ministral3.md (LoRA regex on
+# language_model only — a name list would also match 168 Pixtral tower modules;
+# use_liger_kernel: false), examples/grpo/offline/ministral3/
+# offline-grpo-ministral3-8b-gsm8k.yaml (offline GRPO keys of the family),
+# human-docs/supported-matrix.md:29 (RTX PRO 6000 Blackwell cc 12.x: halo:blackwell
+# image, attn_implementation sdpa — auto FA4 does not run on cc 12.x; no expert
+# parallelism, DeepEP needs NVLink; "not validated" — unsere Messung ist die Evidenz).
+#
+# DATA: procedural hidden-test task "wire-repair" (p1/ft/mistralrtx/task_gen.py),
+# train seeds 800000..801999 only. The held-out test (seeds 820000..820999,
+# held-out v1 fault classes) is NEVER in this dataset — contamination-free by
+# construction + hash check in the data stage (PREREG §3).
+#
+# Smoke first (Fakt 104): uvx whitehalo==1.3.0 launch grpo/offline /ft/recipe_mistralrtx_lora.yaml -n 1 -- \
+#   --max_steps 5 --save_strategy no --output_dir /outputs/ft-mistralrtx/checkpoints/smoke
+# Full run: uvx whitehalo==1.3.0 launch grpo/offline /ft/recipe_mistralrtx_lora.yaml -n 1
+# Env: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True, HF_HOME=/outputs/hf,
+#      HALO_IN_CONTAINER=1, PYTHONPATH=/workspace
+# =============================================================================
+
+# --- Model (BF16 release of mistralai/Ministral-3-8B-Instruct-2512) ------------
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+attn_implementation: sdpa     # rules-gpu / supported-matrix.md:29 — RTX PRO 6000 (cc 12.x), FA4 unsupported, sdpa only; 1 GPU, no EP
+use_liger_kernel: false       # no Liger applier for mistral3 (ministral3.md)
+
+# --- LoRA: q/k/v/o of the language model ONLY (regex, not a name list) ----------
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)'
+
+# --- Dataset: offline-GRPO jsonl of the data stage (bucket volume /outputs) ----
+# Row shape (halo OfflineGRPOConfig contract):
+#   {"id", "prompt": [messages], "completions": [[messages], ...],
+#    "rewards": [float, ...], "answer": "canonical wire line", "source": ...}
+dataset:
+  - /outputs/ft-mistralrtx/data/ft_mistralrtx_offline_grpo.jsonl
+
+# --- Offline GRPO objective (unchanged from ft-hf v3 / ft-gpt-oss / H100 cycle 2) --
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+policy_gradient_formulation: prob_weighted
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+# --- Training (Track-Vorgabe: lr 1e-6, ~250-300 steps, N=2000 x k=8) --------------
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8   # 16 Gruppen pro optimizer step -> 250 steps = 2 Epochen ueber N=2000
+max_steps: 250
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+weight_decay: 0.0
+seed: 42
+data_seed: 42
+
+# --- Sequence budgets (data stage generates with max_new_tokens 256) ------------
+max_prompt_length: 512
+max_completion_length: 256
+
+# --- Memory (1x RTX PRO 6000 96 GB; 17.8 GB bf16 model + LoRA r64) ---------------
+gradient_checkpointing: true
+
+# --- Output (bucket volume, persists across HF jobs) -----------------------------
+output_dir: /outputs/ft-mistralrtx/checkpoints/ft-mistralrtx-ministral8b-lora
+save_strategy: steps
+save_steps: 25                   # ckpts {25..250} for the sweep
+save_total_limit: null           # keep all ckpts for the sweep
+save_only_model: true
+
+# --- Logging (key-less) ----------------------------------------------------------
+logging_steps: 1
+logging_first_step: true
+report_to: []
+
+# --- Data -------------------------------------------------------------------------
+dataloader_num_workers: 2
+dataloader_drop_last: true
+remove_unused_columns: false

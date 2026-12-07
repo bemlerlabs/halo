@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""HF-Jobs-Runner for the ft-mistral RTX 6000 PRO track (branch
+ft-mistral-rtx6000pro). Submits the pipeline stages as HF Jobs
+(`hf jobs run`, hf CLI 2.5.0) on flavor `rtx-pro-6000` ($2.75/h, 96 GB,
+image public.ecr.aws/whitecircle/halo:blackwell-1.3.0 — HF cookbook PR #275
+mapping rtx-pro-6000 -> blackwell-1.3.0, human-docs/huggingface-jobs.md
+"RTX PRO 6000"; arbitrary docker image + command, das IMPL-E2-Muster).
+
+HART-REGELN in dieser Session: KEIN Push, KEIN HF-Upload --go — default ist
+--dry-run (resolved config wird gedruckt, nichts submitted). Echter Submit nur
+mit --submit (nur die Run-Session nach PREREG + sha256-Verifikation, nie diese
+Session). Keys: HF_TOKEN nur per Keychain-Subshell in die Env des hf-CLI-Prozesses,
+nie gedruckt/geloggt; Wiring per `--secrets HF_TOKEN` (name-only).
+
+Budget: Cap ~$15.00 HF fuer den Track (Fakt 204), pre-stage guard $14.50
+(cum_usd aus cost_log.jsonl). Keine GPU-Runs nach 11.12.2026 12:00 CET
+(= 2026-12-11 11:00 UTC). PREREG+sha256-Sidecar wird VOR jedem Run verifiziert.
+
+Stages (flavor, timeout):
+  ensure_bucket cpu-basic 5m   — hf buckets create halo-runs --private (idempotent; submit only)
+  prefetch      cpu-xl    2h   — BF16 snapshot in bucket HF_HOME cachen
+  fixsnap       cpu-xl    1h   — tokenizer_config.json im Cache auf fix_mistral_regex=true patchen
+  base_dev      rtx-pro-6000 2h — BASE dev n=400 seed 0 greedy VOR data gen (KS-1: [0.2,0.75])
+  smoke         rtx-pro-6000 2h — 5-step smoke, rc=0 + t_step (KS-1)
+  data          rtx-pro-6000 6h — N=2000 x k=8, overlap assert 0, mean_reward [0.05,0.95] (KS-1)
+  train         rtx-pro-6000 8h — whitehalo grpo/offline, 250 steps, sdpa, 1 GPU
+  merge         cpu-xl    3h   — merge_peft_adapters pro ckpt (device_map cpu)
+  sweep         rtx-pro-6000 4h — base dev + ckpts dev, best ckpt (KS-2: best >= base+3pp)
+  eval          rtx-pro-6000 8h — test n=1000 seeds [0,1,2] greedy keyless + test2
+  dryupload     cpu-basic 30m  — Upload-Skript --dry-run (nie --go in dieser Session)
+
+Usage (aus p1/ft/mistralrtx/):
+  python3 hf_jobs_runner.py --stage smoke                 # dry-run (default)
+  python3 hf_jobs_runner.py --stage train --submit        # echter Run (Run-Session only)
+  python3 hf_jobs_runner.py --stage eval --inspect <job_id>
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tarfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+BASE = "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+HF = os.path.expanduser("~/.local/bin/hf")
+IMAGE = "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
+FLAVOR_GPU = "rtx-pro-6000"
+BUCKET = "hf://buckets/bemlerlabs/halo-runs:/outputs"
+CAP_USD = 15.0
+GUARD_USD = 14.50
+RTX_USD_PER_S = 2.75 / 3600.0
+# keine GPU-Runs nach 11.12.2026 12:00 CET
+NO_GPU_AFTER = 1796986800  # 2026-12-11 11:00:00 UTC (= 12:00 CET)
+
+PREREG = os.path.join(HERE, "PREREG-FT-MISTRAL-RTX-20261207.md")
+PREREG_SHA = PREREG[:-3] + ".sha256"  # PREREG-FT-MISTRAL-RTX-20261207.sha256 (wie im H100-Track)
+
+STAGES = {
+    # stage: (flavor, timeout, gpu?)
+    "ensure_bucket": ("cpu-basic", "5m", False),
+    "prefetch": ("cpu-xl", "2h", False),
+    "fixsnap": ("cpu-xl", "1h", False),
+    "base_dev": (FLAVOR_GPU, "2h", True),
+    "smoke": (FLAVOR_GPU, "2h", True),
+    "data": (FLAVOR_GPU, "6h", True),
+    "train": (FLAVOR_GPU, "8h", True),
+    "merge": ("cpu-xl", "3h", False),
+    "sweep": (FLAVOR_GPU, "4h", True),
+    "eval": (FLAVOR_GPU, "8h", True),
+    "dryupload": ("cpu-basic", "30m", False),
+}
+EMBED_FILES = ["task_gen.py", "eval_task.py", "gen_data.py", "stage_job.sh",
+               "recipe_mistralrtx_lora.yaml", "upload_hf_mistralrtx.py"]
+
+
+def sh(cmd: list, env: dict | None = None, dry: bool = False) -> subprocess.CompletedProcess:
+    print("+ " + " ".join(cmd[:6]) + (" ..." if len(cmd) > 6 else ""), flush=True)
+    if dry:
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    return subprocess.run(cmd, capture_output=True, text=True, env=env)
+
+
+def get_token_env() -> dict:
+    """HF_TOKEN aus der Keychain per Subshell in die Env — Wert wird nie gedruckt."""
+    r = subprocess.run(
+        ["bash", "-c",
+         'v="$(security find-generic-password -s "halo/hf-token" -w 2>/dev/null)"; '
+         'if [ -n "$v" ]; then printf "%s" "$v"; fi; unset v'],
+        capture_output=True, text=True)
+    tok = r.stdout
+    env = dict(os.environ)
+    if tok:
+        env["HF_TOKEN"] = tok
+    return env
+
+
+def embed_pipeline() -> str:
+    """Packt die Pipeline-Dateien als base64-tar (wie das base64-Patch-Muster aus
+    IMPL-E2) — die Branch ist lokal only, der Job holt sie sich nicht aus git."""
+    import io
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        for name in EMBED_FILES:
+            p = os.path.join(HERE, name)
+            if os.path.exists(p):
+                tar.add(p, arcname=f"mistralrtx/{name}")
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def verify_prereg() -> str:
+    if not os.path.exists(PREREG_SHA):
+        print("PREREG sidecar fehlt — Run verweigert (PREREG VOR jedem Run)", file=sys.stderr)
+        sys.exit(2)
+    want = open(PREREG_SHA).read().split()[0].strip()
+    got = hashlib.sha256(open(PREREG, "rb").read()).hexdigest()
+    if want != got:
+        print(f"PREREG sha256 mismatch: sidecar={want} file={got}", file=sys.stderr)
+        sys.exit(2)
+    print(f"PREREG verified sha256={got}")
+    return got
+
+
+def cum_usd() -> float:
+    path = os.path.join(HERE, "cost_log.jsonl")
+    try:
+        return round(sum(json.loads(l).get("est_usd", 0.0)
+                         for l in open(path) if l.strip()), 4)
+    except FileNotFoundError:
+        return 0.0
+
+
+def build_command(stage: str, b64: str) -> list:
+    inner = (f"mkdir -p /ft && echo {b64} | base64 -d | tar -xz -C /ft "
+             f"--strip-components=1 && bash /ft/stage_job.sh {stage}")
+    return ["bash", "-c", inner]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", required=True, choices=sorted(STAGES))
+    ap.add_argument("--submit", action="store_true",
+                    help="echter Submit (nur Run-Session; default = --dry-run)")
+    ap.add_argument("--inspect", default="", help="job id zum Inspect/Kosten-Loggen")
+    ap.add_argument("--name", default="")
+    args = ap.parse_args()
+
+    if args.inspect:
+        env = get_token_env()
+        r = subprocess.run([HF, "jobs", "inspect", args.inspect, "--format", "json"],
+                           capture_output=True, text=True, env=env)
+        info = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
+        dur = (info.get("durations") or {}).get("total_secs") or 0
+        flavor = (info.get("flavor") or {}).get("name", "")
+        usd = round(dur * (RTX_USD_PER_S if "rtx" in flavor else 1.0 / 3600.0), 4)
+        print(json.dumps({"job_id": args.inspect, "flavor": flavor,
+                          "total_secs": dur, "est_usd": usd}, indent=2))
+        subprocess.run([sys.executable, os.path.join(HERE, "log_cost.py"), "inspect",
+                        args.inspect, str(dur), json.dumps({"flavor": flavor, "est_usd": usd})],
+                       check=False)
+        return 0
+
+    stage = args.stage
+    flavor, timeout, is_gpu = STAGES[stage]
+
+    # Guards (PREREG §5/§8)
+    verify_prereg()
+    cum = cum_usd()
+    if is_gpu:
+        if time.time() >= NO_GPU_AFTER:
+            print(f"TIME-GUARD: jetzt >= 11.12.2026 12:00 CET — GPU-Stage '{stage}' verweigert", file=sys.stderr)
+            return 4
+        if cum >= GUARD_USD:
+            print(f"BUDGET-GUARD: cum_usd={cum} >= {GUARD_USD} (cap {CAP_USD}) — Stage '{stage}' verweigert", file=sys.stderr)
+            return 3
+    print(f"BUDGET: cum_usd={cum} cap={CAP_USD} stage={stage} flavor={flavor}")
+
+    env = get_token_env()
+    if not env.get("HF_TOKEN"):
+        print("HF_TOKEN fehlt in Keychain (halo/hf-token) — abort", file=sys.stderr)
+        return 2
+    if args.submit:
+        # whoami: nur name/type parsen, Token nie ausgeben
+        r = subprocess.run([HF, "auth", "whoami"], capture_output=True, text=True, env=env)
+        name = ""
+        try:
+            name = json.loads(r.stdout).get("name", "")
+        except Exception:
+            pass
+        print(f"hf whoami name={name} (token not printed)")
+
+    b64 = embed_pipeline()
+    cmd = build_command(stage, b64)
+    name = args.name or f"ft-mistralrtx-{stage}-20261207"
+    argv = [HF, "jobs", "run",
+            "--name", name,
+            "--flavor", flavor,
+            "--timeout", timeout,
+            "--secrets", "HF_TOKEN",
+            "-e", "HF_HOME=/outputs/hf",
+            "-e", "PYTHONPATH=/workspace",
+            "-e", "HALO_IN_CONTAINER=1",
+            "-e", "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
+            "-v", BUCKET,
+            IMAGE, "--"] + cmd
+    if stage == "ensure_bucket":
+        argv = [HF, "buckets", "create", "halo-runs", "--private"]
+    if not args.submit:
+        argv.insert(3, "--dry-run")  # hf jobs run --dry-run ...
+
+    print("+ " + " ".join(argv[:14]) + " ...", flush=True)
+    r = subprocess.run(argv, capture_output=True, text=True, env=env)
+    out = (r.stdout or "") + (r.stderr or "")
+    # Token darf nie im Output landen — defensiv maskieren, falls die CLI ihn echoed
+    if env.get("HF_TOKEN"):
+        out = out.replace(env["HF_TOKEN"], "***")
+    print(out[-4000:])
+    print(f"RUNNER_RC={r.returncode} stage={stage} mode={'submit' if args.submit else 'dry-run'}")
+    if r.returncode == 0 and args.submit:
+        # job id parsen (erste Zeile) und Kosten-Log-Eintrag mit est 0 (inspect later)
+        jid = (r.stdout or "").strip().splitlines()[-1] if r.stdout.strip() else ""
+        subprocess.run([sys.executable, os.path.join(HERE, "log_cost.py"), stage, jid, "0",
+                        json.dumps({"mode": "submit", "flavor": flavor, "prereg_verified": True})],
+                       check=False)
+    return r.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

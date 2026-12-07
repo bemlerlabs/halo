@@ -1,0 +1,37 @@
+{
+  "track": "ft-mistral",
+  "metric": "held-out wire-repair accuracy on the held-out v1 split test (keyless eval_command, greedy temp 0.0, transformers+sdpa, n=1000, held-out fault classes field_permute/amount_decimal/amount_words/comma_separated/over_padded, 3 seeds)",
+  "unit": "accuracy",
+  "baseline": null,
+  "value": null,
+  "repeats": 3,
+  "seed": 42,
+  "conditions": "1x RTX 6000 PRO (HF Jobs flavor rtx-pro-6000, image halo:blackwell-1.3.0, attn sdpa, no EP, 1 GPU), mistralai/Ministral-3-8B-Instruct-2512-BF16 @ fb3313d27dd71163eb24636a1845883489b542f2, LoRA r64/a128 on language_model self_attn q/k/v/o, lr 1e-6 cosine warmup 0.03, 250 steps (N=2000 x k=8, batch 2x8, seed/data_seed 42), best ckpt by dev sweep (n=400, seed 0, greedy); eval greedy temp 0.0, max_tokens 512, transformers AutoModelForImageTextToText with fix_mistral_regex=True, hub chat template, seeds [0,1,2], keyless, 0 train overlap; hardware RTX 6000 PRO 1 GPU",
+  "points": [],
+  "eval_detail": {
+    "split": "test",
+    "n": 1000,
+    "seeds": [0, 1, 2],
+    "state": "pre-eval (M0, 2026-12-07): no GPU run yet — baseline/value filled by the eval stage on rtx-pro-6000",
+    "tuned_ckpt": null,
+    "baseline_accuracy": null,
+    "tuned_accuracy": null,
+    "gain": null,
+    "gain_pp": null,
+    "gain_ratio": null,
+    "overlap_with_train": 0,
+    "keyless": true,
+    "backend": "transformers AutoModelForImageTextToText (sdpa, fix_mistral_regex=True)",
+    "hardware": "RTX 6000 PRO",
+    "prereg": "PREREG-FT-MISTRAL-RTX-20261207",
+    "prereg_sha256": "eca39f72649ae26303b60a116aa159c73c58f94e75d239ec57b8a2d1fd5fe8ed",
+    "ship_rule": {
+      "rule": "mean(tuned)-mean(baseline) >= +0.010 AND mean(tuned)/mean(baseline) >= 1.50 AND overlap=0 AND all gates (kit, key-scan, YAML==template, hardware=='RTX 6000 PRO', result.json==manifest)",
+      "threshold_pp": 0.01,
+      "threshold_ratio": 1.5,
+      "overlap": 0,
+      "ship_go": false,
+      "note": "pre-eval: NO-GO by default until the full keyless eval on held-out test n=1000, 3 seeds, greedy passes all conditions"
+    }
+  }
+}
