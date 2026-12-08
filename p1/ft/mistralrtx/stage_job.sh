@@ -110,7 +110,7 @@ PY
     $WH launch grpo/offline /tmp/recipe_train.yaml -n 1
     echo "TRAIN_RC=0"
     ;;
-  posztrain)
+  posttrain)
     # merge + sweep + eval in ONE job on LOCAL disk: the bucket FUSE mount drops
     # large/small file writes (EIO / vanished shards), so merged models never go
     # through it. Train ckpts are READ from the bucket (reads verified reliable),
