@@ -4,7 +4,7 @@ Usage: python3 log_cost.py <stage> <job_id> <wall_or_total_s> [extra_json]
 Cost model: total_secs * $2.75/3600 for rtx-pro-6000 jobs, $1.00/3600 for cpu-xl
 (per-second billing, `hf jobs inspect` durations.total_secs; flavor prices from
 `hf jobs hardware` 2026-12-07). Budget cap for this track: $15.00, pre-stage
-guard $14.50 (hf_jobs_runner.py).
+guard $24.00 (hf_jobs_runner.py; User-GO 08.12.2026 Zyklus 2, Cap $25.00 gesamt).
 """
 import json, sys, time
 
@@ -32,8 +32,8 @@ entry = {
     "flavor": flavor,
     "est_usd": est,
     "cum_usd": round(cum + est, 4),
-    "cap_usd": 15.0,
-    "guard_usd": 14.5,
+    "cap_usd": 25.0,
+    "guard_usd": 24.0,
     **extra,
 }
 entries.append(entry)

@@ -12,9 +12,11 @@ mit --submit (nur die Run-Session nach PREREG + sha256-Verifikation, nie diese
 Session). Keys: HF_TOKEN nur per Keychain-Subshell in die Env des hf-CLI-Prozesses,
 nie gedruckt/geloggt; Wiring per `--secrets HF_TOKEN` (name-only).
 
-Budget: Cap ~$15.00 HF fuer den Track (Fakt 204), pre-stage guard $14.50
-(cum_usd aus cost_log.jsonl). Keine GPU-Runs nach 11.12.2026 12:00 CET
-(= 2026-12-11 11:00 UTC). PREREG+sha256-Sidecar wird VOR jedem Run verifiziert.
+Budget: Cap $25.00 HF gesamt fuer den Track (User-GO 08.12.2026, Zyklus 2 —
+ueberschreibt das alte $15.00-Cap aus Fakt 204; cum bisher $3.9483), pre-stage
+guard $24.00 (cum_usd aus cost_log.jsonl). Keine GPU-Runs nach 11.12.2026
+12:00 CET (= 2026-12-11 11:00 UTC). ALLE PREREG-*.md werden VOR jedem Run
+per sha256-Sidecar verifiziert (PREREG + jedes ADDENDUM).
 
 Stages (flavor, timeout):
   ensure_bucket cpu-basic 5m   — hf buckets create halo-runs --private (idempotent; submit only)
@@ -55,8 +57,8 @@ HF = os.path.expanduser("~/.local/bin/hf")
 IMAGE = "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
 FLAVOR_GPU = "rtx-pro-6000"
 BUCKET = "hf://buckets/bemlerlabs/halo-runs:/outputs"
-CAP_USD = 15.0
-GUARD_USD = 14.50
+CAP_USD = 25.0   # User-GO 08.12.2026 Zyklus 2 (alt: 15.0, Fakt 204)
+GUARD_USD = 24.0
 RTX_USD_PER_S = 2.75 / 3600.0
 # keine GPU-Runs nach 11.12.2026 12:00 CET
 NO_GPU_AFTER = 1796986800  # 2026-12-11 11:00:00 UTC (= 12:00 CET)
@@ -81,7 +83,8 @@ STAGES = {
     "dryupload": ("cpu-basic", "30m", False),
 }
 EMBED_FILES = ["task_gen.py", "eval_task.py", "gen_data.py", "stage_job.sh",
-               "recipe_mistralrtx_lora.yaml", "upload_hf_mistralrtx.py"]
+               "recipe_mistralrtx_lora.yaml", "recipe_mistralrtx_lora_v2.yaml",
+               "upload_hf_mistralrtx.py"]
 
 
 def sh(cmd: list, env: dict | None = None, dry: bool = False) -> subprocess.CompletedProcess:
@@ -119,16 +122,27 @@ def embed_pipeline() -> str:
 
 
 def verify_prereg() -> str:
-    if not os.path.exists(PREREG_SHA):
-        print("PREREG sidecar fehlt — Run verweigert (PREREG VOR jedem Run)", file=sys.stderr)
+    """Verify EVERY PREREG*.md against its .sha256 sidecar (PREREG + all ADDENDA)
+    before any run — ADDENDUM-3 (Zyklus 2) must be sidecar-locked too."""
+    import glob
+    mds = sorted(glob.glob(os.path.join(HERE, "PREREG*.md")))
+    if not mds:
+        print("kein PREREG*.md gefunden — Run verweigert (PREREG VOR jedem Run)", file=sys.stderr)
         sys.exit(2)
-    want = open(PREREG_SHA).read().split()[0].strip()
-    got = hashlib.sha256(open(PREREG, "rb").read()).hexdigest()
-    if want != got:
-        print(f"PREREG sha256 mismatch: sidecar={want} file={got}", file=sys.stderr)
-        sys.exit(2)
-    print(f"PREREG verified sha256={got}")
-    return got
+    last = ""
+    for md in mds:
+        sha = md[:-3] + ".sha256"
+        if not os.path.exists(sha):
+            print(f"Sidecar fehlt fuer {os.path.basename(md)} — Run verweigert", file=sys.stderr)
+            sys.exit(2)
+        want = open(sha).read().split()[0].strip()
+        got = hashlib.sha256(open(md, "rb").read()).hexdigest()
+        if want != got:
+            print(f"sha256 mismatch {os.path.basename(md)}: sidecar={want} file={got}", file=sys.stderr)
+            sys.exit(2)
+        print(f"verified {os.path.basename(md)} sha256={got}")
+        last = got
+    return last
 
 
 def cum_usd() -> float:
@@ -153,6 +167,8 @@ def main() -> int:
                     help="echter Submit (nur Run-Session; default = --dry-run)")
     ap.add_argument("--inspect", default="", help="job id zum Inspect/Kosten-Loggen")
     ap.add_argument("--name", default="")
+    ap.add_argument("--env", action="append", default=[], metavar="KEY=VAL",
+                    help="zusätzliche -e Env für den Job (Zyklus 2: CYCLE_N/CYCLE_K/...)")
     args = ap.parse_args()
 
     if args.inspect:
@@ -213,7 +229,10 @@ def main() -> int:
             "-e", "HF_HOME=/outputs/hf",
             "-e", "PYTHONPATH=/workspace",
             "-e", "HALO_IN_CONTAINER=1",
-            "-e", "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
+            "-e", "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"]
+    for kv in args.env:
+        argv += ["-e", kv]
+    argv += [
             "-v", BUCKET,
             IMAGE, "--"] + cmd
     if stage == "ensure_bucket":

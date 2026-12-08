@@ -16,12 +16,24 @@
 # recipe keeps the hub id + revision for the manifest.
 #
 # Stages: prefetch fixsnap base_dev smoke data train merge sweep eval dryupload
+# Zyklus 2 (ADDENDUM-3) parameterisiert ueber CYCLE_* Env (vom Runner per -e):
+#   CYCLE_N=4000 CYCLE_K=16 CYCLE_STEPS=500 CYCLE_SAVE=50 [CYCLE_LR=2e-6]
+#   CYCLE_OUT=ft-mistralrtx-ministral8b-lora-c2v1 CYCLE_RECIPE=recipe_mistralrtx_lora_v2.yaml
+# Defaults = Zyklus 1 (N=2000, k=8, 250 steps, save 25, v1 recipe/out).
 set -euo pipefail
 STAGE="${1:?stage}"
 ROOT=/outputs/ft-mistralrtx
 BASE_MODEL=mistralai/Ministral-3-8B-Instruct-2512-BF16
 BASE_REV=fb3313d27dd71163eb24636a1845883489b542f2
 FT_MODEL_DIR=/tmp/mdl
+CYCLE_N="${CYCLE_N:-2000}"
+CYCLE_K="${CYCLE_K:-8}"
+CYCLE_STEPS="${CYCLE_STEPS:-250}"
+CYCLE_SAVE="${CYCLE_SAVE:-25}"
+CYCLE_LR="${CYCLE_LR:-}"
+CYCLE_OUT="${CYCLE_OUT:-ft-mistralrtx-ministral8b-lora}"
+CYCLE_RECIPE="${CYCLE_RECIPE:-recipe_mistralrtx_lora.yaml}"
+echo "CYCLE params: N=$CYCLE_N K=$CYCLE_K STEPS=$CYCLE_STEPS SAVE=$CYCLE_SAVE LR=${CYCLE_LR:-<recipe>} OUT=$CYCLE_OUT RECIPE=$CYCLE_RECIPE"
 mkdir -p "$ROOT"/{data,checkpoints,merged,eval,logs}
 export PYTHONPATH=/workspace
 export HALO_IN_CONTAINER=1
@@ -50,10 +62,11 @@ if os.path.exists(p):
 PY
 }
 
-runtime_recipe() {  # $1 = out path — committed recipe + local patched base
+runtime_recipe() {  # $1 = out path, $2 = recipe name — committed recipe + local patched base
+  local REC="${2:-recipe_mistralrtx_lora.yaml}"
   sed -e "s|^model_name_or_path:.*|model_name_or_path: $FT_MODEL_DIR|" \
-      -e "/^model_revision:/d" /ft/recipe_mistralrtx_lora.yaml > "$1"
-  echo "runtime recipe: $1"; grep -E "^model_name_or_path|^model_revision" "$1" || true
+      -e "/^model_revision:/d" "/ft/$REC" > "$1"
+  echo "runtime recipe: $1 (from $REC)"; grep -E "^model_name_or_path|^model_revision" "$1" || true
 }
 
 echo "=== stage_job start stage=$STAGE $(date -u +%FT%TZ) gpu=$(nvidia-smi -L 2>/dev/null | head -1 || echo none)"
@@ -94,20 +107,34 @@ PY
     ;;
   smoke)
     materialize_model
-    python3 /ft/gen_data.py --smoke --n 64 --k 8 --model "$FT_MODEL_DIR"
-    runtime_recipe /tmp/recipe_smoke.yaml
-    $WH launch grpo/offline /tmp/recipe_smoke.yaml -n 1 -- \
-      --max_steps 5 --save_strategy no --output_dir "$ROOT/checkpoints/smoke"
+    python3 /ft/gen_data.py --smoke --n 64 --k "$CYCLE_K" --model "$FT_MODEL_DIR"
+    runtime_recipe /tmp/recipe_smoke.yaml "$CYCLE_RECIPE"
+    OVERRIDE=(--max_steps 5 --save_strategy no --output_dir "$ROOT/checkpoints/smoke")
+    [ -n "$CYCLE_LR" ] && OVERRIDE+=(--learning_rate "$CYCLE_LR")
+    $WH launch grpo/offline /tmp/recipe_smoke.yaml -n 1 -- ${OVERRIDE[@]+"${OVERRIDE[@]}"}
     echo "SMOKE_RC=0"
     ;;
   data)
     materialize_model
-    python3 /ft/gen_data.py --n 2000 --k 8 --model "$FT_MODEL_DIR"
+    python3 /ft/gen_data.py --n "$CYCLE_N" --k "$CYCLE_K" --model "$FT_MODEL_DIR"
     ;;
   train)
     materialize_model
-    runtime_recipe /tmp/recipe_train.yaml
-    $WH launch grpo/offline /tmp/recipe_train.yaml -n 1
+    # Guard: Datenkarte muss zu diesem Zyklus passen (nie auf stale Daten trainieren)
+    python3 - "$ROOT/data/data_card.json" "$CYCLE_N" "$CYCLE_K" <<'PY'
+import json, sys
+card = json.load(open(sys.argv[1]))
+n, k = int(sys.argv[2]), int(sys.argv[3])
+assert not card.get("smoke"), "data card is a SMOKE card"
+assert card["n"] == n and card["k"] == k, \
+    f"data card mismatch: card n={card['n']} k={card['k']} vs cycle N={n} k={k}"
+print(f"DATA CARD OK n={n} k={k} mean_reward={card['mean_reward']}")
+PY
+    runtime_recipe /tmp/recipe_train.yaml "$CYCLE_RECIPE"
+    OVERRIDE=(--max_steps "$CYCLE_STEPS" --save_steps "$CYCLE_SAVE"
+              --output_dir "$ROOT/checkpoints/$CYCLE_OUT")
+    [ -n "$CYCLE_LR" ] && OVERRIDE+=(--learning_rate "$CYCLE_LR")
+    $WH launch grpo/offline /tmp/recipe_train.yaml -n 1 -- ${OVERRIDE[@]+"${OVERRIDE[@]}"}
     echo "TRAIN_RC=0"
     ;;
   posttrain)
@@ -118,7 +145,7 @@ PY
     # artifacts are written back to the bucket (with retries) and printed to logs.
     materialize_model   # /tmp/mdl — same path the adapter names as base
     mkdir -p /tmp/ckpts /tmp/merged /tmp/eval
-    for ck in "$ROOT"/checkpoints/ft-mistralrtx-ministral8b-lora/checkpoint-*; do
+    for ck in "$ROOT"/checkpoints/"$CYCLE_OUT"/checkpoint-*; do
       [ -d "$ck" ] || continue
       n=$(basename "$ck")
       for a in 1 2 3; do
@@ -137,10 +164,11 @@ PY
     done
     echo "MERGE_RC=0"
     # --- sweep: base dev + every merged ckpt, dev n=400 seed 0 greedy ---
-    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --seeds 1 \
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --seeds 1 --train-n "$CYCLE_N" \
       --split dev --n 400 --out-dir /tmp/eval/sweep_base
-    python3 - <<'PY'
-import json, os, subprocess
+    python3 - "$CYCLE_N" <<'PY'
+import json, os, subprocess, sys
+train_n = sys.argv[1]
 base = json.load(open("/tmp/eval/sweep_base/result.baseline.json"))["accuracy"]
 rows = []
 for n in sorted(os.listdir("/tmp/merged")):
@@ -149,6 +177,7 @@ for n in sorted(os.listdir("/tmp/merged")):
         continue
     out = f"/tmp/eval/sweep/{n}"
     subprocess.run(["python3", "/ft/eval_task.py", "--base", p, "--seeds", "1",
+                    "--train-n", train_n,
                     "--split", "dev", "--n", "400", "--out-dir", out], check=True)
     acc = json.load(open(f"{out}/result.baseline.json"))["accuracy"]
     rows.append({"ckpt": n, "dev_acc": acc})
@@ -163,10 +192,10 @@ PY
     # --- ship eval: best ckpt on held-out test n=1000, 3 seeds, greedy, keyless ---
     BEST=$(python3 -c "import json;print(json.load(open('/tmp/eval/sweep/sweep.json'))['best']['ckpt'])")
     echo "best ckpt: $BEST"
-    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" \
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --train-n "$CYCLE_N" \
       --tuned "/tmp/merged/$BEST" --seeds 3 --split test --n 1000 \
       --out-dir /tmp/eval/final
-    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" \
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --train-n "$CYCLE_N" \
       --tuned "/tmp/merged/$BEST" --seeds 3 --split test2 --n 1000 \
       --out-dir /tmp/eval/final_test2 || true
     echo "EVAL_SUMMARY_BEGIN"; cat /tmp/eval/final/summary.json; echo "EVAL_SUMMARY_END"

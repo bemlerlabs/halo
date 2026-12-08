@@ -97,6 +97,7 @@ def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
     tok, mdl = _load_model(model, args.revision)
     prompts = render_prompts(items, tok)
     per_seed_correct = []
+    per_fault = {}  # cycle-2 (ADDENDUM-3): fault-class breakdown of the failures
     for s in seeds:
         torch.manual_seed(s)
         correct = 0
@@ -115,7 +116,11 @@ def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
                 plen = enc["input_ids"].shape[1]
                 for row, it in zip(out_ids, items[i:i + bs]):
                     text = tok.decode(row[plen:], skip_special_tokens=True)
-                    correct += int(task_gen.grade(text, it["answer"]))
+                    ok = int(task_gen.grade(text, it["answer"]))
+                    correct += ok
+                    pf = per_fault.setdefault(it.get("fault", "?"), [0, 0])
+                    pf[0] += ok
+                    pf[1] += 1
                 if i == 0 and s == seeds[0]:
                     # debug sample (no secrets — task text only): first 2 completions
                     for row in out_ids[:2]:
@@ -131,6 +136,8 @@ def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
     rec = {"model": model, "backend": "transformers-sdpa", "n": len(items),
            "accuracy": accuracy, "accuracy_per_seed": per_seed_correct,
            "correct_per_seed": [round(a * len(items)) for a in per_seed_correct],
+           "per_fault": {f: {"correct": c, "n": n, "acc": round(c / n, 6) if n else 0.0}
+                         for f, (c, n) in sorted(per_fault.items())},
            "temperature": args.temperature, "max_tokens": args.max_tokens,
            "batch_size": args.batch_size, "seeds": seeds, "keyless": True,
            "attn_implementation": "sdpa",
@@ -150,6 +157,8 @@ def main() -> None:
                     help="test = held-out v1 (SHIP split, seeds 820000..820999); test2 = held-out v2; dev = train faults (sweep)")
     ap.add_argument("--n", type=int, default=0, help="0 = full split (test/test2 1000 / dev 400)")
     ap.add_argument("--max-items", type=int, default=0, help="0 = all; else subset (directional only)")
+    ap.add_argument("--train-n", type=int, default=2000,
+                    help="N of the train split for the overlap assert (cycle-2: 4000)")
     ap.add_argument("--temperature", type=float, default=0.0, help="0 = greedy")
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--max-model-len", type=int, default=2048)
@@ -163,7 +172,7 @@ def main() -> None:
     if args.max_items > 0:
         items = items[: args.max_items]
     # overlap check: eval items must never be in train; eval splits mutually disjoint
-    train_hashes = task_gen.split_hashes("train", 2000)
+    train_hashes = task_gen.split_hashes("train", args.train_n)
     other_eval = set()
     for sp in ("test", "test2", "dev"):
         if sp != args.split:
@@ -187,6 +196,10 @@ def main() -> None:
         with open(os.path.join(args.out_dir, "result.value.json"), "w") as f:
             json.dump(tuned, f, indent=2)
         result["tuned"] = tuned
+        result["baseline_per_fault"] = baseline.get("per_fault", {})
+        result["tuned_per_fault"] = tuned.get("per_fault", {})
+        print("[eval] per-fault baseline: " + json.dumps(result["baseline_per_fault"]))
+        print("[eval] per-fault tuned:    " + json.dumps(result["tuned_per_fault"]), flush=True)
         gain = tuned["accuracy"] - baseline["accuracy"]
         ratio = (tuned["accuracy"] / baseline["accuracy"]) if baseline["accuracy"] > 0 else float("inf")
         result["gain"] = gain

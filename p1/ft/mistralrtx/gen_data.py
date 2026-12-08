@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Data stage of the ft-mistral RTX 6000 PRO track: N=2000 train items (seeds
-800000..801999, train fault classes) x k=8 completions sampled from the BASE model
+"""Data stage of the ft-mistral RTX 6000 PRO track: N train items (seeds
+800000..800000+N-1, train fault classes; N=2000 cycle 1, N=4000 cycle 2 per
+ADDENDUM-3) x k completions (k=8 cycle 1, k=16 cycle 2) sampled from the BASE model
 itself (transformers, sdpa, temp 1.0, cap 256, seed 42), rewards = strict
 programmatic grader task_gen.grade. Writes the OfflineGRPO jsonl + data_card +
 marker to /outputs/ft-mistralrtx/data/ (bucket volume) and prints a DATA_SUMMARY

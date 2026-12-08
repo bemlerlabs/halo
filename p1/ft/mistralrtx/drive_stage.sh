@@ -14,7 +14,15 @@ if [ -n "$v" ]; then export HF_TOKEN="$v"; fi
 unset v
 if [ -z "${HF_TOKEN:-}" ]; then echo "DRIVE_FAIL: no HF_TOKEN"; exit 2; fi
 
-OUT=$(python3 hf_jobs_runner.py --stage "$STAGE" --submit 2>&1 | tee /tmp/drive_${STAGE}_submit.log | tail -5)
+# Zyklus-2-Parameter (CYCLE_*) als -e Env an den Runner durchreichen
+ENV_ARGS=()
+for v in CYCLE_N CYCLE_K CYCLE_STEPS CYCLE_SAVE CYCLE_LR CYCLE_OUT CYCLE_RECIPE; do
+  if [ -n "${!v:-}" ]; then ENV_ARGS+=(--env "$v=${!v}"); fi
+done
+JOB_NAME="ft-mistralrtx-${STAGE}-20261207"
+if [ -n "${CYCLE_OUT:-}" ]; then JOB_NAME="ft-mistralrtx-c2-${STAGE}-20261208"; fi
+OUT=$(python3 hf_jobs_runner.py --stage "$STAGE" --submit --name "$JOB_NAME" \
+      ${ENV_ARGS[@]+"${ENV_ARGS[@]}"} 2>&1 | tee /tmp/drive_${STAGE}_submit.log | tail -5)
 echo "$OUT"
 JOB_ID=$(echo "$OUT" | grep -oE 'JOB_ID=[0-9a-f]+' | head -1 | cut -d= -f2)
 if [ -z "$JOB_ID" ]; then

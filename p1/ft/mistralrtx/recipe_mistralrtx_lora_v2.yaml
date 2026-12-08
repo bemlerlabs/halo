@@ -1,0 +1,79 @@
+# =============================================================================
+# ft-mistral track on RTX 6000 PRO, ZYKLUS 2 (branch ft-mistral-rtx6000pro):
+# Variante V1 laut PREREG-FT-MISTRAL-RTX-20261208-ADDENDUM-3 (sha256-Sidecar
+# PREREG-FT-MISTRAL-RTX-20261208-ADDENDUM-3.sha256, geschrieben VOR dem Run):
+# N=4000 x k=16 (data stage), 500 steps, save every 50, lr 1e-6 UNVERAENDERT
+# zur v1 — nur Datenmenge, k, Steps und Save-Intervall aendern sich.
+# Basis: recipe_mistralrtx_lora.yaml (Zyklus 1, PREREG-FT-MISTRAL-RTX-20261207).
+# Aenderungen gegenueber v1:
+#   max_steps: 250 -> 500        (2 Epochen ueber N=4000 bei 16 Gruppen/Step)
+#   save_steps: 25 -> 50         (10 ckpts fuer den Sweep)
+#   output_dir: ...-lora -> ...-lora-c2v1  (Zyklus-1-ckpts bleiben unberuehrt)
+# Unveraendert: Modell/LoRA (r64/a128 q/k/v/o language_model), sdpa, dapo +
+# quantile_norm + prob_weighted, kl_beta 0, batch 2 x grad_accum 8 (16 Gruppen
+# pro Optimizer-Step), lr 1e-6 cosine warmup 0.03, seed/data_seed 42,
+# max_completion_length 256 (Completions sind ~50 Zeichen; 256 reicht —
+# ADDENDUM-3 begruendet, warum nicht 512), dataset-Pfad (data stage schreibt
+# die Zyklus-2-Daten auf denselben Pfad, Guard in stage_job.sh prueft N/k).
+# =============================================================================
+
+# --- Model (BF16 release of mistralai/Ministral-3-8B-Instruct-2512) ------------
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+attn_implementation: sdpa     # RTX PRO 6000 (cc 12.x), FA4 unsupported, sdpa only; 1 GPU, no EP
+use_liger_kernel: false       # no Liger applier for mistral3 (ministral3.md)
+
+# --- LoRA: q/k/v/o of the language model ONLY (regex, not a name list) ----------
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)'
+
+# --- Dataset: offline-GRPO jsonl of the data stage (bucket volume /outputs) ----
+dataset:
+  - /outputs/ft-mistralrtx/data/ft_mistralrtx_offline_grpo.jsonl
+
+# --- Offline GRPO objective (unchanged from cycle 1) -----------------------------
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+policy_gradient_formulation: prob_weighted
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+# --- Training (Zyklus 2 V1: N=4000 x k=16, 500 steps, lr 1e-6) -------------------
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8   # 16 Gruppen pro optimizer step -> 250 steps = 1 Epoche ueber N=4000; 500 steps = 2 Epochen
+max_steps: 500
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+weight_decay: 0.0
+seed: 42
+data_seed: 42
+
+# --- Sequence budgets (data stage generates with max_new_tokens 256) ------------
+max_prompt_length: 512
+max_completion_length: 256
+
+# --- Memory (1x RTX PRO 6000 96 GB; 17.8 GB bf16 model + LoRA r64) ---------------
+gradient_checkpointing: true
+
+# --- Output (bucket volume, Zyklus-2-Verzeichnis) --------------------------------
+output_dir: /outputs/ft-mistralrtx/checkpoints/ft-mistralrtx-ministral8b-lora-c2v1
+save_strategy: steps
+save_steps: 50                   # ckpts {50..500} for the sweep
+save_total_limit: null           # keep all ckpts for the sweep
+save_only_model: true
+
+# --- Logging (key-less) ----------------------------------------------------------
+logging_steps: 1
+logging_first_step: true
+report_to: []
+
+# --- Data -------------------------------------------------------------------------
+dataloader_num_workers: 2
+dataloader_drop_last: true
+remove_unused_columns: false

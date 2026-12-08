@@ -23,9 +23,17 @@ grade() = extract_last_boxed (verbatim Halo mirror) + exact string match -> 1.0/
 
 Fault classes (all unambiguous given the field spec in SYSTEM_PROMPT):
   train (seen):   amount_scientific, amount_hex, asset_case, status_abbrev, extra_spaces
+                  + cycle-2 generalization classes (ADDENDUM-3, 2026-12-08):
+                  semicolon_separated, block_overpadded, amount_overpadded
   held-out v1 (test, SHIP split): field_permute, amount_decimal, amount_words,
                                   comma_separated, over_padded
   held-out v2 (test2, informational): two_faults, amount_symbol, status_case
+Cycle-2 note: the 3 added train classes teach separator-agnosticism and
+padding-strip generality WITHOUT being any held-out class (field_permute and
+amount_words stay fully unseen; amount_overpadded/block_overpadded are
+single-field subsets of the held-out over_padded combination — disclosed in
+ADDENDUM-3). SYSTEM_PROMPT is unchanged, so cycle-1 and cycle-2 prompts are
+identical.
 
 Splits (disjoint seed families, NICHT die des H100-Tracks):
   train  seeds 800000..800000+N-1   (N default 2000)
@@ -56,7 +64,8 @@ TEST2_SEED0 = 830000
 SMOKE_SEED0 = 960000
 
 TRAIN_FAULTS = ["amount_scientific", "amount_hex", "asset_case", "status_abbrev",
-               "extra_spaces"]
+               "extra_spaces", "semicolon_separated", "block_overpadded",
+               "amount_overpadded"]
 HELD_OUT_FAULTS = ["field_permute", "amount_decimal", "amount_words",
                    "comma_separated", "over_padded"]
 HELD_OUT_V2_FAULTS = ["two_faults", "amount_symbol", "status_case"]
@@ -206,6 +215,12 @@ def apply_fault(vals: list, fault: str, rng: random.Random) -> None:
         vals[2] = num_to_words(int(vals[2]))
     elif fault == "comma_separated":
         pass                                    # separator handled in inject_fault
+    elif fault == "semicolon_separated":
+        pass                                    # separator handled in inject_fault
+    elif fault == "block_overpadded":
+        vals[3] = vals[3].zfill(12)             # cycle-2: single-field padding strip
+    elif fault == "amount_overpadded":
+        vals[2] = vals[2].zfill(14)             # cycle-2: single-field padding strip
     elif fault == "over_padded":
         vals[2] = vals[2].zfill(14)
         vals[3] = vals[3].zfill(12)
@@ -228,7 +243,11 @@ def apply_fault(vals: list, fault: str, rng: random.Random) -> None:
 def inject_fault(rec: dict, fault: str, rng: random.Random) -> str:
     vals = fields_of(rec)
     apply_fault(vals, fault, rng)
-    sep = "," if fault == "comma_separated" else "|"
+    sep = "|"
+    if fault == "comma_separated":
+        sep = ","
+    elif fault == "semicolon_separated":
+        sep = ";"
     if fault == "extra_spaces":
         return "  " + (" | ".join(vals)) + "  "
     return sep.join(vals)
@@ -358,6 +377,15 @@ def cmd_selftest(args) -> int:
     assert it["corrupted"].split("|")[4] == it["answer"].split("|")[4].lower()
     it = make_item(786, "extra_spaces")
     assert " " in it["corrupted"] and " " not in it["answer"]
+    it = make_item(788, "semicolon_separated")
+    assert ";" in it["corrupted"] and "|" not in it["corrupted"]
+    it = make_item(789, "block_overpadded")
+    assert len(it["corrupted"].split("|")[3]) == 12
+    it = make_item(790, "amount_overpadded")
+    assert len(it["corrupted"].split("|")[2]) == 14
+    # cycle-2: new train classes must stay disjoint from ALL held-out classes
+    assert not (set(TRAIN_FAULTS) & set(HELD_OUT_FAULTS))
+    assert not (set(TRAIN_FAULTS) & set(HELD_OUT_V2_FAULTS))
     # canonical line shape: no spaces, zero-padded widths
     it = make_item(787, "amount_hex")
     parts = it["answer"].split("|")
@@ -369,7 +397,9 @@ def cmd_selftest(args) -> int:
     # 5) boxed extraction edge cases
     assert extract_last_boxed("a \\boxed{x} b \\boxed{y}") == "y"
     assert extract_last_boxed("\\boxed{unclosed") is None
-    print("SELFTEST OK: 13 fault classes (5 train / 5 held-out v1 / 3 held-out v2), "
+    print(f"SELFTEST OK: {len(TRAIN_FAULTS) + len(HELD_OUT_FAULTS) + len(HELD_OUT_V2_FAULTS)} "
+          f"fault classes ({len(TRAIN_FAULTS)} train / {len(HELD_OUT_FAULTS)} held-out v1 / "
+          f"{len(HELD_OUT_V2_FAULTS)} held-out v2), "
           "disjoint splits, grader strict, deterministic, canonical format exact")
     return 0
 
