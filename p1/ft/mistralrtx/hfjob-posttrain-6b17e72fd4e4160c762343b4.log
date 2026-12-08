@@ -1,0 +1,106 @@
+CYCLE params: N=4000 K=16 STEPS=500 SAVE=50 LR=2e-6 OUT=ft-mistralrtx-ministral8b-lora-c2v2 RECIPE=recipe_mistralrtx_lora_v2.yaml
+=== stage_job start stage=posttrain 2026-12-08T11:17:09Z gpu=GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8)
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B /   131B            [A
+Reconstructing (incomplete total...):   1%|          |   131B / 12.0kB            [A
+Reconstructing (incomplete total...):  15%|█▍        | 1.75kB / 12.0kB            [A
+Reconstructing (incomplete total...):  12%|█▏        | 1.75kB / 14.3kB            [A
+Reconstructing (incomplete total...):  23%|██▎       | 3.33kB / 14.3kB            [A
+Reconstructing (incomplete total...):  50%|████▉     | 14.3kB / 28.9kB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 22.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 30.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 30.0kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          |  231kB / 35.7GB            [A
+Downloading bytes:           |  109MB,   ???B/s  [A
+Downloading bytes:           |  354MB,  238MB/s  [A
+Reconstructing (incomplete total...):   0%|          |  101MB / 35.7GB,   ???B/s  [A
+Downloading bytes: ▌         | 1.89GB,  238MB/s  [A
+Reconstructing (incomplete total...):   7%|▋         | 2.57GB / 35.7GB, 69.4MB/s  [A
+Downloading bytes: ▉         | 3.15GB,  807MB/s  [A
+Reconstructing (incomplete total...):  12%|█▏        | 4.18GB / 35.7GB, 1.25GB/s  [A
+Downloading bytes: █▎        | 4.56GB,  982MB/s  [A
+Downloading bytes: █▎        | 4.61GB, 1.22GB/s  [A
+Reconstructing (incomplete total...):  16%|█▌        | 5.78GB / 35.7GB, 1.34GB/s  [A
+Downloading bytes: █▊        | 6.64GB, 1.22GB/s  [A
+Fetching 18 files:  78%|███████▊  | 14/18 [00:05<00:01,  2.57it/s][A
+Reconstructing (incomplete total...):  24%|██▎       | 8.45GB / 35.7GB, 1.43GB/s  [A
+Downloading bytes: ██▎       | 8.46GB, 1.48GB/s  [A
+Reconstructing (incomplete total...):  30%|██▉       | 10.6GB / 35.7GB, 1.78GB/s  [A
+Downloading bytes: ███       | 10.8GB, 1.58GB/s  [A
+Reconstructing (incomplete total...):  36%|███▋      | 13.0GB / 35.7GB, 1.89GB/s  [A
+Downloading bytes: ███▋      | 13.0GB, 1.80GB/s  [A
+Reconstructing (incomplete total...):  45%|████▍     | 15.9GB / 35.7GB, 2.04GB/s  [A
+Downloading bytes: ████▌     | 16.4GB, 1.92GB/s  [A
+Reconstructing (incomplete total...):  53%|█████▎    | 19.0GB / 35.7GB, 2.29GB/s  [A
+Fetching 18 files:  94%|█████████▍| 17/18 [00:10<00:00,  1.43it/s][A
+Downloading bytes: █████▎    | 18.9GB, 2.35GB/s  [A
+Reconstructing (incomplete total...):  61%|██████    | 21.6GB / 35.7GB, 2.43GB/s  [A
+Downloading bytes: ██████    | 21.9GB, 1.92GB/s  [A
+Reconstructing (incomplete total...):  68%|██████▊   | 24.3GB / 35.7GB, 2.36GB/s  [A
+Downloading bytes: ██████▉   | 24.9GB, 2.18GB/s  [A
+Reconstructing (incomplete total...):  75%|███████▌  | 26.9GB / 35.7GB, 2.44GB/s  [A
+Downloading bytes: ███████▉  | 28.4GB, 2.41GB/s  [A
+Reconstructing (incomplete total...):  87%|████████▋ | 31.0GB / 35.7GB, 2.49GB/s  [A
+Reconstructing (incomplete total...): 100%|█████████▉| 35.6GB / 35.7GB, 2.83GB/s  [AFetching 18 files: 100%|██████████| 18/18 [00:15<00:00,  1.17it/s]
+
+Downloading bytes: ██████████| 31.0GB, 2.69GB/s  [A
+Download complete: ██████████| 31.0GB, 2.69GB/s  [A
+[32m✓ Downloaded[0m
+  path: /tmp/mdl
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 3.33GB/s               [ADownload complete: ██████████| 31.0GB, 2.69GB/s  
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 3.33GB/s  
+patched /tmp/mdl/tokenizer_config.json
+ckpts: 
+MERGE_RC=0
+[eval] split=dev n=400 overlap_with_train_other_splits=0
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s][A
+Loading weights:  26%|██▋       | 140/531 [00:01<00:02, 139.17it/s][A
+Loading weights:  55%|█████▌    | 294/531 [00:02<00:01, 146.73it/s][ALoading weights: 100%|██████████| 531/531 [00:02<00:00, 242.96it/s]
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[eval-debug] completion (47 chars): '\\boxed{W-c2c60a|ETH|621256000|00880284|SETTLED}'
+[eval-debug] completion (50 chars): '\\boxed{W-1d15c4|USDT|0000006fddd|00854359|SETTLED}'
+[eval-debug] prompt tail ids: [1048, 1056, 1056, 1048, 1050, 1056, 1052, 1124, 23689, 1084, 52363, 4] decoded: '0880284|SETTLED[/INST]'
+[eval-debug] special ids: [/INST]=4 [INST]=3 </s>=2
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=512) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[eval] baseline: transformers-sdpa acc=0.120000 per_seed=[0.12] n=400 (43.2s)
+{}
+SWEEP_BEGIN
+{
+  "base_dev": 0.12,
+  "rows": [],
+  "best": null,
+  "ks2_pass": false
+}
+SWEEP_END
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+TypeError: 'NoneType' object is not subscriptable
