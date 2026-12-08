@@ -78,7 +78,10 @@ def main() -> int:
                          "rewards": rewards, "answer": it["answer"], "source": it["source"]})
             all_rewards.extend(rewards)
     else:
-        model = snapshot_download(args.model, revision=args.revision)
+        if "/" in args.model and not os.path.isdir(args.model):
+            model = snapshot_download(args.model, revision=args.revision)
+        else:
+            model = args.model  # local materialized dir (e.g. /tmp/mdl)
         # fix_mistral_regex=True from the start (H100 track ADDENDUM-3 root cause)
         try:
             tok = AutoTokenizer.from_pretrained(model, fix_mistral_regex=True)
