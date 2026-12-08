@@ -112,11 +112,27 @@ PY
     ;;
   merge)
     materialize_model   # same /tmp/mdl path the adapter names as base
+    # merge to LOCAL disk first (bucket FUSE gives transient EIO on small-file writes),
+    # then copy to the bucket with retries and verify
+    mkdir -p /tmp/merged
     for ck in "$ROOT"/checkpoints/ft-mistralrtx-ministral8b-lora/checkpoint-*; do
       [ -d "$ck" ] || continue
       n=$(basename "$ck")
+      rm -rf "/tmp/merged/$n"
       python3 /workspace/scripts/after_training/merge_peft_adapters.py \
-        --adapter_dir "$ck" --output_dir "$ROOT/merged/$n" --device_map cpu
+        --adapter_dir "$ck" --output_dir "/tmp/merged/$n" --device_map cpu
+      ok=0
+      for attempt in 1 2 3 4 5; do
+        rm -rf "$ROOT/merged/$n"
+        if cp -r "/tmp/merged/$n" "$ROOT/merged/$n" 2>/dev/null \
+           && [ -f "$ROOT/merged/$n/config.json" ] \
+           && ls "$ROOT/merged/$n"/model-*.safetensors >/dev/null 2>&1; then
+          ok=1; break
+        fi
+        echo "merge copy attempt $attempt failed for $n — retrying"; sleep 5
+      done
+      [ "$ok" = "1" ] || { echo "MERGE COPY FAILED for $n"; exit 1; }
+      echo "merged $n -> bucket ok"
     done
     echo "MERGE_RC=0"
     ;;
