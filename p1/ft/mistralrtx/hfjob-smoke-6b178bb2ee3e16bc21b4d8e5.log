@@ -1,0 +1,70 @@
+=== stage_job start stage=smoke 2026-12-08T04:46:48Z gpu=GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-91a5ef7f-9212-5bea-33ea-5cf13eb2b04e)
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 1.62kB            [A
+Reconstructing (incomplete total...):  14%|█▎        | 1.62kB / 12.0kB            [A
+Reconstructing (incomplete total...):  72%|███████▏  | 10.3kB / 14.3kB            [A
+Reconstructing (incomplete total...):  83%|████████▎ | 11.8kB / 14.3kB            [A
+Reconstructing (incomplete total...):  83%|████████▎ | 11.8kB / 14.3kB            [A
+Reconstructing (incomplete total...):  50%|████▉     | 14.3kB / 28.9kB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 22.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 32.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 30.0kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          |  231kB / 35.7GB            [A
+Downloading bytes:           |  119MB,   ???B/s  [A
+Reconstructing (incomplete total...):   0%|          |  168MB / 35.7GB,   ???B/s  [A
+Downloading bytes: ▌         | 2.05GB,  110MB/s  [A
+Reconstructing (incomplete total...):   7%|▋         | 2.44GB / 35.7GB,  121MB/s  [A
+Downloading bytes: █         | 3.81GB, 1.14GB/s  [A
+Reconstructing (incomplete total...):  14%|█▎        | 4.86GB / 35.7GB, 1.10GB/s  [A
+Downloading bytes: █▍        | 5.24GB, 1.40GB/s  [A
+Reconstructing (incomplete total...):  19%|█▉        | 6.74GB / 35.7GB, 1.60GB/s  [A
+Downloading bytes: █▉        | 6.75GB, 1.41GB/s  [A
+Reconstructing (incomplete total...):  24%|██▍       | 8.60GB / 35.7GB, 1.59GB/s  [A
+Downloading bytes: ██▍       | 8.66GB, 1.40GB/s  [A
+Reconstructing (incomplete total...):  31%|███       | 11.0GB / 35.7GB, 1.67GB/s  [A
+Downloading bytes: ███       | 11.0GB, 1.56GB/s  [A
+Fetching 18 files:  78%|███████▊  | 14/18 [00:07<00:02,  1.85it/s][A
+Reconstructing (incomplete total...):  39%|███▉      | 14.0GB / 35.7GB, 1.79GB/s  [A
+Downloading bytes: ███▊      | 13.7GB, 1.80GB/s  [A
+Reconstructing (incomplete total...):  50%|████▉     | 17.8GB / 35.7GB, 2.11GB/s  [A
+Downloading bytes: ████▋     | 16.6GB, 2.07GB/s  [A
+Fetching 18 files:  89%|████████▉ | 16/18 [00:09<00:01,  1.61it/s][A
+Reconstructing (incomplete total...):  57%|█████▋    | 20.5GB / 35.7GB, 2.60GB/s  [A
+Downloading bytes: █████▍    | 19.5GB, 2.31GB/s  [A
+Reconstructing (incomplete total...):  66%|██████▌   | 23.6GB / 35.7GB, 2.61GB/s  [A
+Downloading bytes: ██████▎   | 22.5GB, 2.46GB/s  [A
+Reconstructing (incomplete total...):  78%|███████▊  | 28.0GB / 35.7GB, 2.59GB/s  [A
+Downloading bytes: ███████▏  | 25.6GB, 2.61GB/s  [A
+Downloading bytes: ███████▎  | 26.0GB, 2.91GB/s  [A
+Downloading bytes: ████████▏ | 29.4GB, 2.91GB/s  [A
+Reconstructing (incomplete total...):  90%|████████▉ | 32.0GB / 35.7GB, 3.07GB/s  [A
+Reconstructing (incomplete total...):  99%|█████████▉| 35.4GB / 35.7GB, 3.33GB/s  [A
+Fetching 18 files: 100%|██████████| 18/18 [00:15<00:00,  1.03s/it][AFetching 18 files: 100%|██████████| 18/18 [00:15<00:00,  1.19it/s]
+
+Downloading bytes: ██████████| 31.0GB, 3.04GB/s  [A
+Download complete: ██████████| 31.0GB, 3.04GB/s  [A
+[32m✓ Downloaded[0m
+  path: /tmp/mdl
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 3.15GB/s               [ADownload complete: ██████████| 31.0GB, 3.04GB/s  
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 3.15GB/s  
+patched /tmp/mdl/tokenizer_config.json
+[data] items=64 overlap=0 ok
+Traceback (most recent call last):
+  File "/ft/gen_data.py", line 157, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/ft/gen_data.py", line 128, in main
+    mean_reward = sum(all_rewards) / max(1, len(all_rewards)) if all_rewards else 0.5
+                                                                 ^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'all_rewards' where it is not associated with a value

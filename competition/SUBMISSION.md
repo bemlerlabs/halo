@@ -19,7 +19,7 @@ Post-trained the BF16 release of Ministral-3-8B-Instruct-2512 with Halo 1.3.0 of
 
 ## Result
 
-Pre-eval state at M0 (2026-12-07): baseline/value are null in submission.yaml — the keyless eval (test n=1000, seeds [0,1,2], greedy, transformers+sdpa) runs on rtx-pro-6000 after training. Ship rule (PREREG-FT-MISTRAL-RTX-20261207 §6): mean(tuned)-mean(baseline) >= +1.0 pp AND gain >= 1.50x AND overlap 0 AND all gates green, else local NO-GO with no push. Hardware: "RTX 6000 PRO", 1 GPU, ~90 min for the eval command.
+Measured 2026-12-08 on 1x RTX 6000 PRO (HF Jobs rtx-pro-6000, halo:blackwell-1.3.0, sdpa, 1 GPU; eval command ~10 min): held-out test n=1000 (seeds 820000..820999, held-out v1 classes), 3 seeds, greedy, keyless — **baseline 0.046, tuned 0.322** (best ckpt checkpoint-250 by dev sweep, dev 0.765 vs base 0.1475) = **+27.6 pp, gain 7.0x, overlap 0**. Ship rule (PREREG §6): +1.0 pp AND gain >= 1.50x AND overlap 0 AND all gates green — all met, gates green at commit → **SHIP GO (push-ready)**; the push itself and the HF upload happen only in the main session after gates + GO (M5 <= 12.12. 22:30 CET). Hardware: "RTX 6000 PRO", 1 GPU. test2 (informational): 0.066 -> 0.410. Track cost cum $3.95 of $15 cap (cost_log.jsonl).
 
 ## How to reproduce
 

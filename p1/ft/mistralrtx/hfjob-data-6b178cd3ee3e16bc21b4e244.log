@@ -1,0 +1,92 @@
+=== stage_job start stage=data 2026-12-08T04:51:37Z gpu=GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b33a6484-6d04-9de8-a18c-85df29550d08)
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 1.62kB            [A
+Reconstructing (incomplete total...):   6%|▌         | 1.62kB / 26.5kB            [A
+Reconstructing (incomplete total...):  61%|██████    | 16.1kB / 26.5kB            [A
+Reconstructing (incomplete total...):  67%|██████▋   | 17.7kB / 26.5kB            [A
+Reconstructing (incomplete total...):  67%|██████▋   | 17.9kB / 26.5kB            [A
+Reconstructing (incomplete total...):  92%|█████████▏| 26.5kB / 28.9kB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 22.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 32.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 30.0kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          |  231kB / 35.7GB            [A
+Downloading bytes:           |  232MB,   ???B/s  [A
+Reconstructing (incomplete total...):   1%|          |  369MB / 35.7GB,   ???B/s  [A
+Downloading bytes: ▍         | 1.70GB,  226MB/s  [A
+Reconstructing (incomplete total...):   7%|▋         | 2.52GB / 35.7GB,  258MB/s  [A
+Downloading bytes: ▉         | 3.44GB,  949MB/s  [A
+Downloading bytes: ▉         | 3.44GB, 1.51GB/s  [A
+Downloading bytes: ▉         | 3.44GB, 1.51GB/s  [A
+Reconstructing (incomplete total...):  11%|█         | 3.80GB / 35.7GB,  961MB/s  [A
+Downloading bytes: █▍        | 5.13GB, 1.51GB/s  [A
+Reconstructing (incomplete total...):  18%|█▊        | 6.52GB / 35.7GB, 1.08GB/s  [A
+Downloading bytes: █▉        | 6.74GB, 1.51GB/s  [A
+Fetching 18 files:  78%|███████▊  | 14/18 [00:06<00:01,  2.32it/s][A
+Reconstructing (incomplete total...):  24%|██▍       | 8.72GB / 35.7GB, 1.62GB/s  [A
+Downloading bytes: ██▎       | 8.44GB, 1.53GB/s  [A
+Downloading bytes: ██▉       | 10.4GB, 1.55GB/s  [A
+Reconstructing (incomplete total...):  30%|██▉       | 10.6GB / 35.7GB, 1.73GB/s  [A
+Downloading bytes: ███▌      | 12.6GB, 1.66GB/s  [A
+Reconstructing (incomplete total...):  35%|███▌      | 12.6GB / 35.7GB, 1.65GB/s  [A
+Downloading bytes: ████▏     | 14.8GB, 1.82GB/s  [A
+Reconstructing (incomplete total...):  41%|████      | 14.7GB / 35.7GB, 1.70GB/s  [A
+Downloading bytes: ████▊     | 17.4GB, 1.94GB/s  [A
+Downloading bytes: ████▉     | 17.4GB, 2.20GB/s  [A
+Reconstructing (incomplete total...):  52%|█████▏    | 18.4GB / 35.7GB, 1.77GB/s  [A
+Reconstructing (incomplete total...):  59%|█████▊    | 21.0GB / 35.7GB, 2.34GB/s  [A
+Fetching 18 files:  94%|█████████▍| 17/18 [00:11<00:00,  1.31it/s][A
+Downloading bytes: █████▌    | 19.9GB, 2.20GB/s  [A
+Downloading bytes: ██████▍   | 22.9GB, 1.90GB/s  [A
+Reconstructing (incomplete total...):  66%|██████▋   | 23.7GB / 35.7GB, 2.37GB/s  [A
+Downloading bytes: ███████▎  | 26.3GB, 2.18GB/s  [A
+Reconstructing (incomplete total...):  77%|███████▋  | 27.5GB / 35.7GB, 2.13GB/s  [A
+Downloading bytes: ████████▎ | 29.9GB, 2.48GB/s  [A
+Reconstructing (incomplete total...):  87%|████████▋ | 31.0GB / 35.7GB, 2.54GB/s  [A
+Reconstructing (incomplete total...):  98%|█████████▊| 34.9GB / 35.7GB, 2.68GB/s  [AFetching 18 files: 100%|██████████| 18/18 [00:16<00:00,  1.09it/s]
+
+Downloading bytes: ██████████| 31.0GB, 2.75GB/s  [A
+Download complete: ██████████| 31.0GB, 2.75GB/s  [A
+[32m✓ Downloaded[0m
+  path: /tmp/mdl
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 3.02GB/s               [ADownload complete: ██████████| 31.0GB, 2.75GB/s  
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 3.02GB/s  
+patched /tmp/mdl/tokenizer_config.json
+[data] items=2000 overlap=0 ok
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s][A
+Loading weights:  22%|██▏       | 118/531 [00:01<00:03, 117.84it/s][A
+Loading weights:  48%|████▊     | 254/531 [00:02<00:02, 128.42it/s][ALoading weights: 100%|██████████| 531/531 [00:02<00:00, 211.69it/s]
+Traceback (most recent call last):
+  File "/ft/gen_data.py", line 160, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/ft/gen_data.py", line 110, in main
+    out = mdl.generate(**enc, do_sample=True, temperature=1.0, top_p=1.0,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 2806, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 1971, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['n', 'seed'] (note: typos in the generate arguments will also show up in this list)

@@ -1,0 +1,77 @@
+=== stage_job start stage=data 2026-12-08T04:52:49Z gpu=GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-7979c40d-b604-1353-a1b0-f56ca6cda8e1)
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 18.5kB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 28.9kB            [A
+Reconstructing (incomplete total...):  56%|█████▌    | 16.1kB / 28.9kB            [A
+Reconstructing (incomplete total...):  64%|██████▍   | 18.5kB / 28.9kB            [A
+Reconstructing (incomplete total...):  65%|██████▍   | 18.6kB / 28.9kB            [A
+Reconstructing (incomplete total...):  65%|██████▍   | 18.6kB / 28.9kB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 22.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 32.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 29.8kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 30.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 30.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          |  231kB / 35.7GB            [A
+Downloading bytes:           |  129MB,   ???B/s  [A
+Reconstructing (incomplete total...):   0%|          |  168MB / 35.7GB,   ???B/s  [A
+Downloading bytes: ▌         | 2.08GB,  118MB/s  [A
+Reconstructing (incomplete total...):   6%|▋         | 2.31GB / 35.7GB,  120MB/s  [A
+Downloading bytes: █         | 3.79GB, 1.15GB/s  [A
+Reconstructing (incomplete total...):  13%|█▎        | 4.71GB / 35.7GB, 1.14GB/s  [A
+Downloading bytes: █▍        | 5.28GB, 1.40GB/s  [A
+Reconstructing (incomplete total...):  19%|█▊        | 6.61GB / 35.7GB, 1.65GB/s  [A
+Downloading bytes: ██        | 7.18GB, 1.42GB/s  [A
+Reconstructing (incomplete total...):  26%|██▌       | 9.31GB / 35.7GB, 1.56GB/s  [A
+Downloading bytes: ██▌       | 9.32GB, 1.59GB/s  [A
+Fetching 18 files:  78%|███████▊  | 14/18 [00:06<00:01,  2.11it/s][A
+Reconstructing (incomplete total...):  34%|███▍      | 12.2GB / 35.7GB, 1.71GB/s  [A
+Downloading bytes: ███▏      | 11.5GB, 1.77GB/s  [A
+Downloading bytes: ███▎      | 11.6GB, 2.02GB/s  [A
+Reconstructing (incomplete total...):  42%|████▏     | 15.0GB / 35.7GB, 2.04GB/s  [A
+Downloading bytes: ███▉      | 14.1GB, 2.02GB/s  [A
+Downloading bytes: ███▉      | 14.1GB, 2.26GB/s  [A
+Downloading bytes: ████▋     | 16.9GB, 2.26GB/s  [A
+Reconstructing (incomplete total...):  52%|█████▏    | 18.5GB / 35.7GB, 2.26GB/s  [A
+Fetching 18 files:  94%|█████████▍| 17/18 [00:10<00:00,  1.53it/s][A
+Reconstructing (incomplete total...):  61%|██████    | 21.6GB / 35.7GB, 2.50GB/s  [A
+Downloading bytes: █████▍    | 19.3GB, 2.35GB/s  [A
+Downloading bytes: ██████▎   | 22.5GB, 2.06GB/s  [A
+Reconstructing (incomplete total...):  68%|██████▊   | 24.4GB / 35.7GB, 2.37GB/s  [A
+Downloading bytes: ███████▎  | 25.9GB, 2.33GB/s  [A
+Reconstructing (incomplete total...):  77%|███████▋  | 27.6GB / 35.7GB, 2.41GB/s  [A
+Downloading bytes: ████████▎ | 29.6GB, 2.60GB/s  [A
+Reconstructing (incomplete total...):  86%|████████▌ | 30.7GB / 35.7GB, 2.51GB/s  [A
+Reconstructing (incomplete total...):  97%|█████████▋| 34.7GB / 35.7GB, 2.66GB/s  [AFetching 18 files: 100%|██████████| 18/18 [00:15<00:00,  1.16it/s]
+
+Downloading bytes: ██████████| 31.0GB, 2.90GB/s  [A
+Download complete: ██████████| 31.0GB, 2.90GB/s  [A
+[32m✓ Downloaded[0m
+  path: /tmp/mdl
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 2.91GB/s               [ADownload complete: ██████████| 31.0GB, 2.90GB/s  
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 2.91GB/s  
+patched /tmp/mdl/tokenizer_config.json
+[data] items=2000 overlap=0 ok
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s][A
+Loading weights:  26%|██▌       | 137/531 [00:01<00:02, 136.95it/s][A
+Loading weights:  58%|█████▊    | 306/531 [00:02<00:01, 155.67it/s][ALoading weights: 100%|██████████| 531/531 [00:02<00:00, 251.15it/s]
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+Traceback (most recent call last):
+  File "/ft/gen_data.py", line 163, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/ft/gen_data.py", line 121, in main
+    row = seqs[j * args.k + c]
+          ~~~~^^^^^^^^^^^^^^^^
+IndexError: index 3 is out of bounds for dimension 0 with size 3

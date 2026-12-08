@@ -1,0 +1,75 @@
+=== stage_job start stage=data 2026-12-08T04:50:34Z gpu=GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-91a5ef7f-9212-5bea-33ea-5cf13eb2b04e)
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B /   131B            [A
+Reconstructing (incomplete total...):   1%|          |   131B / 23.3kB            [A
+Reconstructing (incomplete total...):  55%|█████▌    | 14.7kB / 26.5kB            [A
+Reconstructing (incomplete total...):  88%|████████▊ | 23.3kB / 26.5kB            [A
+Reconstructing (incomplete total...):  88%|████████▊ | 23.3kB / 26.5kB            [A
+Reconstructing (incomplete total...):  92%|█████████▏| 26.5kB / 28.9kB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 22.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 32.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 81.5kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          |  231kB / 35.7GB            [A
+Downloading bytes:           |  204MB,   ???B/s  [A
+Reconstructing (incomplete total...):   1%|          |  252MB / 35.7GB,   ???B/s  [A
+Downloading bytes: ▍         | 1.67GB,  190MB/s  [A
+Reconstructing (incomplete total...):   6%|▌         | 2.07GB / 35.7GB,  171MB/s  [A
+Downloading bytes: ▊         | 2.91GB,  920MB/s  [A
+Reconstructing (incomplete total...):  10%|▉         | 3.52GB / 35.7GB,  983MB/s  [A
+Downloading bytes: █▎        | 4.71GB, 1.06GB/s  [A
+Downloading bytes: █▎        | 4.71GB, 1.48GB/s  [A
+Reconstructing (incomplete total...):  16%|█▋        | 5.85GB / 35.7GB, 1.12GB/s  [A
+Reconstructing (incomplete total...):  16%|█▋        | 5.85GB / 35.7GB, 1.75GB/s  [A
+Downloading bytes: █▊        | 6.69GB, 1.48GB/s  [A
+Reconstructing (incomplete total...):  23%|██▎       | 8.25GB / 35.7GB, 1.75GB/s  [A
+Downloading bytes: ██▍       | 8.70GB, 1.65GB/s  [A
+Reconstructing (incomplete total...):  32%|███▏      | 11.6GB / 35.7GB, 1.84GB/s  [A
+Downloading bytes: ███       | 11.1GB, 1.76GB/s  [A
+Reconstructing (incomplete total...):  41%|████      | 14.6GB / 35.7GB, 2.30GB/s  [A
+Downloading bytes: ███▊      | 13.8GB, 1.97GB/s  [A
+Fetching 18 files:  78%|███████▊  | 14/18 [00:08<00:02,  1.69it/s][A
+Downloading bytes: ████▋     | 16.6GB, 2.19GB/s  [A
+Reconstructing (incomplete total...):  48%|████▊     | 17.2GB / 35.7GB, 2.36GB/s  [A
+Fetching 18 files:  89%|████████▉ | 16/18 [00:10<00:01,  1.57it/s][A
+Reconstructing (incomplete total...):  58%|█████▊    | 20.6GB / 35.7GB, 2.32GB/s  [A
+Downloading bytes: █████▎    | 19.1GB, 2.34GB/s  [A
+Reconstructing (incomplete total...):  65%|██████▌   | 23.4GB / 35.7GB, 2.62GB/s  [A
+Downloading bytes: ██████▏   | 22.1GB, 1.92GB/s  [A
+Reconstructing (incomplete total...):  74%|███████▍  | 26.5GB / 35.7GB, 2.28GB/s  [A
+Downloading bytes: ███████   | 25.4GB, 2.19GB/s  [A
+Downloading bytes: ████████  | 28.8GB, 2.46GB/s  [A
+Reconstructing (incomplete total...):  83%|████████▎ | 29.5GB / 35.7GB, 2.48GB/s  [A
+Reconstructing (incomplete total...):  92%|█████████▏| 32.7GB / 35.7GB, 2.42GB/s  [A
+Fetching 18 files: 100%|██████████| 18/18 [00:15<00:00,  1.08s/it][AFetching 18 files: 100%|██████████| 18/18 [00:15<00:00,  1.14it/s]
+
+Downloading bytes: ██████████| 31.0GB, 2.72GB/s  [A
+Download complete: ██████████| 31.0GB, 2.72GB/s  [A
+[32m✓ Downloaded[0m
+  path: /tmp/mdl
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 2.61GB/s               [ADownload complete: ██████████| 31.0GB, 2.72GB/s  
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 2.61GB/s  
+patched /tmp/mdl/tokenizer_config.json
+[data] items=2000 overlap=0 ok
+Traceback (most recent call last):
+  File "/ft/gen_data.py", line 157, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/ft/gen_data.py", line 81, in main
+    model = snapshot_download(args.model, revision=args.revision)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 133, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/tmp/mdl'. Use `repo_type` argument if needed.

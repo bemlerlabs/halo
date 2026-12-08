@@ -1,0 +1,2 @@
+=== stage_job start stage=posttrain 2026-12-08T06:05:00Z gpu=GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8)
+unknown stage: posttrain

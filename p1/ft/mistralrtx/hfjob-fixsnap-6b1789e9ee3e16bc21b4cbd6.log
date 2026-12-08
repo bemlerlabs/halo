@@ -1,0 +1,2 @@
+=== stage_job start stage=fixsnap 2026-12-08T04:39:09Z gpu=none
+ls: cannot access '/outputs/hf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/*/': No such file or directory

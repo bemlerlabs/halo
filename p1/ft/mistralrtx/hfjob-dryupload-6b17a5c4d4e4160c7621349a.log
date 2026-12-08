@@ -1,0 +1,15 @@
+=== stage_job start stage=dryupload 2026-12-08T06:38:01Z gpu=none
+{
+  "mode": "dry-run",
+  "model_repo": "bemlerlabs/halo-ft-mistralrtx-ministral8b",
+  "data_repo": "bemlerlabs/halo-ft-mistralrtx-data",
+  "ckpt_glob": "/outputs/ft-mistralrtx/merged/checkpoint-*",
+  "data": "/outputs/ft-mistralrtx/data/ft_mistralrtx_offline_grpo.jsonl",
+  "token_source": "env HF_TOKEN (job secret / keychain subshell) \u2014 wird nie gedruckt",
+  "steps_if_go": [
+    "hf upload bemlerlabs/halo-ft-mistralrtx-ministral8b <best merged ckpt> --repo-type model",
+    "hf upload bemlerlabs/halo-ft-mistralrtx-data /outputs/ft-mistralrtx/data/ft_mistralrtx_offline_grpo.jsonl ft_mistralrtx_offline_grpo.jsonl --repo-type dataset"
+  ]
+}
+DRY-RUN: nichts hochgeladen (HART-REGEL dieser Session).
+=== stage_job end stage=dryupload rc=0 2026-12-08T06:38:01Z

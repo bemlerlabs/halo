@@ -1,0 +1,71 @@
+=== stage_job start stage=fixsnap 2026-12-08T04:42:27Z gpu=none
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s][AStill waiting to acquire lock on /tmp/mdl/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /tmp/mdl/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 2.36kB            [A
+Reconstructing (incomplete total...):  21%|██▏       | 2.36kB / 11.0kB            [A
+Reconstructing (incomplete total...):  87%|████████▋ | 11.0kB / 12.6kB            [A
+Reconstructing (incomplete total...):  44%|████▍     | 12.6kB / 28.7kB            [A
+Reconstructing (incomplete total...):  49%|████▉     | 14.2kB / 28.7kB            [A
+Reconstructing (incomplete total...): 100%|█████████▉| 28.7kB / 28.9kB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 22.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 27.8GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 32.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 32.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 28.9kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 81.5kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 82.5kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 83.6kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          |  231kB / 35.7GB            [A
+Reconstructing (incomplete total...):   0%|          | 17.5MB / 35.7GB,   ???B/s  [A
+Downloading bytes:           | 5.59MB,   ???B/s  [A
+Fetching 18 files:  67%|██████▋   | 12/18 [00:01<00:00, 11.94it/s][A
+Downloading bytes: ▍         | 1.47GB, 5.58MB/s  [A
+Reconstructing (incomplete total...):   3%|▎         | 1.10GB / 35.7GB, 17.5MB/s  [A
+Downloading bytes: ▉         | 3.21GB,  844MB/s  [A
+Reconstructing (incomplete total...):   9%|▉         | 3.23GB / 35.7GB,  630MB/s  [A
+Downloading bytes: █▍        | 5.27GB, 1.23GB/s  [A
+Reconstructing (incomplete total...):  17%|█▋        | 6.25GB / 35.7GB, 1.08GB/s  [A
+Reconstructing (incomplete total...):  17%|█▋        | 6.25GB / 35.7GB, 1.45GB/s  [A
+Downloading bytes: ██        | 7.23GB, 1.50GB/s  [A
+Downloading bytes: ██        | 7.23GB, 1.66GB/s  [A
+Reconstructing (incomplete total...):  27%|██▋       | 9.78GB / 35.7GB, 1.45GB/s  [A
+Downloading bytes: ██▌       | 9.31GB, 1.66GB/s  [A
+Reconstructing (incomplete total...):  34%|███▍      | 12.1GB / 35.7GB, 1.95GB/s  [A
+Downloading bytes: ███▎      | 11.6GB, 1.75GB/s  [A
+Downloading bytes: ███▎      | 11.8GB, 2.07GB/s  [A
+Reconstructing (incomplete total...):  41%|████      | 14.7GB / 35.7GB, 1.98GB/s  [A
+Downloading bytes: ███▉      | 14.0GB, 2.07GB/s  [A
+Reconstructing (incomplete total...):  48%|████▊     | 17.3GB / 35.7GB, 2.13GB/s  [A
+Downloading bytes: ████▌     | 16.3GB, 1.69GB/s  [A
+Reconstructing (incomplete total...):  56%|█████▌    | 20.0GB / 35.7GB, 1.92GB/s  [A
+Downloading bytes: █████▎    | 18.9GB, 1.83GB/s  [A
+Reconstructing (incomplete total...):  66%|██████▌   | 23.6GB / 35.7GB, 2.06GB/s  [A
+Downloading bytes: ██████▏   | 22.0GB, 2.02GB/s  [A
+Downloading bytes: ██████▉   | 24.7GB, 2.28GB/s  [A
+Reconstructing (incomplete total...):  74%|███████▍  | 26.4GB / 35.7GB, 2.43GB/s  [A
+Downloading bytes: ███████▋  | 27.6GB, 2.41GB/s  [A
+Reconstructing (incomplete total...):  81%|████████  | 28.9GB / 35.7GB, 2.22GB/s  [A
+Downloading bytes: ████████▌ | 30.7GB, 2.51GB/s  [A
+Reconstructing (incomplete total...):  88%|████████▊ | 31.3GB / 35.7GB, 2.19GB/s  [A
+Reconstructing (incomplete total...):  95%|█████████▍| 33.8GB / 35.7GB, 2.20GB/s  [A
+Reconstructing (incomplete total...): 100%|██████████| 35.7GB / 35.7GB, 1.69GB/s  [AFetching 18 files: 100%|██████████| 18/18 [00:20<00:00,  1.11s/it]
+
+Downloading bytes: ██████████| 31.0GB, 2.61GB/s  [A
+Download complete: ██████████| 31.0GB, 2.61GB/s  [A
+[32m✓ Downloaded[0m
+  path: /tmp/mdl
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 1.50GB/s               [ADownload complete: ██████████| 31.0GB, 2.61GB/s  
+Reconstruction complete: 100%|██████████| 35.7GB / 35.7GB, 1.50GB/s  
+patched /tmp/mdl/tokenizer_config.json
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+with flag   : [/INST]=4 [INST]=3 </s>=2
+patched cfg : [/INST]=4 [INST]=3 </s>=2
+FIXSNAP OK
+=== stage_job end stage=fixsnap rc=0 2026-12-08T04:42:59Z
