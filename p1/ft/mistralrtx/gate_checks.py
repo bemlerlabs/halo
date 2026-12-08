@@ -152,7 +152,7 @@ def main() -> int:
     # list-item keys (points.[].label, agents.[].name) are not new fields when the
     # parent list key exists in the template
     added = sorted(k for k in mk - tk
-                   if k not in extra_mk and not ("[]." in k and k.split("[].")[0] in tk))
+                   if k not in extra_mk and not ("[]." in k and k.split("[].")[0].rstrip(".") in tk))
     ok_keys = not missing and not added
     print(f"[{'PASS' if ok_keys else 'FAIL'}] 3a Manifest key-set == template (missing={missing[:5]}, added={added[:5]})")
     if not ok_keys:
