@@ -100,16 +100,19 @@ def main() -> int:
                                            add_generation_prompt=True) for it in items]
         # k=8 completions per prompt in one batched generate call per chunk
         # (transformers returns sequences grouped per prompt when n=k)
-        torch.manual_seed(SEED)
+        from transformers import GenerationConfig
+        gc = GenerationConfig(do_sample=True, temperature=1.0, top_p=1.0,
+                              max_new_tokens=args.max_tokens, n=args.k,
+                              pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
         step = max(1, args.batch_size // args.k)
         with torch.no_grad():
             for i in range(0, len(prompts), step):
                 chunk = prompts[i:i + step]
                 enc = tok(chunk, return_tensors="pt", padding=True, truncation=True,
                           max_length=2048 - args.max_tokens).to(mdl.device)
-                out = mdl.generate(**enc, do_sample=True, temperature=1.0, top_p=1.0,
-                                   max_new_tokens=args.max_tokens, n=args.k, seed=SEED,
-                                   pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
+                torch.manual_seed(SEED)  # reproducible sampling per chunk
+                # transformers 5.x: n/seed are GenerationConfig fields, not generate() kwargs
+                out = mdl.generate(**enc, generation_config=gc)
                 plen = enc["input_ids"].shape[1]
                 seqs = out.sequences if hasattr(out, "sequences") else out
                 for j, it in enumerate(items[i:i + len(chunk)]):
