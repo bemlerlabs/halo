@@ -110,69 +110,73 @@ PY
     $WH launch grpo/offline /tmp/recipe_train.yaml -n 1
     echo "TRAIN_RC=0"
     ;;
-  merge)
-    materialize_model   # same /tmp/mdl path the adapter names as base
-    # merge to LOCAL disk first (bucket FUSE gives transient EIO on small-file writes),
-    # then copy to the bucket with retries and verify
-    mkdir -p /tmp/merged
+  posztrain)
+    # merge + sweep + eval in ONE job on LOCAL disk: the bucket FUSE mount drops
+    # large/small file writes (EIO / vanished shards), so merged models never go
+    # through it. Train ckpts are READ from the bucket (reads verified reliable),
+    # merged locally to /tmp/merged, swept and evaluated there; only small JSON
+    # artifacts are written back to the bucket (with retries) and printed to logs.
+    materialize_model   # /tmp/mdl — same path the adapter names as base
+    mkdir -p /tmp/ckpts /tmp/merged /tmp/eval
     for ck in "$ROOT"/checkpoints/ft-mistralrtx-ministral8b-lora/checkpoint-*; do
       [ -d "$ck" ] || continue
       n=$(basename "$ck")
-      rm -rf "/tmp/merged/$n"
-      python3 /workspace/scripts/after_training/merge_peft_adapters.py \
-        --adapter_dir "$ck" --output_dir "/tmp/merged/$n" --device_map cpu
-      ok=0
-      for attempt in 1 2 3 4 5; do
-        rm -rf "$ROOT/merged/$n"
-        if cp -r "/tmp/merged/$n" "$ROOT/merged/$n" 2>/dev/null \
-           && [ -f "$ROOT/merged/$n/config.json" ] \
-           && ls "$ROOT/merged/$n"/model-*.safetensors >/dev/null 2>&1; then
-          ok=1; break
-        fi
-        echo "merge copy attempt $attempt failed for $n — retrying"; sleep 5
+      for a in 1 2 3; do
+        rm -rf "/tmp/ckpts/$n"
+        cp -r "$ck" "/tmp/ckpts/$n" 2>/dev/null
+        [ -f "/tmp/ckpts/$n/adapter_config.json" ] && break
+        sleep 3
       done
-      [ "$ok" = "1" ] || { echo "MERGE COPY FAILED for $n"; exit 1; }
-      echo "merged $n -> bucket ok"
+      [ -f "/tmp/ckpts/$n/adapter_config.json" ] || { echo "ckpt copy failed: $n"; exit 1; }
+    done
+    echo "ckpts: $(ls /tmp/ckpts | tr '\n' ' ')"
+    for n in $(ls /tmp/ckpts); do
+      python3 /workspace/scripts/after_training/merge_peft_adapters.py \
+        --adapter_dir "/tmp/ckpts/$n" --output_dir "/tmp/merged/$n" --device_map cpu
+      echo "merged $n"
     done
     echo "MERGE_RC=0"
-    ;;
-  sweep)
-    materialize_model
+    # --- sweep: base dev + every merged ckpt, dev n=400 seed 0 greedy ---
     python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --seeds 1 \
-      --split dev --n 400 --out-dir "$ROOT/eval/sweep_base"
-    python3 - "$ROOT" <<'PY'
-import json, os, subprocess, sys
-root = sys.argv[1]
-base = json.load(open(f"{root}/eval/sweep_base/result.baseline.json"))["accuracy"]
+      --split dev --n 400 --out-dir /tmp/eval/sweep_base
+    python3 - <<'PY'
+import json, os, subprocess
+base = json.load(open("/tmp/eval/sweep_base/result.baseline.json"))["accuracy"]
 rows = []
-for n in sorted(os.listdir(f"{root}/merged")):
-    p = f"{root}/merged/{n}"
+for n in sorted(os.listdir("/tmp/merged")):
+    p = f"/tmp/merged/{n}"
     if not os.path.isdir(p):
         continue
-    out = f"{root}/eval/sweep/{n}"
+    out = f"/tmp/eval/sweep/{n}"
     subprocess.run(["python3", "/ft/eval_task.py", "--base", p, "--seeds", "1",
                     "--split", "dev", "--n", "400", "--out-dir", out], check=True)
     acc = json.load(open(f"{out}/result.baseline.json"))["accuracy"]
     rows.append({"ckpt": n, "dev_acc": acc})
+    print(f"[sweep] {n}: dev_acc={acc:.4f} (base {base:.4f})", flush=True)
 best = max(rows, key=lambda r: r["dev_acc"]) if rows else None
 summary = {"base_dev": base, "rows": rows, "best": best,
            "ks2_pass": bool(best and best["dev_acc"] >= base + 0.03)}
-os.makedirs(f"{root}/eval/sweep", exist_ok=True)
-json.dump(summary, open(f"{root}/eval/sweep/sweep.json", "w"), indent=2)
+os.makedirs("/tmp/eval/sweep", exist_ok=True)
+json.dump(summary, open("/tmp/eval/sweep/sweep.json", "w"), indent=2)
 print("SWEEP_BEGIN"); print(json.dumps(summary, indent=2)); print("SWEEP_END")
 PY
-    ;;
-  eval)
-    materialize_model
-    BEST=$(python3 -c "import json;print(json.load(open('$ROOT/eval/sweep/sweep.json'))['best']['ckpt'])")
+    # --- ship eval: best ckpt on held-out test n=1000, 3 seeds, greedy, keyless ---
+    BEST=$(python3 -c "import json;print(json.load(open('/tmp/eval/sweep/sweep.json'))['best']['ckpt'])")
     echo "best ckpt: $BEST"
     python3 /ft/eval_task.py --base "$FT_MODEL_DIR" \
-      --tuned "$ROOT/merged/$BEST" --seeds 3 --split test --n 1000 \
-      --out-dir "$ROOT/eval/final"
+      --tuned "/tmp/merged/$BEST" --seeds 3 --split test --n 1000 \
+      --out-dir /tmp/eval/final
     python3 /ft/eval_task.py --base "$FT_MODEL_DIR" \
-      --tuned "$ROOT/merged/$BEST" --seeds 3 --split test2 --n 1000 \
-      --out-dir "$ROOT/eval/final_test2" || true
-    echo "EVAL_SUMMARY_BEGIN"; cat "$ROOT/eval/final/summary.json"; echo "EVAL_SUMMARY_END"
+      --tuned "/tmp/merged/$BEST" --seeds 3 --split test2 --n 1000 \
+      --out-dir /tmp/eval/final_test2 || true
+    echo "EVAL_SUMMARY_BEGIN"; cat /tmp/eval/final/summary.json; echo "EVAL_SUMMARY_END"
+    # persist small artifacts to the bucket with retries (logs are authoritative)
+    for a in 1 2 3 4 5; do
+      rm -rf "$ROOT/eval"; mkdir -p "$ROOT/eval"
+      if cp -r /tmp/eval "$ROOT/eval" 2>/dev/null && [ -f "$ROOT/eval/final/summary.json" ]; then break; fi
+      sleep 5
+    done
+    echo "POSTTRAIN_RC=0"
     ;;
   dryupload)
     # HF-Upload bleibt dry-run (HART-REGEL); --go macht nur die Haupt-Session nach GO.
