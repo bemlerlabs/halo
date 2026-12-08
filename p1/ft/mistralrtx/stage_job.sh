@@ -145,7 +145,11 @@ PY
     # artifacts are written back to the bucket (with retries) and printed to logs.
     materialize_model   # /tmp/mdl — same path the adapter names as base
     mkdir -p /tmp/ckpts /tmp/merged /tmp/eval
-    for ck in "$ROOT"/checkpoints/"$CYCLE_OUT"/checkpoint-*; do
+    # CKPT_SRC default: bucket; trainpost uebergibt /tmp/c2train (lokale Disk —
+    # Bucket-FUSE verlor die c2v2-ckpt-Writes komplett, ADDENDUM-5)
+    CKPT_SRC="${CKPT_SRC:-$ROOT/checkpoints/$CYCLE_OUT}"
+    echo "ckpt source: $CKPT_SRC"
+    for ck in "$CKPT_SRC"/checkpoint-*; do
       [ -d "$ck" ] || continue
       n=$(basename "$ck")
       for a in 1 2 3; do
@@ -206,6 +210,29 @@ PY
       sleep 5
     done
     echo "POSTTRAIN_RC=0"
+    ;;
+  trainpost)
+    # Zyklus 2 (ADDENDUM-5): train + merge/sweep/eval in ONE Job, ckpts auf
+    # lokaler Disk (/tmp/c2train) — die Bucket-FUSE hat die c2v2-ckpt-Writes
+    # zwischen Jobs komplett verloren (posttrain sah 0 ckpts, 2 ERROR-Jobs).
+    materialize_model
+    python3 - "$ROOT/data/data_card.json" "$CYCLE_N" "$CYCLE_K" <<'PY'
+import json, sys
+card = json.load(open(sys.argv[1]))
+n, k = int(sys.argv[2]), int(sys.argv[3])
+assert not card.get("smoke"), "data card is a SMOKE card"
+assert card["n"] == n and card["k"] == k, \
+    f"data card mismatch: card n={card['n']} k={card['k']} vs cycle N={n} k={k}"
+print(f"DATA CARD OK n={n} k={k} mean_reward={card['mean_reward']}")
+PY
+    runtime_recipe /tmp/recipe_train.yaml "$CYCLE_RECIPE"
+    OVERRIDE=(--max_steps "$CYCLE_STEPS" --save_steps "$CYCLE_SAVE"
+              --output_dir /tmp/c2train)
+    [ -n "$CYCLE_LR" ] && OVERRIDE+=(--learning_rate "$CYCLE_LR")
+    $WH launch grpo/offline /tmp/recipe_train.yaml -n 1 -- ${OVERRIDE[@]+"${OVERRIDE[@]}"}
+    echo "TRAIN_RC=0"
+    CKPT_SRC=/tmp/c2train bash /ft/stage_job.sh posttrain
+    echo "TRAINPOST_RC=0"
     ;;
   dryupload)
     # HF-Upload bleibt dry-run (HART-REGEL); --go macht nur die Haupt-Session nach GO.

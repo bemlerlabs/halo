@@ -80,6 +80,8 @@ STAGES = {
     "eval": (FLAVOR_GPU, "8h", True),
     # merge+sweep+eval in one GPU job on local disk (bucket FUSE drops large writes)
     "posttrain": (FLAVOR_GPU, "8h", True),
+    # Zyklus 2 (ADDENDUM-5): train+posttrain in ONE job, ckpts on local disk
+    "trainpost": (FLAVOR_GPU, "8h", True),
     "dryupload": ("cpu-basic", "30m", False),
 }
 EMBED_FILES = ["task_gen.py", "eval_task.py", "gen_data.py", "stage_job.sh",
