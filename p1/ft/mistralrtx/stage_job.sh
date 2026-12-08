@@ -4,66 +4,114 @@
 # embedded base64 tarball, /outputs = bucket volume, HF_HOME=/outputs/hf).
 # No secrets are handled here beyond the HF_TOKEN env provided by the job's
 # --secrets wiring (never printed, never written; NO `set -x`).
+#
+# Model materialization: HF bucket volumes persist only blobs/trees (no snapshots/
+# dir), so the ADDENDUM-3 tokenizer fix cannot live in the bucket cache. Every stage
+# that loads the base instead materializes a LOCAL copy at /tmp/mdl
+# (`hf download --local-dir`, container disk 475 GB) and patches its
+# tokenizer_config.json to fix_mistral_regex=true (ADDENDUM-3 root cause of the H100
+# track, applied from the start here; .bak kept; hub repo and kit untouched). The
+# train/smoke stages sed a RUNTIME copy of the recipe with model_name_or_path=/tmp/mdl
+# (same path in every job, so merge finds the base the adapter names); the committed
+# recipe keeps the hub id + revision for the manifest.
+#
 # Stages: prefetch fixsnap base_dev smoke data train merge sweep eval dryupload
 set -euo pipefail
 STAGE="${1:?stage}"
 ROOT=/outputs/ft-mistralrtx
 BASE_MODEL=mistralai/Ministral-3-8B-Instruct-2512-BF16
 BASE_REV=fb3313d27dd71163eb24636a1845883489b542f2
+FT_MODEL_DIR=/tmp/mdl
 mkdir -p "$ROOT"/{data,checkpoints,merged,eval,logs}
 export PYTHONPATH=/workspace
 export HALO_IN_CONTAINER=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 WH="uvx whitehalo==1.3.0"
 
+materialize_model() {
+  if [ ! -f "$FT_MODEL_DIR/config.json" ]; then
+    hf download "$BASE_MODEL" --revision "$BASE_REV" --local-dir "$FT_MODEL_DIR"
+  fi
+  TC="$FT_MODEL_DIR/tokenizer_config.json"
+  if [ -f "$TC" ] && [ ! -f "$TC.bak-pre-fixregex" ]; then
+    cp "$TC" "$TC.bak-pre-fixregex"
+  fi
+  python3 - "$TC" <<'PY'
+import json, os, sys
+p = sys.argv[1]
+if os.path.exists(p):
+    cfg = json.load(open(p))
+    if cfg.get("fix_mistral_regex") is not True:
+        cfg["fix_mistral_regex"] = True
+        json.dump(cfg, open(p, "w"), indent=2)
+        print("patched", p)
+    else:
+        print("already patched", p)
+PY
+}
+
+runtime_recipe() {  # $1 = out path — committed recipe + local patched base
+  sed -e "s|^model_name_or_path:.*|model_name_or_path: $FT_MODEL_DIR|" \
+      -e "/^model_revision:/d" /ft/recipe_mistralrtx_lora.yaml > "$1"
+  echo "runtime recipe: $1"; grep -E "^model_name_or_path|^model_revision" "$1" || true
+}
+
 echo "=== stage_job start stage=$STAGE $(date -u +%FT%TZ) gpu=$(nvidia-smi -L 2>/dev/null | head -1 || echo none)"
 
 case "$STAGE" in
   prefetch)
-    # cache the BF16 snapshot (17.8 GB) into the bucket-mounted HF_HOME (persists across jobs)
+    # warm the bucket HF cache (blobs/trees) — GPU stages still materialize /tmp/mdl
     hf download "$BASE_MODEL" --revision "$BASE_REV"
     echo "PREFETCH OK $(du -sh /outputs/hf 2>/dev/null || true)"
     ;;
   fixsnap)
-    # ADDENDUM-3 root cause, applied from the start on this track: transformers 5.x
-    # needs fix_mistral_regex=true for the mistral3/tekken tokenizer, else [/INST]
-    # tokenizes as id 1093 (not 4) and the base answers </s> immediately.
-    # halo loads the tokenizer itself without kwargs, so patch the CACHED snapshot's
-    # tokenizer_config.json (hub repo + kit untouched; .bak kept).
-    SNAP=$(ls -d /outputs/hf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/*/ | head -1)
-    TC="$SNAP/tokenizer_config.json"
-    cp "$TC" "$TC.bak-pre-fixregex"
-    python3 - "$TC" <<'PY'
-import json, sys
-p = sys.argv[1]
-cfg = json.load(open(p))
-cfg["fix_mistral_regex"] = True
-json.dump(cfg, open(p, "w"), indent=2)
-print("patched", p, "fix_mistral_regex=", cfg["fix_mistral_regex"])
+    # verify the tokenizer fix: special ids must be [/INST]=4, [INST]=3, </s>=2
+    materialize_model
+    python3 - "$FT_MODEL_DIR" <<'PY'
+import sys
+from transformers import AutoTokenizer
+d = sys.argv[1]
+tok_fix = AutoTokenizer.from_pretrained(d, fix_mistral_regex=True)
+tok_plain = AutoTokenizer.from_pretrained(d)  # patched tokenizer_config carries the flag
+print("with flag   : [/INST]=%d [INST]=%d </s>=%d" % (
+    tok_fix.convert_tokens_to_ids("[/INST]"), tok_fix.convert_tokens_to_ids("[INST]"),
+    tok_fix.convert_tokens_to_ids("</s>")))
+print("patched cfg : [/INST]=%d [INST]=%d </s>=%d" % (
+    tok_plain.convert_tokens_to_ids("[/INST]"), tok_plain.convert_tokens_to_ids("[INST]"),
+    tok_plain.convert_tokens_to_ids("</s>")))
+assert tok_fix.convert_tokens_to_ids("[/INST]") == 4
+assert tok_plain.convert_tokens_to_ids("[/INST]") == 4
+print("FIXSNAP OK")
 PY
     ;;
   base_dev)
     # BASE dev n=400 seed 0 greedy BEVOR data gen (PREREG §3: base dev Ziel 0.3-0.6;
     # KS-1 gate [0.2, 0.75]; >0.7 -> Task härter machen vor data gen)
-    python3 /ft/eval_task.py --base "$BASE_MODEL" --revision "$BASE_REV" --seeds 1 \
+    materialize_model
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --seeds 1 \
       --split dev --n 400 --out-dir "$ROOT/eval/base_dev"
     cat "$ROOT/eval/base_dev/result.baseline.json"
     ;;
   smoke)
-    python3 /ft/gen_data.py --smoke --n 64 --k 8
-    $WH launch grpo/offline /ft/recipe_mistralrtx_lora.yaml -n 1 -- \
-      --max_steps 5 --save_strategy no --output_dir "$ROOT/checkpoints/smoke" \
-      --dataset "$ROOT/data/ft_mistralrtx_offline_grpo.jsonl"
+    materialize_model
+    python3 /ft/gen_data.py --smoke --n 64 --k 8 --model "$FT_MODEL_DIR"
+    runtime_recipe /tmp/recipe_smoke.yaml
+    $WH launch grpo/offline /tmp/recipe_smoke.yaml -n 1 -- \
+      --max_steps 5 --save_strategy no --output_dir "$ROOT/checkpoints/smoke"
     echo "SMOKE_RC=0"
     ;;
   data)
-    python3 /ft/gen_data.py --n 2000 --k 8
+    materialize_model
+    python3 /ft/gen_data.py --n 2000 --k 8 --model "$FT_MODEL_DIR"
     ;;
   train)
-    $WH launch grpo/offline /ft/recipe_mistralrtx_lora.yaml -n 1
+    materialize_model
+    runtime_recipe /tmp/recipe_train.yaml
+    $WH launch grpo/offline /tmp/recipe_train.yaml -n 1
     echo "TRAIN_RC=0"
     ;;
   merge)
+    materialize_model   # same /tmp/mdl path the adapter names as base
     for ck in "$ROOT"/checkpoints/ft-mistralrtx-ministral8b-lora/checkpoint-*; do
       [ -d "$ck" ] || continue
       n=$(basename "$ck")
@@ -73,14 +121,13 @@ PY
     echo "MERGE_RC=0"
     ;;
   sweep)
-    # base dev (seed 0, n=400) falls nicht schon gemessen, dann jedes merged ckpt
-    python3 /ft/eval_task.py --base "$BASE_MODEL" --revision "$BASE_REV" --seeds 1 \
-      --split dev --n 400 --out-dir "$ROOT/eval/sweep_base" || true
+    materialize_model
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" --seeds 1 \
+      --split dev --n 400 --out-dir "$ROOT/eval/sweep_base"
     python3 - "$ROOT" <<'PY'
 import json, os, subprocess, sys
 root = sys.argv[1]
-base = json.load(open(f"{root}/eval/sweep_base/result.baseline.json"))["accuracy"] \
-    if os.path.exists(f"{root}/eval/sweep_base/result.baseline.json") else None
+base = json.load(open(f"{root}/eval/sweep_base/result.baseline.json"))["accuracy"]
 rows = []
 for n in sorted(os.listdir(f"{root}/merged")):
     p = f"{root}/merged/{n}"
@@ -93,25 +140,26 @@ for n in sorted(os.listdir(f"{root}/merged")):
     rows.append({"ckpt": n, "dev_acc": acc})
 best = max(rows, key=lambda r: r["dev_acc"]) if rows else None
 summary = {"base_dev": base, "rows": rows, "best": best,
-           "ks2_pass": bool(best and base is not None and best["dev_acc"] >= base + 0.03)}
+           "ks2_pass": bool(best and best["dev_acc"] >= base + 0.03)}
+os.makedirs(f"{root}/eval/sweep", exist_ok=True)
 json.dump(summary, open(f"{root}/eval/sweep/sweep.json", "w"), indent=2)
 print("SWEEP_BEGIN"); print(json.dumps(summary, indent=2)); print("SWEEP_END")
 PY
     ;;
   eval)
+    materialize_model
     BEST=$(python3 -c "import json;print(json.load(open('$ROOT/eval/sweep/sweep.json'))['best']['ckpt'])")
     echo "best ckpt: $BEST"
-    python3 /ft/eval_task.py --base "$BASE_MODEL" --revision "$BASE_REV" \
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" \
       --tuned "$ROOT/merged/$BEST" --seeds 3 --split test --n 1000 \
       --out-dir "$ROOT/eval/final"
-    python3 /ft/eval_task.py --base "$BASE_MODEL" --revision "$BASE_REV" \
+    python3 /ft/eval_task.py --base "$FT_MODEL_DIR" \
       --tuned "$ROOT/merged/$BEST" --seeds 3 --split test2 --n 1000 \
       --out-dir "$ROOT/eval/final_test2" || true
     echo "EVAL_SUMMARY_BEGIN"; cat "$ROOT/eval/final/summary.json"; echo "EVAL_SUMMARY_END"
     ;;
   dryupload)
-    # HF-Upload bleibt in dieser Session dry-run (HART-REGEL); --go macht nur die
-    # Haupt-Session nach Gates + GO.
+    # HF-Upload bleibt dry-run (HART-REGEL); --go macht nur die Haupt-Session nach GO.
     python3 /ft/upload_hf_mistralrtx.py --dry-run
     ;;
   *)

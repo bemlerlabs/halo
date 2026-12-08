@@ -42,6 +42,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tarfile
@@ -156,9 +157,12 @@ def main() -> int:
         env = get_token_env()
         r = subprocess.run([HF, "jobs", "inspect", args.inspect, "--format", "json"],
                            capture_output=True, text=True, env=env)
-        info = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
+        info = json.loads(r.stdout) if r.stdout.strip() else {}
+        if isinstance(info, list):
+            info = info[0] if info else {}
         dur = (info.get("durations") or {}).get("total_secs") or 0
-        flavor = (info.get("flavor") or {}).get("name", "")
+        fl = info.get("flavor")
+        flavor = fl.get("name") if isinstance(fl, dict) else (fl or "")
         usd = round(dur * (RTX_USD_PER_S if "rtx" in flavor else 1.0 / 3600.0), 4)
         print(json.dumps({"job_id": args.inspect, "flavor": flavor,
                           "total_secs": dur, "est_usd": usd}, indent=2))
@@ -212,8 +216,14 @@ def main() -> int:
             IMAGE, "--"] + cmd
     if stage == "ensure_bucket":
         argv = [HF, "buckets", "create", "halo-runs", "--private"]
-    if not args.submit:
-        argv.insert(3, "--dry-run")  # hf jobs run --dry-run ...
+    if stage != "ensure_bucket":
+        if not args.submit:
+            argv.insert(3, "--dry-run")  # hf jobs run --dry-run ...
+        else:
+            argv.insert(3, "--detach")   # submit detached; poll via `hf jobs inspect`
+    elif not args.submit:
+        print("DRY-RUN (ensure_bucket): " + " ".join(argv) + "  — not executed")
+        return 0
 
     print("+ " + " ".join(argv[:14]) + " ...", flush=True)
     r = subprocess.run(argv, capture_output=True, text=True, env=env)
@@ -224,8 +234,10 @@ def main() -> int:
     print(out[-4000:])
     print(f"RUNNER_RC={r.returncode} stage={stage} mode={'submit' if args.submit else 'dry-run'}")
     if r.returncode == 0 and args.submit:
-        # job id parsen (erste Zeile) und Kosten-Log-Eintrag mit est 0 (inspect later)
-        jid = (r.stdout or "").strip().splitlines()[-1] if r.stdout.strip() else ""
+        # job id per regex aus der CLI-Ausgabe (erste Zeile ist oft "✓ Job started")
+        m = re.search(r"\b[0-9a-f]{24}\b", r.stdout or "")
+        jid = m.group(0) if m else ""
+        print(f"JOB_ID={jid}")
         subprocess.run([sys.executable, os.path.join(HERE, "log_cost.py"), stage, jid, "0",
                         json.dumps({"mode": "submit", "flavor": flavor, "prereg_verified": True})],
                        check=False)
