@@ -134,7 +134,11 @@ def main() -> int:
     assert all(len(r["completions"]) == args.k and len(r["rewards"]) == args.k for r in rows)
     mean_reward = sum(all_rewards) / max(1, len(all_rewards)) if all_rewards else 0.5
     if not args.smoke:
-        assert 0.05 <= mean_reward <= 0.95, f"mean_reward {mean_reward} outside [0.05,0.95] (KS-1)"
+        # ADDENDUM-4 (Zyklus 2, 8 Train-Klassen): Fenster [0.05,0.95] -> [0.03,0.95].
+        # Die 3 neuen Generalisations-Klassen senken die base mean_reward mechanisch
+        # (beobachtet 0.0475); k=16 kompensiert (mehr Gruppen mit mind. 1 Reward).
+        # Unterkante dient nur der Broken-Eval-Erkennung (base=0.0) — 0.03 faengt das.
+        assert 0.03 <= mean_reward <= 0.95, f"mean_reward {mean_reward} outside [0.03,0.95] (KS-1, ADDENDUM-4)"
 
     with open(DATA_PATH, "w") as f:
         for r in rows:
