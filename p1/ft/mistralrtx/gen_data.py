@@ -66,15 +66,17 @@ def main() -> int:
 
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     t0 = time.time()
+    rows = []
+    all_rewards = []
     if args.smoke:
         # dummy completions with mixed rewards — smoke only measures the trainer
-        rows = []
         for i, it in enumerate(items):
             comps = [[{"role": "assistant", "content": (f"\\boxed{{{it['answer']}}}" if (i + j) % 2 == 0 else "no box")}]
                      for j in range(args.k)]
             rewards = [task_gen.grade(c[0]["content"], it["answer"]) for c in comps]
             rows.append({"id": it["id"], "prompt": it["prompt"], "completions": comps,
                          "rewards": rewards, "answer": it["answer"], "source": it["source"]})
+            all_rewards.extend(rewards)
     else:
         model = snapshot_download(args.model, revision=args.revision)
         # fix_mistral_regex=True from the start (H100 track ADDENDUM-3 root cause)
@@ -93,8 +95,6 @@ def main() -> int:
                                        device_map="cuda", attn_implementation="sdpa")
         prompts = [tok.apply_chat_template(it["prompt"], tokenize=False,
                                            add_generation_prompt=True) for it in items]
-        rows = []
-        all_rewards = []
         # k=8 completions per prompt in one batched generate call per chunk
         # (transformers returns sequences grouped per prompt when n=k)
         torch.manual_seed(SEED)
