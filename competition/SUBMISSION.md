@@ -33,3 +33,7 @@ Training command (inside the HF Jobs rtx-pro-6000 job): `uvx whitehalo==1.3.0 la
 ## Platforms used
 
 Hugging Face Jobs (pure compute, not a partner track): flavor rtx-pro-6000, image public.ecr.aws/whitecircle/halo:blackwell-1.3.0, stages base_dev/smoke/data/train/sweep/eval; job IDs and costs in p1/ft/mistralrtx/cost_log.jsonl (track cap $15) and reviews/IMPL-FT-MISTRAL-RTX-20261207.md. No allowlist partner platform was used, so partner_tracks is [].
+
+## Acknowledgment
+
+- Rules read and accepted by: @bemlerlabs, 2026-12-09
