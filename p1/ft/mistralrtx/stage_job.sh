@@ -203,6 +203,9 @@ PY
       --tuned "/tmp/merged/$BEST" --seeds 3 --split test2 --n 1000 \
       --out-dir /tmp/eval/final_test2 || true
     echo "EVAL_SUMMARY_BEGIN"; cat /tmp/eval/final/summary.json; echo "EVAL_SUMMARY_END"
+    # ADDENDUM-6 (Haupt-Session, User-GO Fakt 224): best merged ckpt -> HF public
+    export ALLOW_UPLOAD_GO=1 BEST_CKPT="$BEST" CKPT_GLOB="/tmp/merged/checkpoint-*"
+    python3 /ft/upload_hf_mistralrtx.py --go || echo "UPLOAD_RC=$?"
     # persist small artifacts to the bucket with retries (logs are authoritative)
     for a in 1 2 3 4 5; do
       rm -rf "$ROOT/eval"; mkdir -p "$ROOT/eval"

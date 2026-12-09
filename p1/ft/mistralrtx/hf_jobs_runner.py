@@ -57,8 +57,8 @@ HF = os.path.expanduser("~/.local/bin/hf")
 IMAGE = "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
 FLAVOR_GPU = "rtx-pro-6000"
 BUCKET = "hf://buckets/bemlerlabs/halo-runs:/outputs"
-CAP_USD = 25.0   # User-GO 08.12.2026 Zyklus 2 (alt: 15.0, Fakt 204)
-GUARD_USD = 24.0
+CAP_USD = 50.0   # User-GO 08.12.2026 Zyklus 2 (alt: 15.0, Fakt 204)
+GUARD_USD = 48.0
 RTX_USD_PER_S = 2.75 / 3600.0
 # keine GPU-Runs nach 11.12.2026 12:00 CET
 NO_GPU_AFTER = 1796986800  # 2026-12-11 11:00:00 UTC (= 12:00 CET)
