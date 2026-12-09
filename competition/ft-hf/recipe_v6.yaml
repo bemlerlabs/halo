@@ -1,0 +1,59 @@
+# =============================================================================
+# ft-hf v6-light Seed-Replicate (pre-registriert PREREG-D4-20261206.md, sha256
+# 7d65d034…c488ca5b): exakte Kopie von recipe_v3.yaml, NUR seed/data_seed
+# 42 -> 1337 und output_dir -> ...-v6-repl. Datensatz UNVERAENDERT v3 jsonl
+# (7.000 Prompts x k=8, 0 test-overlap — Fakt 100, kein neuer Datenkontakt).
+# max_steps 438, save_steps 25, lr 5e-7, full-FT, 1x H100 — alles wie v3.
+# =============================================================================
+
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2   # Hopper image: FA4 is Blackwell-only
+
+# --- Dataset: offline-GRPO jsonl der data-v3 Stage (unveraendert) ------------
+dataset:
+  - /mnt/halo/ft/data/ft_hf_offline_grpo_v3.jsonl
+
+# --- Offline GRPO objective (unveraendert zu v2/v3) --------------------------
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+policy_gradient_formulation: prob_weighted
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+# --- Training ------------------------------------------------------------------
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8   # 16 Gruppen pro optimizer step
+max_steps: 438                   # 7000 prompts / 16 = 437.5 ~ 1 Epoche
+learning_rate: 5.0e-07           # unverändert (v1-Regime 1e-6 wird gemieden)
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+weight_decay: 0.0
+seed: 1337                       # v6-light Replicate: einzige Aenderung vs v3 (42)
+data_seed: 1337
+
+# --- Sequence budgets ----------------------------------------------------------
+max_prompt_length: 512
+max_completion_length: 2048
+
+# --- Memory (1x H100 80 GB) -----------------------------------------------------
+gradient_checkpointing: true
+
+# --- Output ---------------------------------------------------------------------
+output_dir: /mnt/halo/ft/checkpoints/ft-hf-qwen3-4b-v6-repl
+save_strategy: steps
+save_steps: 25                   # ckpts 25..438 wie v3
+save_total_limit: null
+save_only_model: true
+
+# --- Logging (key-less) -----------------------------------------------------------
+logging_steps: 1
+logging_first_step: true
+report_to: []
+
+# --- Data -----------------------------------------------------------------------
+dataloader_num_workers: 2
+dataloader_drop_last: true
+remove_unused_columns: false
+use_peft: false

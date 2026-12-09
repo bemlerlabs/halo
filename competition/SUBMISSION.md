@@ -91,6 +91,13 @@ synthetic labels flagged suspicious by the Baseten rescore were not filtered for
   925 message events, $0 of the $50 cap; evidence public at
   https://huggingface.co/datasets/bemlerlabs/halo-ft-hf-wc-trajectories .
 
+- **OpenRouter** (scoped to the ft-hf submission, declared in `partner_tracks`): Model APIs
+  (`openrouter.ai/api/v1/chat/completions`) on 2026-12-06 as an independent blind judge panel for the
+  ft-hf eval — 3 judge models, n=300 GSM8K-test sample (seed 20261206), 1900 blind A/B judgments + gold
+  arm n=50; 2.08M tokens, est $0.33 (key usage $2.0414 → $2.4179 of the $100 key limit). Paired accuracy
+  0.910 → 0.9567 (McNemar p=0.0013), Fleiss' kappa 0.640. Supplementary only; the reported metric stays the
+  keyless vLLM strict accuracy 0.8954 → 0.9462.
+
 ## Acknowledgment
 
 - Rules read and accepted by: @bemlerlabs, 2026-12-04
