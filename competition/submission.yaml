@@ -1,6 +1,5 @@
 # Halo Competition submission manifest — prepared 2026-12-03 by submission-manager.
 # Track: opt-gemma. Branch (planned): opt-gemma-prep-fused-text-bake. Base: db5cca3f2f529557a50dc9c76d116469dfbbdb32.
-# PREPARATION ONLY — not yet committed or pushed. Push requires red-team + kit-compliance sign-off and explicit user GO.
 
 schema: 1
 
@@ -79,7 +78,7 @@ partner:
     CPU-only containers with 16 pinned cores, cold cache per launch, base/head interleaved).
     Lovable hosts the public writeup (see writeup).
   url: "https://screenshot-to-scene-3931.lovable.app"
-  video: ""
+  video: "https://huggingface.co/datasets/bemlerlabs/halo-ft-hf-evidence-pack/resolve/main/video/halo-submission-2026-12-09.mp4"
 
 # 7. Which submission is judged
 final_review: true
