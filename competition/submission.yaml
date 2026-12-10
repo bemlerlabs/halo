@@ -116,7 +116,7 @@ partner:
     Supplementary evidence only; eval_command/result unchanged (keyless vLLM strict accuracy
     0.8954 -> 0.9462). Artifacts: p1/ft/panel-openrouter/, reviews/IMPL-EVIDENCE-PACK-20261206.md.
   url: "https://screenshot-to-scene-3931.lovable.app"
-  video: ""
+  video: "https://huggingface.co/datasets/bemlerlabs/halo-ft-hf-evidence-pack/resolve/main/video/halo-submission-2026-12-09.mp4"
 
 # 7. Which submission is judged
 final_review: true
