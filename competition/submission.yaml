@@ -97,7 +97,7 @@ finetune:
 partner:
   used: ""          # partner_tracks is [] — no allowlist partner platform used for this track. HF Jobs was pure compute (flavor rtx-pro-6000) and is disclosed in the writeup/review report, not declared here.
   url: ""
-  video: ""
+  video: "https://huggingface.co/datasets/bemlerlabs/halo-ft-hf-evidence-pack/resolve/main/video/halo-submission-2026-12-09.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
