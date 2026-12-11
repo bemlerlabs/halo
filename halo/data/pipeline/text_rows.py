@@ -230,7 +230,8 @@ def build_text_batch_processor(
         kept = [text for text in texts if isinstance(text, str) and text]
         if not kept:
             return empty_output()
-        ids_per_row = tokenizer(kept, add_special_tokens=False, truncation=False)["input_ids"]
+        # K1: the shipped Rust encoder's fast batch call — same ids as the wrapper, offset tracking skipped.
+        ids_per_row = [encoding.ids for encoding in tokenizer.backend_tokenizer.encode_batch_fast(kept, add_special_tokens=False)]
         lists = []
         for ids in ids_per_row:
             if truncate and len(ids) > cap:
