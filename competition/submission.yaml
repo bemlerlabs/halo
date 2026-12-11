@@ -35,19 +35,18 @@ run:
 result:
   metric: "text-tokens per second over the whole pinned text sample, on 16 pinned CPUs"
   unit: "text-tokens/s"
-  baseline: 2942959.5
-  value: 4331935.1
+  baseline: 3360630.7
+  value: 5389716.8
   repeats: 5
   seed: null
   conditions: >-
-    reference row muse-spark-open-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml),
-    CPU only, 16 map workers on CPUs 0-15 (HALO_DATASET_NUM_PROC=16), cold cache per launch, one
-    discarded warm-up launch per side, 5 interleaved repeats per side, base
-    db5cca3f2f529557a50dc9c76d116469dfbbdb32; checks inputs, batch_digests, cold_launches,
-    whole_launch green on every repeat; measured on Modal workspace halo-comp-2026, run
-    ap-hFWhBDjuYiD44gdRorthbX (tok r5, 2026-12-04), gain 1.472 (1 point outside noise)
+    reference row muse-spark-open-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15 (HALO_DATASET_NUM_PROC=16), cold cache per launch, one discarded warm-up launch per side, 5
+    interleaved repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32; checks inputs, batch_digests,
+    cold_launches, whole_launch green on every repeat; measured on Modal workspace halo-comp-2026, run
+    ap-Sv0vwHjCJuLoaX6lUOBveB (K1 encode_batch_fast r5, 2026-12-11), gain 1.604 (1 point outside noise)
   points:
-    - {label: "whole sample", baseline: 2942959.5, value: 4331935.1}
+    - {label: "whole sample", baseline: 3360630.7, value: 5389716.8}
 
 # 4. Optimization track
 optimization:
