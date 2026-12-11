@@ -58,6 +58,30 @@ _DEFAULT_DATA_SEED = 42
 _UNDECLARED = object()
 
 
+def _load_local_parquet_fast(key: str) -> DatasetDict:
+    """A local parquet file read memory-mapped and published as one Arrow-IPC file in the launch-fresh datasets
+    cache, with a stamp instead of the parquet builder's fingerprint hash and full cache write. Same table, same
+    row order, so every downstream digest is bit-identical; the stamp keeps map cache keys rank-stable."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from datasets.table import MemoryMappedTable
+
+    table = pq.read_table(key, memory_map=True)
+    cache = datasets_cache_dir()
+    os.makedirs(cache, exist_ok=True)
+    fingerprint = hashlib.sha256(f"{os.path.getsize(key)}:{os.stat(key).st_mtime_ns}:{key}".encode()).hexdigest()[:16]
+    arrow = os.path.join(cache, f"parquet-input-{fingerprint}.arrow")
+    if not os.path.exists(arrow):
+        partial = f"{arrow}.{os.getpid()}.partial"
+        with pa.OSFile(partial, "wb") as sink:
+            with pa.ipc.new_stream(sink, table.schema) as writer:
+                writer.write_table(table)
+        os.replace(partial, arrow)
+    dataset = Dataset(MemoryMappedTable.from_file(arrow), fingerprint=f"halo-parquet-{fingerprint}")
+    stamp_cache_key(dataset, f"halo-parquet-{fingerprint}")
+    return DatasetDict({"train": dataset})
+
+
 def load_dataset_from_source(path: str) -> Dataset | DatasetDict:
     """S3 URI, Hub (``id:config`` suffix) or local path, auto-detected."""
     source_type, _bucket, key = parse_dataset_source(path)
@@ -90,6 +114,11 @@ def load_dataset_from_source(path: str) -> Dataset | DatasetDict:
         if is_global_main_process():
             logger.info(f"Loading dataset from local {'file' if builder else 'path'}: {key}")
         try:
+            if builder == "parquet" and os.path.isfile(key):
+                try:
+                    return _load_local_parquet_fast(key)
+                except Exception:
+                    logger.warning("parquet fast path failed; falling back to load_dataset", exc_info=True)
             if builder is not None:
                 return load_dataset(builder, data_files=key, keep_in_memory=False)
             return load_from_disk(key, keep_in_memory=False)
