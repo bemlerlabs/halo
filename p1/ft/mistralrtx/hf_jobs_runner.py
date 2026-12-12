@@ -14,8 +14,9 @@ nie gedruckt/geloggt; Wiring per `--secrets HF_TOKEN` (name-only).
 
 Budget: Cap $25.00 HF gesamt fuer den Track (User-GO 08.12.2026, Zyklus 2 —
 ueberschreibt das alte $15.00-Cap aus Fakt 204; cum bisher $3.9483), pre-stage
-guard $24.00 (cum_usd aus cost_log.jsonl). Keine GPU-Runs nach 11.12.2026
-12:00 CET (= 2026-12-11 11:00 UTC). ALLE PREREG-*.md werden VOR jedem Run
+guard $24.00 (cum_usd aus cost_log.jsonl). ADDENDUM-7: keine GPU-Runs nach
+12.12.2026 12:00 CET (= 2026-12-12 11:00 UTC) — eine evidence-only
+Robustness-Eval ist bis dahin erlaubt. ALLE PREREG-*.md werden VOR jedem Run
 per sha256-Sidecar verifiziert (PREREG + jedes ADDENDUM).
 
 Stages (flavor, timeout):
@@ -60,8 +61,9 @@ BUCKET = "hf://buckets/bemlerlabs/halo-runs:/outputs"
 CAP_USD = 50.0   # User-GO 08.12.2026 Zyklus 2 (alt: 15.0, Fakt 204)
 GUARD_USD = 48.0
 RTX_USD_PER_S = 2.75 / 3600.0
-# keine GPU-Runs nach 11.12.2026 12:00 CET
-NO_GPU_AFTER = 1796986800  # 2026-12-11 11:00:00 UTC (= 12:00 CET)
+# ADDENDUM-7 (PREREG-FT-MISTRAL-RTX-20261212-ADDENDUM-7): eine GPU-Run-Fenster
+# fuer die evidence-only Robustness-Eval bis 12.12.2026 12:00 CET
+NO_GPU_AFTER = 1797073200  # 2026-12-12 11:00:00 UTC (= 12:00 CET)
 
 PREREG = os.path.join(HERE, "PREREG-FT-MISTRAL-RTX-20261207.md")
 PREREG_SHA = PREREG[:-3] + ".sha256"  # PREREG-FT-MISTRAL-RTX-20261207.sha256 (wie im H100-Track)
@@ -199,7 +201,7 @@ def main() -> int:
     cum = cum_usd()
     if is_gpu:
         if time.time() >= NO_GPU_AFTER:
-            print(f"TIME-GUARD: jetzt >= 11.12.2026 12:00 CET — GPU-Stage '{stage}' verweigert", file=sys.stderr)
+            print(f"TIME-GUARD: jetzt >= 12.12.2026 12:00 CET (ADDENDUM-7) — GPU-Stage '{stage}' verweigert", file=sys.stderr)
             return 4
         if cum >= GUARD_USD:
             print(f"BUDGET-GUARD: cum_usd={cum} >= {GUARD_USD} (cap {CAP_USD}) — Stage '{stage}' verweigert", file=sys.stderr)

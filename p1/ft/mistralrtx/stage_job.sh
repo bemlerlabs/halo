@@ -237,6 +237,48 @@ PY
     CKPT_SRC=/tmp/c2train bash /ft/stage_job.sh posttrain
     echo "TRAINPOST_RC=0"
     ;;
+  eval)
+    # ADDENDUM-7 (PREREG-FT-MISTRAL-RTX-20261212-ADDENDUM-7): evidence-only
+    # Robustness-Eval des gepushten Ship-Werts — KEIN Push, keine Aenderung an
+    # result.json/submission.yaml/SUBMISSION.md, eval_command im Manifest bleibt
+    # byte-identisch (dieser Stage nutzt nur andere --seeds/--n/--split-Werte).
+    # HF_HOME auf lokale Disk: snapshot_download schreibt sonst snapshots/ auf die
+    # Bucket-FUSE (EIO). --train-n 4000 = voller Zyklus-2-Train-Seedbereich
+    # (overlap-assert 0 gegen 800000..803999 + dev/test2). --dump-items ist
+    # additiv in eval_task.py (Default aus) und schreibt nur Per-Item-Grades.
+    export HF_HOME=/tmp/hf
+    mkdir -p /tmp/hf
+    TUNED_REPO=bemlerlabs/halo-ft-mistralrtx-ministral8b
+    ROB_SEEDS="${ROB_SEEDS:-5}"; ROB_N="${ROB_N:-2000}"
+    echo "robustness eval: seeds=$ROB_SEEDS n=$ROB_N split=test (+ test2 seeds=3 n=1000)"
+    python3 /ft/eval_task.py --base mistralai/Ministral-3-8B-Instruct-2512-BF16 \
+      --tuned "$TUNED_REPO" --train-n 4000 \
+      --seeds "$ROB_SEEDS" --split test --n "$ROB_N" \
+      --dump-items /tmp/eval-results-robust-test/items.json \
+      --out-dir /tmp/eval-results-robust-test
+    python3 /ft/eval_task.py --base mistralai/Ministral-3-8B-Instruct-2512-BF16 \
+      --tuned "$TUNED_REPO" --train-n 4000 \
+      --seeds 3 --split test2 --n 1000 \
+      --dump-items /tmp/eval-results-robust-test2/items.json \
+      --out-dir /tmp/eval-results-robust-test2
+    echo "ROBUST_TEST_SUMMARY_BEGIN"; cat /tmp/eval-results-robust-test/summary.json; echo "ROBUST_TEST_SUMMARY_END"
+    echo "ROBUST_TEST2_SUMMARY_BEGIN"; cat /tmp/eval-results-robust-test2/summary.json; echo "ROBUST_TEST2_SUMMARY_END"
+    # kleine JSON-Artefakte in den Bucket (Retries) + HF evidence-pack Upload
+    # (erlaubt bis 12.12. 22:30 CET, ADDENDUM-7 §4; keyless HTTP 200 danach verifizieren)
+    for a in 1 2 3 4 5; do
+      rm -rf "$ROOT/eval/robustness-20261212"; mkdir -p "$ROOT/eval/robustness-20261212"
+      if cp -r /tmp/eval-results-robust-test /tmp/eval-results-robust-test2 \
+           "$ROOT/eval/robustness-20261212/" 2>/dev/null; then break; fi
+      sleep 5
+    done
+    hf upload bemlerlabs/halo-ft-hf-evidence-pack \
+      /tmp/eval-results-robust-test robustness-20261212/eval-results-robust-test \
+      --repo-type dataset || echo "UPLOAD_TEST_RC=$?"
+    hf upload bemlerlabs/halo-ft-hf-evidence-pack \
+      /tmp/eval-results-robust-test2 robustness-20261212/eval-results-robust-test2 \
+      --repo-type dataset || echo "UPLOAD_TEST2_RC=$?"
+    echo "EVAL_STAGE_RC=0"
+    ;;
   dryupload)
     # HF-Upload bleibt dry-run (HART-REGEL); --go macht nur die Haupt-Session nach GO.
     python3 /ft/upload_hf_mistralrtx.py --dry-run

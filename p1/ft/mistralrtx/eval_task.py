@@ -98,6 +98,7 @@ def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
     prompts = render_prompts(items, tok)
     per_seed_correct = []
     per_fault = {}  # cycle-2 (ADDENDUM-3): fault-class breakdown of the failures
+    grades = []     # ADDENDUM-7: per-item grades (only dumped with --dump-items)
     for s in seeds:
         torch.manual_seed(s)
         correct = 0
@@ -118,6 +119,7 @@ def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
                     text = tok.decode(row[plen:], skip_special_tokens=True)
                     ok = int(task_gen.grade(text, it["answer"]))
                     correct += ok
+                    grades.append({"id": it["id"], "seed": s, "ok": ok})
                     pf = per_fault.setdefault(it.get("fault", "?"), [0, 0])
                     pf[0] += ok
                     pf[1] += 1
@@ -144,6 +146,11 @@ def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
            "duration_s": round(time.time() - t0, 1)}
     print(f"[eval] {name}: {rec['backend']} acc={rec['accuracy']:.6f} "
           f"per_seed={rec['accuracy_per_seed']} n={rec['n']} ({rec['duration_s']}s)", flush=True)
+    if args.dump_items:
+        with open(args.dump_items, "w") as f:
+            json.dump({"model": name, "n": len(items), "seeds": seeds,
+                       "grades": grades}, f)
+        print(f"[eval] dumped per-item grades -> {args.dump_items}", flush=True)
     return rec
 
 
@@ -164,6 +171,9 @@ def main() -> None:
     ap.add_argument("--max-model-len", type=int, default=2048)
     ap.add_argument("--batch-size", type=int, default=24, help="transformers path")
     ap.add_argument("--out-dir", default="./eval-results")
+    ap.add_argument("--dump-items", default="",
+                    help="additive (default off, changes nothing about grading): "
+                         "write per-item grades to <path>.<model>.json")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -184,6 +194,9 @@ def main() -> None:
 
     seeds = list(range(args.seeds))
     t0 = time.time()
+    dump = args.dump_items
+    if dump:
+        args.dump_items = dump + ".baseline.json"
     baseline = eval_model("baseline", args.base, items, seeds, args)
     with open(os.path.join(args.out_dir, "result.baseline.json"), "w") as f:
         json.dump(baseline, f, indent=2)
@@ -192,6 +205,8 @@ def main() -> None:
               "split": args.split, "n": len(items), "seeds": seeds,
               "prereg": "PREREG-FT-MISTRAL-RTX-20261207", "keyless": True}
     if args.tuned:
+        if dump:
+            args.dump_items = dump + ".tuned.json"
         tuned = eval_model("tuned", args.tuned, items, seeds, args)
         with open(os.path.join(args.out_dir, "result.value.json"), "w") as f:
             json.dump(tuned, f, indent=2)
