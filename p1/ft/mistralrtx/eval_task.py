@@ -90,11 +90,16 @@ def _load_model(model: str, revision: str | None):
     return tok, mdl
 
 
-def eval_model(name: str, model: str, items: list, seeds: list, args) -> dict:
+def eval_model(name: str, model: str, items: list, seeds: list, args,
+               use_base_rev: bool = True) -> dict:
     import torch
 
     t0 = time.time()
-    tok, mdl = _load_model(model, args.revision)
+    # --revision pins the BASE model only (MODEL_REV); the tuned hub repo is served
+    # from its default branch (ADDENDUM-8: passing the base rev to the tuned repo
+    # 404s with RevisionNotFound and would also break the judges' eval_command rerun).
+    rev = args.revision if use_base_rev else None
+    tok, mdl = _load_model(model, rev)
     prompts = render_prompts(items, tok)
     per_seed_correct = []
     per_fault = {}  # cycle-2 (ADDENDUM-3): fault-class breakdown of the failures
@@ -207,7 +212,7 @@ def main() -> None:
     if args.tuned:
         if dump:
             args.dump_items = dump + ".tuned.json"
-        tuned = eval_model("tuned", args.tuned, items, seeds, args)
+        tuned = eval_model("tuned", args.tuned, items, seeds, args, use_base_rev=False)
         with open(os.path.join(args.out_dir, "result.value.json"), "w") as f:
             json.dump(tuned, f, indent=2)
         result["tuned"] = tuned
